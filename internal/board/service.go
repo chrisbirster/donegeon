@@ -246,6 +246,8 @@ func (s *Service) executeCommand(ctx context.Context, state *State, boardID stri
 		return s.cmdTaskCompleteByTaskID(ctx, state, args)
 	case "quest.claim_reward":
 		return s.cmdQuestClaimReward(ctx, state, args)
+	case "quest.record_event":
+		return cmdQuestRecordEvent(state, args)
 	case "world.end_day":
 		return s.cmdWorldEndDay(ctx, state, args)
 	case "zombie.clear":

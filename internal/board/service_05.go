@@ -99,6 +99,7 @@ func (s *Service) cmdResourceGather(state *State, args map[string]any) (any, err
 		X: resourceStack.Pos.X + 98,
 		Y: resourceStack.Pos.Y + 28,
 	})
+	incrementQuestMetric(meta, "gather_resource_cycle", "", 1)
 
 	xpGained := s.gatherResourceXP()
 	updatedVillager, newPerks := s.awardVillagerXP(meta, actualVillagerID, xpGained)
@@ -207,6 +208,7 @@ func (s *Service) cmdFoodConsume(state *State, args map[string]any) (any, error)
 
 	restore := s.staminaRestoreForFood(foodCard.DefID, progress)
 	staminaRemaining := restoreVillagerStamina(progress, restore, s.villagerMaxStamina(progress))
+	incrementQuestMetric(meta, "eat_food", "", 1)
 
 	if targetStackID == foodStackID && villagerStackID != foodStackID {
 		villagerStack.Pos = foodStack.Pos

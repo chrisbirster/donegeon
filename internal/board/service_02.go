@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"time"
 )
 
 func (s *Service) cmdTaskCompleteStack(ctx context.Context, state *State, args map[string]any) (any, error) {
@@ -30,6 +31,8 @@ func (s *Service) cmdTaskCompleteStack(ctx context.Context, state *State, args m
 	survivorCards := make([]string, 0, len(stack.Cards))
 	completedTaskCards := make([]*Card, 0, len(stack.Cards))
 	completedTaskCardCount := 0
+	recurringCompleted := 0
+	onTimeCompleted := 0
 	basePos := stack.Pos
 	offset := 18
 
@@ -39,6 +42,12 @@ func (s *Service) cmdTaskCompleteStack(ctx context.Context, state *State, args m
 			continue
 		}
 		if isTaskCard(card) {
+			if taskCardIsRecurring(state, stack, card) {
+				recurringCompleted++
+			}
+			if taskCardCompletedBeforeDeadline(card, time.Now()) {
+				onTimeCompleted++
+			}
 			completedTaskCardCount++
 			completedTaskCards = append(completedTaskCards, card)
 			removedCards = append(removedCards, cardID)
@@ -90,6 +99,8 @@ func (s *Service) cmdTaskCompleteStack(ctx context.Context, state *State, args m
 	}
 	meta.Metrics["tasks_completed"] += completedCount
 	incrementQuestMetric(meta, "complete_task", "", completedCount)
+	incrementQuestMetric(meta, "complete_recurring_occurrence", "", recurringCompleted)
+	incrementQuestMetric(meta, "complete_task_before_deadline", "", onTimeCompleted)
 
 	var progressBefore *VillagerProgress
 	if hasVillager {
@@ -139,6 +150,52 @@ func (s *Service) cmdTaskCompleteStack(ctx context.Context, state *State, args m
 		"completionByStack": hasVillager,
 		"villagerProgress":  villagerProgressPatch,
 	}, nil
+}
+
+func taskCardIsRecurring(state *State, stack *Stack, taskCard *Card) bool {
+	if taskCard != nil && taskCard.Data != nil {
+		for _, key := range []string{"recurrence", "recurrenceRule", "rrule"} {
+			if strings.TrimSpace(asString(taskCard.Data[key])) != "" {
+				return true
+			}
+		}
+	}
+	if state != nil && stack != nil {
+		for _, id := range stack.Cards {
+			card := state.GetCard(id)
+			if card == nil {
+				continue
+			}
+			canonical, ok := MigrateModifierID(card.DefID)
+			if ok && canonical == "recurrence" {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func taskCardCompletedBeforeDeadline(card *Card, now time.Time) bool {
+	if card == nil || card.Data == nil {
+		return false
+	}
+	for _, key := range []string{"dueDeadline", "dueDate", "deadline"} {
+		raw := strings.TrimSpace(asString(card.Data[key]))
+		if raw == "" {
+			continue
+		}
+		for _, layout := range []string{time.RFC3339, "2006-01-02"} {
+			due, err := time.Parse(layout, raw)
+			if err != nil {
+				continue
+			}
+			if layout == "2006-01-02" {
+				due = due.Add(24*time.Hour - time.Nanosecond)
+			}
+			return !now.After(due)
+		}
+	}
+	return false
 }
 
 func (s *Service) cmdTaskCompleteByTaskID(ctx context.Context, state *State, args map[string]any) (any, error) {

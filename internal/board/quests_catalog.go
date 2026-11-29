@@ -3,6 +3,7 @@ package board
 import (
 	"fmt"
 	"os"
+	"sort"
 	"strings"
 
 	"gopkg.in/yaml.v3"
@@ -16,15 +17,21 @@ type QuestCatalog struct {
 	BossesByWeek         map[int]questDefinition
 	DailyTemplates       []questDefinition
 	RewardTables         map[string]questRewardTable
+	StoryProgression     []questDefinition
 }
 
 type questCatalogYAML struct {
-	Meta                 questCatalogMeta             `yaml:"meta"`
-	StoryLabelsByWeek    map[int]questDefinitionLabel `yaml:"story_labels_by_week"`
-	StoryOverridesByWeek map[int]questDefinition      `yaml:"weekly_story_overrides_by_week"`
-	BossesByWeek         map[int]questDefinition      `yaml:"bosses_by_week"`
-	DailyTemplates       []questDefinition            `yaml:"daily_templates"`
-	RewardTables         map[string]questRewardTable  `yaml:"reward_tables"`
+	Meta                     questCatalogMeta             `yaml:"meta"`
+	StoryLabelsByWeek        map[int]questDefinitionLabel `yaml:"story_labels_by_week"`
+	StoryOverridesByWeek     map[int]questDefinition      `yaml:"weekly_story_overrides_by_week"`
+	SeasonalLabelsByWeek     map[int]questDefinitionLabel `yaml:"seasonal_labels_by_week"`
+	SeasonalChallengesByWeek map[int]questDefinition      `yaml:"seasonal_challenges_by_week"`
+	BossesByWeek             map[int]questDefinition      `yaml:"bosses_by_week"`
+	DailyTemplates           []questDefinition            `yaml:"daily_templates"`
+	RewardTables             map[string]questRewardTable  `yaml:"reward_tables"`
+	StoryProgression         struct {
+		Quests []questDefinition `yaml:"quests"`
+	} `yaml:"story_progression"`
 }
 
 type questCatalogMeta struct {
@@ -41,6 +48,7 @@ func DefaultQuestCatalog() QuestCatalog {
 		BossesByWeek:         copyQuestDefinitionsByWeek(questBossByWeek),
 		DailyTemplates:       legacyQuestDailyTemplates(),
 		RewardTables:         copyQuestRewardTables(questRewardTables),
+		StoryProgression:     defaultStoryProgression(),
 	}
 	catalog.Normalize()
 	return catalog
@@ -73,8 +81,14 @@ func LoadQuestCatalog(path string) (QuestCatalog, error) {
 	if len(parsed.StoryLabelsByWeek) > 0 {
 		catalog.StoryLabelsByWeek = copyQuestDefinitionLabelsByWeek(parsed.StoryLabelsByWeek)
 	}
+	if len(parsed.SeasonalLabelsByWeek) > 0 {
+		catalog.StoryLabelsByWeek = copyQuestDefinitionLabelsByWeek(parsed.SeasonalLabelsByWeek)
+	}
 	if len(parsed.StoryOverridesByWeek) > 0 {
 		catalog.StoryOverridesByWeek = copyQuestDefinitionsByWeek(parsed.StoryOverridesByWeek)
+	}
+	if len(parsed.SeasonalChallengesByWeek) > 0 {
+		catalog.StoryOverridesByWeek = copyQuestDefinitionsByWeek(parsed.SeasonalChallengesByWeek)
 	}
 	if len(parsed.BossesByWeek) > 0 {
 		catalog.BossesByWeek = copyQuestDefinitionsByWeek(parsed.BossesByWeek)
@@ -84,6 +98,9 @@ func LoadQuestCatalog(path string) (QuestCatalog, error) {
 	}
 	if len(parsed.RewardTables) > 0 {
 		catalog.RewardTables = copyQuestRewardTables(parsed.RewardTables)
+	}
+	if len(parsed.StoryProgression.Quests) > 0 {
+		catalog.StoryProgression = copyQuestDefinitions(parsed.StoryProgression.Quests)
 	}
 
 	catalog.Normalize()
@@ -112,6 +129,10 @@ func (c *QuestCatalog) Normalize() {
 	if c.RewardTables == nil {
 		c.RewardTables = map[string]questRewardTable{}
 	}
+	if c.StoryProgression == nil {
+		c.StoryProgression = []questDefinition{}
+	}
+	sort.SliceStable(c.StoryProgression, func(i, j int) bool { return c.StoryProgression[i].Order < c.StoryProgression[j].Order })
 }
 
 func defaultStoryOverridesByWeek() map[int]questDefinition {
@@ -122,10 +143,7 @@ func defaultStoryOverridesByWeek() map[int]questDefinition {
 				{Op: "open_deck", Count: 1, Ref: "deck.first_day", TimeWindow: "this_week"},
 				{Op: "assign_villager", Count: 1, TimeWindow: "this_week"},
 			},
-			Unlocks: []questUnlockSpec{
-				{Kind: "deck", ID: "deck.first_day"},
-				{Kind: "system_feature", ID: "board_view"},
-			},
+			Unlocks:          []questUnlockSpec{{Kind: "deck", ID: "deck.first_day"}, {Kind: "system_feature", ID: "board_view"}},
 			HowToComplete:    "Create a task, open the First Day deck once, then assign one villager.",
 			DefinitionOfDone: "All three onboarding actions are completed during the same week.",
 			AcceptanceCriteria: []string{
@@ -133,21 +151,6 @@ func defaultStoryOverridesByWeek() map[int]questDefinition {
 				"open_deck (ref deck.first_day) current >= 1",
 				"assign_villager current >= 1",
 			},
-		},
-		5: {
-			Unlocks: []questUnlockSpec{{Kind: "system_feature", ID: "due_dates"}},
-		},
-		13: {
-			Unlocks: []questUnlockSpec{{Kind: "deck", ID: "deck.maintenance"}},
-		},
-		26: {
-			Unlocks: []questUnlockSpec{{Kind: "building", ID: "routine_farm"}},
-		},
-		39: {
-			Unlocks: []questUnlockSpec{{Kind: "system_feature", ID: "calendar_integration"}},
-		},
-		43: {
-			Unlocks: []questUnlockSpec{{Kind: "system_feature", ID: "automations"}},
 		},
 	}
 }
@@ -179,6 +182,7 @@ func copyQuestDefinitions(source []questDefinition) []questDefinition {
 func copyQuestDefinition(source questDefinition) questDefinition {
 	target := source
 	target.AcceptanceCriteria = append([]string(nil), source.AcceptanceCriteria...)
+	target.Prerequisites = append([]string(nil), source.Prerequisites...)
 	target.Objectives = append([]questObjectiveSpec(nil), source.Objectives...)
 	target.Rewards = append([]questRewardSpec(nil), source.Rewards...)
 	target.Unlocks = append([]questUnlockSpec(nil), source.Unlocks...)
