@@ -49,6 +49,9 @@ func (s *Service) cmdTaskAddModifier(ctx context.Context, state *State, args map
 		}
 	}
 	incrementQuestMetric(ensureMeta(state), "attach_modifier", modifierDefID, 1)
+	if canonical, ok := MigrateModifierID(modifierDefID); ok {
+		incrementQuestMetric(ensureMeta(state), "apply_modifier", canonical, 1)
+	}
 
 	return map[string]any{
 		"stack":    stack,

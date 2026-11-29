@@ -9,17 +9,21 @@ import (
 )
 
 type GameplayConfig struct {
-	SeededRNG SeededRNGConfig `yaml:"seeded_rng" json:"seeded_rng"`
-	World     WorldConfig     `yaml:"world" json:"world"`
-	Villagers VillagersConfig `yaml:"villagers" json:"villagers"`
-	Tasks     TasksConfig     `yaml:"tasks" json:"tasks"`
-	Modifiers ModifiersConfig `yaml:"modifiers" json:"modifiers"`
-	Rules     RulesConfig     `yaml:"rules" json:"rules"`
-	Resources ResourcesConfig `yaml:"resources" json:"resources"`
-	Food      FoodConfig      `yaml:"food" json:"food"`
-	Decks     DecksConfig     `yaml:"decks" json:"decks"`
-	Zombies   ZombiesConfig   `yaml:"zombies" json:"zombies"`
-	UIHints   UIHintsConfig   `yaml:"ui_hints" json:"ui_hints"`
+	SeededRNG      SeededRNGConfig                `yaml:"seeded_rng" json:"seeded_rng"`
+	World          WorldConfig                    `yaml:"world" json:"world"`
+	Villagers      VillagersConfig                `yaml:"villagers" json:"villagers"`
+	Tasks          TasksConfig                    `yaml:"tasks" json:"tasks"`
+	Modifiers      ModifiersConfig                `yaml:"modifiers" json:"modifiers"`
+	SystemFeatures map[string]SystemFeatureConfig `yaml:"system_features" json:"system_features"`
+	Loot           LootCatalogConfig              `yaml:"loot" json:"loot"`
+	Blueprints     BlueprintCatalogConfig         `yaml:"blueprints" json:"blueprints"`
+	Codex          CodexConfig                    `yaml:"codex" json:"codex"`
+	Rules          RulesConfig                    `yaml:"rules" json:"rules"`
+	Resources      ResourcesConfig                `yaml:"resources" json:"resources"`
+	Food           FoodConfig                     `yaml:"food" json:"food"`
+	Decks          DecksConfig                    `yaml:"decks" json:"decks"`
+	Zombies        ZombiesConfig                  `yaml:"zombies" json:"zombies"`
+	UIHints        UIHintsConfig                  `yaml:"ui_hints" json:"ui_hints"`
 }
 
 type SeededRNGConfig struct {
@@ -123,7 +127,42 @@ type TaskDueDateConfig struct {
 }
 
 type ModifiersConfig struct {
-	GlobalRules GlobalModifierRulesConfig `yaml:"global_rules" json:"global_rules"`
+	GlobalRules         GlobalModifierRulesConfig      `yaml:"global_rules" json:"global_rules"`
+	MaxPerTask          int                            `yaml:"max_per_task" json:"max_per_task"`
+	AllowDuplicateTypes bool                           `yaml:"allow_duplicate_types" json:"allow_duplicate_types"`
+	Catalog             map[string]ModifierCatalogItem `yaml:"catalog" json:"catalog"`
+}
+
+type SystemFeatureConfig struct {
+	DefaultUnlocked bool `yaml:"default_unlocked" json:"default_unlocked"`
+}
+
+type ModifierCatalogItem struct {
+	Label         string   `yaml:"label" json:"label"`
+	StackableWith []string `yaml:"stackable_with" json:"stackable_with"`
+}
+
+type LootCatalogConfig struct {
+	Items map[string]LootCatalogItem `yaml:"items" json:"items"`
+}
+type LootCatalogItem struct {
+	Label  string `yaml:"label" json:"label"`
+	Rarity string `yaml:"rarity,omitempty" json:"rarity,omitempty"`
+}
+type BlueprintCatalogConfig struct {
+	Catalog map[string]BlueprintCatalogItem `yaml:"catalog" json:"catalog"`
+}
+type BlueprintCatalogItem struct {
+	Label       string `yaml:"label" json:"label"`
+	Description string `yaml:"description" json:"description"`
+}
+type CodexConfig struct {
+	Categories          []string                 `yaml:"categories" json:"categories"`
+	UndiscoveredDisplay CodexUndiscoveredDisplay `yaml:"undiscovered_display" json:"undiscovered_display"`
+}
+type CodexUndiscoveredDisplay struct {
+	Mode  string `yaml:"mode" json:"mode"`
+	Label string `yaml:"label" json:"label"`
 }
 
 type GlobalModifierRulesConfig struct {
@@ -187,28 +226,47 @@ type DeckEconomyConfig struct {
 }
 
 type DeckConfig struct {
-	ID              string         `yaml:"id" json:"id"`
-	Status          string         `yaml:"status" json:"status"`
-	BaseCost        int            `yaml:"base_cost" json:"base_cost"`
-	FreeOpens       int            `yaml:"free_opens" json:"free_opens"`
-	UnlockCondition map[string]any `yaml:"unlock_condition" json:"unlock_condition"`
-	Draws           DeckDrawConfig `yaml:"draws" json:"draws"`
+	ID              string              `yaml:"id" json:"id"`
+	Kind            string              `yaml:"kind,omitempty" json:"kind,omitempty"`
+	Status          string              `yaml:"status" json:"status"`
+	BaseCost        int                 `yaml:"base_cost" json:"base_cost"`
+	FreeOpens       int                 `yaml:"free_opens" json:"free_opens"`
+	UnlockCondition map[string]any      `yaml:"unlock_condition" json:"unlock_condition"`
+	Draws           DeckDrawConfig      `yaml:"draws" json:"draws"`
+	FirstOpen       DeckFirstOpenConfig `yaml:"first_open,omitempty" json:"first_open,omitempty"`
+}
+
+type DeckFirstOpenConfig struct {
+	Deterministic bool `yaml:"deterministic" json:"deterministic"`
 }
 
 type DeckDrawConfig struct {
-	Count   int            `yaml:"count" json:"count"`
-	RNGPool []DeckRNGEntry `yaml:"rng_pool" json:"rng_pool"`
+	Count   int              `yaml:"count" json:"count"`
+	RNGPool []DeckRNGEntry   `yaml:"rng_pool" json:"rng_pool"`
+	Slots   []DeckSlotConfig `yaml:"slots" json:"slots"`
+}
+
+type DeckSlotConfig struct {
+	ID              string              `yaml:"id" json:"id"`
+	DiscoveryPolicy DeckDiscoveryPolicy `yaml:"discovery_policy,omitempty" json:"discovery_policy,omitempty"`
+	Pool            []DeckRNGEntry      `yaml:"pool" json:"pool"`
+	FallbackPool    []DeckRNGEntry      `yaml:"fallback_pool,omitempty" json:"fallback_pool,omitempty"`
+}
+type DeckDiscoveryPolicy struct {
+	RemoveDiscoveredBlueprints bool `yaml:"remove_discovered_blueprints" json:"remove_discovered_blueprints"`
 }
 
 type DeckRNGEntry struct {
-	CardType   string `yaml:"card_type" json:"card_type"`
-	VillagerID string `yaml:"villager_id,omitempty" json:"villager_id,omitempty"`
-	ModifierID string `yaml:"modifier_id,omitempty" json:"modifier_id,omitempty"`
-	LootID     string `yaml:"loot_id,omitempty" json:"loot_id,omitempty"`
-	ResourceID string `yaml:"resource_id,omitempty" json:"resource_id,omitempty"`
-	FoodID     string `yaml:"food_id,omitempty" json:"food_id,omitempty"`
-	Amount     int    `yaml:"amount,omitempty" json:"amount,omitempty"`
-	Weight     int    `yaml:"weight" json:"weight"`
+	CardType     string `yaml:"card_type" json:"card_type"`
+	VillagerID   string `yaml:"villager_id,omitempty" json:"villager_id,omitempty"`
+	ModifierID   string `yaml:"modifier_id,omitempty" json:"modifier_id,omitempty"`
+	ModifierType string `yaml:"modifier_type,omitempty" json:"modifier_type,omitempty"`
+	BlueprintID  string `yaml:"blueprint_id,omitempty" json:"blueprint_id,omitempty"`
+	LootID       string `yaml:"loot_id,omitempty" json:"loot_id,omitempty"`
+	ResourceID   string `yaml:"resource_id,omitempty" json:"resource_id,omitempty"`
+	FoodID       string `yaml:"food_id,omitempty" json:"food_id,omitempty"`
+	Amount       int    `yaml:"amount,omitempty" json:"amount,omitempty"`
+	Weight       int    `yaml:"weight" json:"weight"`
 }
 
 type ZombiesConfig struct {

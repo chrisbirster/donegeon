@@ -219,25 +219,29 @@ type deckUnlock struct {
 }
 
 type weightedDeckDraw struct {
-	CardType   string
-	DefID      string
-	VillagerID string
-	ModifierID string
-	LootID     string
-	ResourceID string
-	FoodID     string
-	Amount     int
-	Weight     int
-	Data       map[string]any
+	CardType    string
+	DefID       string
+	VillagerID  string
+	ModifierID  string
+	BlueprintID string
+	LootID      string
+	ResourceID  string
+	FoodID      string
+	Amount      int
+	Weight      int
+	Data        map[string]any
 }
 
 type deckConfig struct {
-	ID        string
-	BaseCost  int
-	FreeOpens int
-	DrawCount int
-	Unlock    deckUnlock
-	DrawPool  []weightedDeckDraw
+	ID              string
+	Kind            string
+	BaseCost        int
+	FreeOpens       int
+	DrawCount       int
+	Unlock          deckUnlock
+	DrawPool        []weightedDeckDraw
+	Slots           []DeckSlotConfig
+	UnlockCondition map[string]any
 }
 
 func (s *Service) deckConfigByID(deckID string) (deckConfig, bool) {
@@ -247,6 +251,7 @@ func (s *Service) deckConfigByID(deckID string) (deckConfig, bool) {
 	}
 	cfg := deckConfig{
 		ID:        strings.TrimSpace(entry.ID),
+		Kind:      strings.ToLower(strings.TrimSpace(entry.Kind)),
 		BaseCost:  entry.BaseCost,
 		FreeOpens: entry.FreeOpens,
 		DrawCount: entry.Draws.Count,
@@ -254,7 +259,9 @@ func (s *Service) deckConfigByID(deckID string) (deckConfig, bool) {
 			Type:  strings.ToLower(strings.TrimSpace(asString(entry.UnlockCondition["type"]))),
 			Value: intFromAny(entry.UnlockCondition["value"]),
 		},
-		DrawPool: make([]weightedDeckDraw, 0, len(entry.Draws.RNGPool)),
+		DrawPool:        make([]weightedDeckDraw, 0, len(entry.Draws.RNGPool)),
+		Slots:           append([]DeckSlotConfig(nil), entry.Draws.Slots...),
+		UnlockCondition: entry.UnlockCondition,
 	}
 	if cfg.Unlock.Type == "" {
 		cfg.Unlock.Type = strings.ToLower(strings.TrimSpace(entry.Status))
@@ -264,15 +271,16 @@ func (s *Service) deckConfigByID(deckID string) (deckConfig, bool) {
 	}
 	for _, draw := range entry.Draws.RNGPool {
 		cfg.DrawPool = append(cfg.DrawPool, weightedDeckDraw{
-			CardType:   strings.ToLower(strings.TrimSpace(draw.CardType)),
-			VillagerID: strings.TrimSpace(draw.VillagerID),
-			ModifierID: strings.TrimSpace(draw.ModifierID),
-			LootID:     strings.TrimSpace(draw.LootID),
-			ResourceID: strings.TrimSpace(draw.ResourceID),
-			FoodID:     strings.TrimSpace(draw.FoodID),
-			Amount:     draw.Amount,
-			Weight:     draw.Weight,
-			Data:       map[string]any{},
+			CardType:    strings.ToLower(strings.TrimSpace(draw.CardType)),
+			VillagerID:  strings.TrimSpace(draw.VillagerID),
+			ModifierID:  strings.TrimSpace(firstNonEmpty(draw.ModifierType, draw.ModifierID)),
+			BlueprintID: strings.TrimSpace(draw.BlueprintID),
+			LootID:      strings.TrimSpace(draw.LootID),
+			ResourceID:  strings.TrimSpace(draw.ResourceID),
+			FoodID:      strings.TrimSpace(draw.FoodID),
+			Amount:      draw.Amount,
+			Weight:      draw.Weight,
+			Data:        map[string]any{},
 		})
 	}
 	if len(cfg.DrawPool) == 0 {
@@ -309,7 +317,7 @@ func (s *Service) mapDeckDrawToCard(entry weightedDeckDraw, rng *rand.Rand) (str
 		}
 		return defID, data, nil
 	case "modifier":
-		defID := normalizeModifierDefID(entry.ModifierID)
+		defID := canonicalModifierDefID(entry.ModifierID)
 		if defID == "" {
 			defID = normalizeModifierDefID(entry.DefID)
 		}
@@ -317,6 +325,11 @@ func (s *Service) mapDeckDrawToCard(entry weightedDeckDraw, rng *rand.Rand) (str
 			return "", nil, fmt.Errorf("modifier entry missing modifier id")
 		}
 		return defID, data, nil
+	case "blueprint":
+		if strings.TrimSpace(entry.BlueprintID) == "" {
+			return "", nil, fmt.Errorf("blueprint entry missing blueprint id")
+		}
+		return "blueprint." + strings.TrimPrefix(entry.BlueprintID, "blueprint."), map[string]any{"blueprintId": entry.BlueprintID}, nil
 	case "loot":
 		lootID := strings.TrimSpace(entry.LootID)
 		if lootID == "" {
@@ -388,6 +401,40 @@ func (s *Service) mapDeckDrawToCard(entry weightedDeckDraw, rng *rand.Rand) (str
 		}
 		return "", nil, fmt.Errorf("unsupported deck card_type: %s", entry.CardType)
 	}
+}
+
+func firstNonEmpty(values ...string) string {
+	for _, value := range values {
+		if strings.TrimSpace(value) != "" {
+			return value
+		}
+	}
+	return ""
+}
+
+func weightedDrawFromConfig(entry DeckRNGEntry) weightedDeckDraw {
+	return weightedDeckDraw{CardType: strings.ToLower(strings.TrimSpace(entry.CardType)), ModifierID: firstNonEmpty(entry.ModifierType, entry.ModifierID), BlueprintID: entry.BlueprintID, VillagerID: entry.VillagerID, LootID: entry.LootID, ResourceID: entry.ResourceID, FoodID: entry.FoodID, Amount: entry.Amount, Weight: entry.Weight, Data: map[string]any{}}
+}
+
+func resolveDeckSlot(slot DeckSlotConfig, discovered map[string]DiscoveryRecord, rng *rand.Rand) (weightedDeckDraw, error) {
+	pool := make([]weightedDeckDraw, 0, len(slot.Pool))
+	for _, candidate := range slot.Pool {
+		if slot.DiscoveryPolicy.RemoveDiscoveredBlueprints && candidate.CardType == "blueprint" {
+			if _, exists := discovered[candidate.BlueprintID]; exists {
+				continue
+			}
+		}
+		pool = append(pool, weightedDrawFromConfig(candidate))
+	}
+	if len(pool) == 0 {
+		for _, candidate := range slot.FallbackPool {
+			pool = append(pool, weightedDrawFromConfig(candidate))
+		}
+	}
+	if len(pool) == 0 {
+		return weightedDeckDraw{}, fmt.Errorf("deck slot %s has no eligible candidates", slot.ID)
+	}
+	return pickWeightedDeckEntry(pool, rng)
 }
 
 func pickWeightedDeckEntry(pool []weightedDeckDraw, rng *rand.Rand) (weightedDeckDraw, error) {

@@ -137,11 +137,46 @@ tasks:
     grace_hours: 0
 
 modifiers:
-  global_rules:
-    max_modifiers_per_task: 4
-    allow_duplicate_types: false
-    duplicate_type_allowlist:
-      - mod.next_action
+  max_per_task: 4
+  allow_duplicate_types: false
+  catalog:
+    deadlinePin: { label: Deadline Pin, stackable_with: [task] }
+    recurrence: { label: Recurrence, stackable_with: [task] }
+    nextAction: { label: Next Action, stackable_with: [task] }
+    scheduled: { label: Scheduled, stackable_with: [task] }
+
+system_features:
+  board_view: { default_unlocked: true }
+  modifier_stacking: { default_unlocked: false }
+  codex: { default_unlocked: false }
+  due_dates: { default_unlocked: false }
+  resource_gathering: { default_unlocked: false }
+  calendar_integration: { default_unlocked: false }
+  automations: { default_unlocked: false }
+
+loot:
+  items:
+    coin: { label: Coin }
+    parts: { label: Parts }
+    paper: { label: Paper }
+    ink: { label: Ink }
+    gear: { label: Gear }
+    blueprint_shard: { label: Blueprint Shard, rarity: rare }
+    integration_core_part: { label: Integration Core Part, rarity: rare }
+
+blueprints:
+  catalog:
+    blueprint.assignment: { label: Delegation, description: Assign a villager by stacking it with a task. }
+    blueprint.next_action: { label: Next Action, description: Mark the concrete next move for a task. }
+    blueprint.recurrence: { label: Recurring Work, description: Keep work alive across repeated occurrences. }
+    blueprint.deadlines: { label: Deadlines, description: Attach a Deadline Pin to time-sensitive work. }
+    blueprint.resources: { label: Resource Gathering, description: Assign villagers to resource nodes. }
+    blueprint.scheduled: { label: Scheduled Work, description: Connect a task occurrence to a calendar schedule. }
+    blueprint.automation: { label: Automation, description: Route or transform work automatically. }
+
+codex:
+  categories: [task, villager, modifier, resource, food, loot, blueprint, zombie, deck]
+  undiscovered_display: { mode: hidden_details, label: "???" }
 
 rules:
   stacking:
@@ -160,8 +195,7 @@ rules:
       - [modifier, villager]
       - [food, task]
   uniqueness:
-    global_unique_modifiers:
-      - mod.next_action
+    global_unique_modifiers: []
 
 resources:
   nodes:
@@ -259,319 +293,120 @@ decks:
       status: unlocked
       base_cost: 0
       free_opens: 5
-      unlock_condition:
-        type: always
+      unlock_condition: { type: always }
+      first_open: { deterministic: true }
       draws:
-        count: 9
-        rng_pool:
-          - card_type: blank
-            weight: 55
-          - card_type: modifier
-            modifier_id: recurring
-            weight: 12
-          - card_type: modifier
-            modifier_id: next_action
-            weight: 12
-          - card_type: modifier
-            modifier_id: deadline_pin
-            weight: 8
-          - card_type: loot
-            loot_id: coin
-            amount: 1
-            weight: 9
-          - card_type: loot
-            loot_id: parts
-            amount: 1
-            weight: 4
-          - card_type: resource
-            resource_id: berry_bush
-            weight: 15
+        slots:
+          - { id: task_1, pool: [{ card_type: blank, weight: 1 }] }
+          - { id: task_2, pool: [{ card_type: blank, weight: 1 }] }
+          - { id: action, pool: [{ card_type: modifier, modifier_type: nextAction, weight: 1 }, { card_type: modifier, modifier_type: recurrence, weight: 1 }] }
+          - { id: cadence, pool: [{ card_type: modifier, modifier_type: recurrence, weight: 1 }, { card_type: modifier, modifier_type: deadlinePin, weight: 1 }] }
+          - { id: resource, pool: [{ card_type: resource, resource_id: berry_bush, weight: 1 }] }
+          - { id: coin, pool: [{ card_type: loot, loot_id: coin, amount: 1, weight: 1 }] }
+          - { id: material, pool: [{ card_type: loot, loot_id: parts, amount: 1, weight: 1 }, { card_type: loot, loot_id: paper, amount: 1, weight: 1 }] }
+          - { id: utility, pool: [{ card_type: food, food_id: berries, amount: 1, weight: 1 }] }
+          - id: discovery
+            discovery_policy: { remove_discovered_blueprints: true }
+            pool: [{ card_type: blueprint, blueprint_id: blueprint.assignment, weight: 1 }]
+            fallback_pool: [{ card_type: loot, loot_id: paper, amount: 1, weight: 1 }]
 
-    # Collector deck: does not spawn packs; used as drag target for loot.collect_stack.
     - id: deck.collect
+      kind: collector
       status: unlocked
       base_cost: 0
       free_opens: 0
-      unlock_condition:
-        type: always
-      draws:
-        count: 1
-        rng_pool:
-          - card_type: loot
-            loot_id: coin
-            amount: 1
-            weight: 1
+      unlock_condition: { type: always }
 
     - id: deck.humble_beginnings
-      status: unlocked
+      status: locked
       base_cost: 3
       free_opens: 1
-      unlock_condition:
-        type: always
+      unlock_condition: { type: quest_complete, quest_id: story.first_win }
       draws:
-        count: 3
-        rng_pool:
-          - card_type: blank
-            weight: 30
-          - card_type: modifier
-            modifier_id: next_action
-            weight: 8
-          - card_type: modifier
-            modifier_id: recurring_contract
-            weight: 8
-          - card_type: modifier
-            modifier_id: deadline_pin
-            weight: 5
-          - card_type: loot
-            loot_id: coin
-            amount: 2
-            weight: 18
-          - card_type: loot
-            loot_id: paper
-            amount: 1
-            weight: 12
-          - card_type: resource
-            resource_id: berry_bush
-            weight: 14
-          - card_type: resource
-            resource_id: scrap_pile
-            weight: 5
+        slots:
+          - { id: work, pool: [{ card_type: blank, weight: 3 }, { card_type: task, weight: 1 }] }
+          - { id: modifier, pool: [{ card_type: modifier, modifier_type: nextAction, weight: 1 }, { card_type: modifier, modifier_type: recurrence, weight: 1 }] }
+          - { id: economy, pool: [{ card_type: loot, loot_id: coin, amount: 2, weight: 2 }, { card_type: resource, resource_id: berry_bush, weight: 1 }] }
 
     - id: deck.seeking_wisdom
-      status: unlocked
+      status: locked
       base_cost: 4
       free_opens: 0
-      unlock_condition:
-        type: always
+      unlock_condition: { type: quest_complete, quest_id: story.modifiers_appear }
       draws:
-        count: 4
-        rng_pool:
-          - card_type: modifier
-            modifier_id: context_filter
-            weight: 14
-          - card_type: modifier
-            modifier_id: next_action
-            weight: 10
-          - card_type: modifier
-            modifier_id: importance_seal
-            weight: 9
-          - card_type: modifier
-            modifier_id: deadline_pin
-            weight: 8
-          - card_type: loot
-            loot_id: paper
-            amount: 2
-            weight: 12
-          - card_type: loot
-            loot_id: ink
-            amount: 2
-            weight: 12
-          - card_type: loot
-            loot_id: blueprint_shard
-            amount: 1
-            weight: 2
-          - card_type: resource
-            resource_id: mushroom_patch
-            weight: 8
-          - card_type: blank
-            weight: 10
+        slots:
+          - id: discovery
+            discovery_policy: { remove_discovered_blueprints: true }
+            pool: [{ card_type: blueprint, blueprint_id: blueprint.next_action, weight: 1 }, { card_type: blueprint, blueprint_id: blueprint.recurrence, weight: 1 }, { card_type: blueprint, blueprint_id: blueprint.deadlines, weight: 1 }]
+            fallback_pool: [{ card_type: loot, loot_id: paper, amount: 1, weight: 1 }, { card_type: loot, loot_id: ink, amount: 1, weight: 1 }]
+          - { id: modifier, pool: [{ card_type: modifier, modifier_type: nextAction, weight: 1 }, { card_type: modifier, modifier_type: deadlinePin, weight: 1 }] }
+          - { id: knowledge, pool: [{ card_type: loot, loot_id: paper, amount: 2, weight: 2 }, { card_type: loot, loot_id: ink, amount: 2, weight: 2 }, { card_type: loot, loot_id: blueprint_shard, amount: 1, weight: 1 }] }
+          - { id: utility, pool: [{ card_type: resource, resource_id: mushroom_patch, weight: 1 }, { card_type: blank, weight: 1 }, { card_type: loot, loot_id: coin, amount: 2, weight: 1 }] }
 
     - id: deck.reap_sow
       status: locked
       base_cost: 10
       free_opens: 0
       unlock_condition:
-        type: processed_tasks_gte
-        value: 6
+        all:
+          - { type: quest_complete, quest_id: story.recurring_basics }
+          - { type: processed_tasks_gte, value: 6 }
       draws:
-        count: 4
-        rng_pool:
-          - card_type: resource
-            resource_id: berry_bush
-            weight: 18
-          - card_type: resource
-            resource_id: mushroom_patch
-            weight: 18
-          - card_type: food
-            food_id: berries
-            amount: 1
-            weight: 12
-          - card_type: food
-            food_id: mushroom
-            amount: 1
-            weight: 12
-          - card_type: food
-            food_id: bread
-            amount: 1
-            weight: 8
-          - card_type: loot
-            loot_id: coin
-            amount: 3
-            weight: 10
-          - card_type: modifier
-            modifier_id: schedule_token
-            weight: 8
-          - card_type: loot
-            loot_id: paper
-            amount: 1
-            weight: 6
+        slots:
+          - { id: resource, pool: [{ card_type: resource, resource_id: berry_bush, weight: 1 }, { card_type: resource, resource_id: mushroom_patch, weight: 1 }] }
+          - { id: harvest, pool: [{ card_type: resource, resource_id: scrap_pile, weight: 1 }, { card_type: food, food_id: berries, amount: 1, weight: 1 }] }
+          - { id: food, pool: [{ card_type: food, food_id: mushroom, amount: 1, weight: 1 }, { card_type: food, food_id: bread, amount: 1, weight: 1 }] }
+          - { id: economy, pool: [{ card_type: loot, loot_id: coin, amount: 3, weight: 1 }, { card_type: loot, loot_id: paper, amount: 1, weight: 1 }] }
 
     - id: deck.organization
       status: locked
       base_cost: 15
       free_opens: 0
-      unlock_condition:
-        type: processed_tasks_gte
-        value: 12
+      unlock_condition: { type: quest_complete, quest_id: story.knowledge }
       draws:
-        count: 3
-        rng_pool:
-          - card_type: modifier
-            modifier_id: recurring_contract
-            weight: 14
-          - card_type: modifier
-            modifier_id: deadline_pin
-            weight: 12
-          - card_type: modifier
-            modifier_id: importance_seal
-            weight: 10
-          - card_type: modifier
-            modifier_id: context_filter
-            weight: 14
-          - card_type: modifier
-            modifier_id: next_action
-            weight: 8
-          - card_type: loot
-            loot_id: ink
-            amount: 2
-            weight: 12
-          - card_type: loot
-            loot_id: paper
-            amount: 2
-            weight: 12
-          - card_type: loot
-            loot_id: blueprint_shard
-            amount: 1
-            weight: 2
-          - card_type: blank
-            weight: 6
+        slots:
+          - { id: modifier, pool: [{ card_type: modifier, modifier_type: recurrence, weight: 1 }, { card_type: modifier, modifier_type: deadlinePin, weight: 1 }, { card_type: modifier, modifier_type: nextAction, weight: 1 }, { card_type: modifier, modifier_type: scheduled, weight: 1 }] }
+          - id: knowledge
+            discovery_policy: { remove_discovered_blueprints: true }
+            pool: [{ card_type: blueprint, blueprint_id: blueprint.scheduled, weight: 1 }, { card_type: blueprint, blueprint_id: blueprint.automation, weight: 1 }]
+            fallback_pool: [{ card_type: loot, loot_id: ink, amount: 2, weight: 1 }]
+          - { id: economy, pool: [{ card_type: loot, loot_id: paper, amount: 2, weight: 1 }, { card_type: loot, loot_id: coin, amount: 2, weight: 1 }] }
 
     - id: deck.survival
       status: locked
       base_cost: 12
       free_opens: 0
-      unlock_condition:
-        type: processed_tasks_gte
-        value: 8
+      unlock_condition: { type: quest_complete, quest_id: story.deadlines }
       draws:
-        count: 3
-        rng_pool:
-          - card_type: resource
-            resource_id: berry_bush
-            weight: 16
-          - card_type: resource
-            resource_id: mushroom_patch
-            weight: 16
-          - card_type: food
-            food_id: berries
-            amount: 1
-            weight: 10
-          - card_type: food
-            food_id: mushroom
-            amount: 1
-            weight: 10
-          - card_type: food
-            food_id: bread
-            amount: 1
-            weight: 12
-          - card_type: loot
-            loot_id: coin
-            amount: 3
-            weight: 12
-          - card_type: modifier
-            modifier_id: schedule_token
-            weight: 8
+        slots:
+          - { id: resource, pool: [{ card_type: resource, resource_id: berry_bush, weight: 1 }, { card_type: resource, resource_id: mushroom_patch, weight: 1 }] }
+          - { id: food, pool: [{ card_type: food, food_id: berries, amount: 1, weight: 1 }, { card_type: food, food_id: mushroom, amount: 1, weight: 1 }] }
+          - { id: utility, pool: [{ card_type: food, food_id: bread, amount: 1, weight: 1 }, { card_type: loot, loot_id: coin, amount: 3, weight: 1 }] }
 
     - id: deck.armory
       status: locked
       base_cost: 15
       free_opens: 0
-      unlock_condition:
-        type: zombies_seen_gte
-        value: 2
+      unlock_condition: { type: quest_complete, quest_id: story.first_cleanup }
       draws:
-        count: 3
-        rng_pool:
-          - card_type: modifier
-            modifier_id: deadline_pin
-            weight: 14
-          - card_type: modifier
-            modifier_id: schedule_token
-            weight: 14
-          - card_type: modifier
-            modifier_id: importance_seal
-            weight: 10
-          - card_type: loot
-            loot_id: coin
-            amount: 4
-            weight: 14
-          - card_type: loot
-            loot_id: parts
-            amount: 2
-            weight: 12
-          - card_type: loot
-            loot_id: gear
-            amount: 1
-            weight: 8
-          - card_type: loot
-            loot_id: paper
-            amount: 1
-            weight: 6
-          - card_type: blank
-            weight: 4
+        slots:
+          - { id: defense, pool: [{ card_type: modifier, modifier_type: deadlinePin, weight: 1 }, { card_type: modifier, modifier_type: scheduled, weight: 1 }] }
+          - { id: parts, pool: [{ card_type: loot, loot_id: parts, amount: 2, weight: 1 }, { card_type: loot, loot_id: gear, amount: 1, weight: 1 }] }
+          - { id: loot, pool: [{ card_type: loot, loot_id: coin, amount: 4, weight: 1 }, { card_type: loot, loot_id: paper, amount: 1, weight: 1 }] }
 
     - id: deck.explorers
       status: locked
       base_cost: 20
       free_opens: 0
-      unlock_condition:
-        type: processed_tasks_gte
-        value: 18
+      unlock_condition: { type: quest_complete, quest_id: story.automation_first_rule }
       draws:
-        count: 3
-        rng_pool:
-          - card_type: resource
-            resource_id: scrap_pile
-            weight: 16
-          - card_type: resource
-            resource_id: mushroom_patch
-            weight: 8
-          - card_type: loot
-            loot_id: blueprint_shard
-            amount: 1
-            weight: 8
-          - card_type: loot
-            loot_id: gear
-            amount: 1
-            weight: 10
-          - card_type: loot
-            loot_id: parts
-            amount: 2
-            weight: 12
-          - card_type: loot
-            loot_id: coin
-            amount: 5
-            weight: 12
-          - card_type: modifier
-            modifier_id: next_action
-            weight: 8
-          - card_type: modifier
-            modifier_id: context_filter
-            weight: 6
-          - card_type: food
-            food_id: bread
-            amount: 1
-            weight: 6
+        slots:
+          - { id: material, pool: [{ card_type: resource, resource_id: scrap_pile, weight: 1 }, { card_type: resource, resource_id: mushroom_patch, weight: 1 }] }
+          - id: rare
+            discovery_policy: { remove_discovered_blueprints: true }
+            pool: [{ card_type: blueprint, blueprint_id: blueprint.automation, weight: 1 }, { card_type: loot, loot_id: gear, amount: 1, weight: 2 }]
+            fallback_pool: [{ card_type: loot, loot_id: blueprint_shard, amount: 1, weight: 1 }, { card_type: loot, loot_id: gear, amount: 1, weight: 1 }]
+          - { id: utility, pool: [{ card_type: modifier, modifier_type: nextAction, weight: 1 }, { card_type: food, food_id: bread, amount: 1, weight: 1 }, { card_type: loot, loot_id: coin, amount: 5, weight: 1 }] }
 
 zombies:
   types:

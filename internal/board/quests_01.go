@@ -64,14 +64,17 @@ func instantiateQuest(meta *BoardMeta, def questDefinition, day int, week int) *
 			cardCount = 1
 		}
 		rewards = append(rewards, QuestRewardState{
-			Kind:       normalizeQuestOp(reward.Kind),
-			Currency:   strings.TrimSpace(strings.ToLower(reward.Currency)),
-			Amount:     reward.Amount,
-			TableID:    strings.TrimSpace(strings.ToLower(reward.TableID)),
-			CardType:   strings.TrimSpace(strings.ToLower(reward.CardType)),
-			CardCount:  cardCount,
-			CardCharge: reward.CardUsage,
-			XP:         reward.XP,
+			Kind:         normalizeQuestOp(reward.Kind),
+			Currency:     strings.TrimSpace(strings.ToLower(reward.Currency)),
+			Amount:       reward.Amount,
+			TableID:      strings.TrimSpace(strings.ToLower(reward.TableID)),
+			CardType:     strings.TrimSpace(strings.ToLower(reward.CardType)),
+			ModifierType: strings.TrimSpace(reward.ModifierType),
+			LootID:       strings.TrimSpace(reward.LootID),
+			BlueprintID:  strings.TrimSpace(reward.BlueprintID),
+			CardCount:    cardCount,
+			CardCharge:   reward.CardUsage,
+			XP:           reward.XP,
 		})
 	}
 
@@ -312,8 +315,17 @@ func (s *Service) refreshQuestState(ctx context.Context, state *State) error {
 	}
 
 	story := questStoryDefinitionForWeek(week, catalog)
+	story.Type = questTypeSeasonal
 	if !hasQuest(quests, story.ID) {
 		quests.Active = append(quests.Active, instantiateQuest(meta, story, day, week))
+	}
+	for _, permanent := range catalog.StoryProgression {
+		if hasQuest(quests, permanent.ID) || questPermanentlyCompleted(quests, permanent.ID) {
+			continue
+		}
+		if storyPrerequisitesComplete(quests, permanent) {
+			quests.Active = append(quests.Active, instantiateQuest(meta, permanent, day, week))
+		}
 	}
 
 	if boss, ok := catalog.BossesByWeek[week]; ok && !hasQuest(quests, boss.ID) {

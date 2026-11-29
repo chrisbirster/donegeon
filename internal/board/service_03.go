@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"math"
 	"strings"
+	"time"
 
 	"donegeon/internal/tenant"
 )
@@ -46,6 +47,9 @@ func (s *Service) cmdDeckOpenPack(ctx context.Context, state *State, args map[st
 	deckCfg, ok := s.deckConfigByID(deckID)
 	if !ok {
 		return nil, fmt.Errorf("deck not found in config: %s", deckID)
+	}
+	if deckCfg.Kind == "collector" {
+		return nil, fmt.Errorf("collector deck cannot be opened as a normal pack")
 	}
 	if unlocked, reason := s.isDeckUnlocked(ctx, state, deckCfg); !unlocked {
 		return nil, fmt.Errorf("deck is locked: %s", reason)
@@ -111,6 +115,16 @@ func (s *Service) cmdDeckOpenPack(ctx context.Context, state *State, args map[st
 
 	rng := s.newDeckRand(state, deckCfg.ID, packStackID, seedArg)
 	drawPlan := make([]weightedDeckDraw, 0, count)
+	if len(deckCfg.Slots) > 0 {
+		for _, slot := range deckCfg.Slots {
+			drawn, err := resolveDeckSlot(slot, ensureDiscovery(meta).Blueprints, rng)
+			if err != nil {
+				return nil, err
+			}
+			drawPlan = append(drawPlan, drawn)
+		}
+		count = len(drawPlan)
+	}
 	if deckCfg.ID == "deck.first_day" && deckOpenCountAtSpawn == 0 {
 		for _, starter := range s.firstDayStarterDraws() {
 			if len(drawPlan) >= count {
@@ -119,7 +133,7 @@ func (s *Service) cmdDeckOpenPack(ctx context.Context, state *State, args map[st
 			drawPlan = append(drawPlan, starter)
 		}
 	}
-	for len(drawPlan) < count {
+	for len(deckCfg.Slots) == 0 && len(drawPlan) < count {
 		drawn, err := pickWeightedDeckEntry(deckCfg.DrawPool, rng)
 		if err != nil {
 			return nil, err
@@ -137,6 +151,10 @@ func (s *Service) cmdDeckOpenPack(ctx context.Context, state *State, args map[st
 		x := origin.X + int(math.Cos(angle)*float64(radius))
 		y := origin.Y + int(math.Sin(angle)*(float64(radius)*0.72))
 		created = append(created, createSingleCardStack(state, defID, Point{X: x, Y: y}, data))
+		RecordCardDiscovery(meta, defID, time.Now())
+		if drawn.CardType == "blueprint" {
+			_, _ = DiscoverBlueprint(meta, s.cfg, drawn.BlueprintID, time.Now())
+		}
 	}
 	incrementQuestMetric(meta, "open_deck", deckCfg.ID, 1)
 	return map[string]any{

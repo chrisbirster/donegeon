@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"math/rand"
 	"strings"
+	"time"
 )
 
 func (s *Service) cmdQuestClaimReward(ctx context.Context, state *State, args map[string]any) (any, error) {
@@ -143,47 +144,34 @@ func questRewardFromSpec(spec questRewardSpec) QuestRewardState {
 		cardCount = 1
 	}
 	return QuestRewardState{
-		Kind:       normalizeQuestOp(spec.Kind),
-		Currency:   strings.TrimSpace(strings.ToLower(spec.Currency)),
-		Amount:     spec.Amount,
-		TableID:    strings.TrimSpace(strings.ToLower(spec.TableID)),
-		CardType:   strings.TrimSpace(strings.ToLower(spec.CardType)),
-		CardCount:  cardCount,
-		CardCharge: spec.CardUsage,
-		XP:         spec.XP,
+		Kind:         normalizeQuestOp(spec.Kind),
+		Currency:     strings.TrimSpace(strings.ToLower(spec.Currency)),
+		Amount:       spec.Amount,
+		TableID:      strings.TrimSpace(strings.ToLower(spec.TableID)),
+		CardType:     strings.TrimSpace(strings.ToLower(spec.CardType)),
+		ModifierType: strings.TrimSpace(spec.ModifierType),
+		LootID:       strings.TrimSpace(spec.LootID),
+		BlueprintID:  strings.TrimSpace(spec.BlueprintID),
+		CardCount:    cardCount,
+		CardCharge:   spec.CardUsage,
+		XP:           spec.XP,
 	}
 }
 
-func questCardToBoardDef(cardType string) (string, map[string]any, bool) {
+func questCardToBoardDef(cardType, modifierType, lootID string) (string, map[string]any, bool) {
 	switch strings.TrimSpace(strings.ToLower(cardType)) {
-	case "blank_task":
+	case "blank":
 		return "task.blank", map[string]any{"title": "Quest reward task"}, true
+	case "modifier":
+		defID := canonicalModifierDefID(modifierType)
+		return defID, map[string]any{}, defID != ""
+	case "loot":
+		if strings.TrimSpace(lootID) == "" {
+			return "", nil, false
+		}
+		return "loot." + strings.TrimSpace(lootID), map[string]any{"amount": 1}, true
 	case "villager":
 		return "villager.basic", map[string]any{}, true
-	case "recurring_contract":
-		return "mod.recurring_contract", map[string]any{}, true
-	case "deadline_pin":
-		return "mod.deadline_pin", map[string]any{}, true
-	case "schedule_token":
-		return "mod.schedule_token", map[string]any{}, true
-	case "importance_seal":
-		return "mod.importance_seal", map[string]any{}, true
-	case "cleanup_tool":
-		return "mod.cleanup_tool", map[string]any{}, true
-	case "coin_card":
-		return "loot.coin", map[string]any{"amount": 1}, true
-	case "paper_card":
-		return "loot.paper", map[string]any{"amount": 1}, true
-	case "ink_card":
-		return "loot.ink", map[string]any{"amount": 1}, true
-	case "gear_card":
-		return "loot.gear", map[string]any{"amount": 1}, true
-	case "parts_card":
-		return "loot.parts", map[string]any{"amount": 1}, true
-	case "integration_core_part":
-		return "loot.parts", map[string]any{"amount": 2}, true
-	case "blueprint_shard":
-		return "loot.parts", map[string]any{"amount": 1}, true
 	default:
 		return "", nil, false
 	}
@@ -249,7 +237,7 @@ func (s *Service) applyQuestReward(state *State, reward QuestRewardState, rng *r
 			XP:   xp,
 		}}, nil, nil
 	case "card":
-		defID, data, ok := questCardToBoardDef(reward.CardType)
+		defID, data, ok := questCardToBoardDef(reward.CardType, reward.ModifierType, reward.LootID)
 		if !ok {
 			return nil, nil, fmt.Errorf("unsupported quest reward card type: %s", reward.CardType)
 		}
@@ -270,11 +258,22 @@ func (s *Service) applyQuestReward(state *State, reward QuestRewardState, rng *r
 			created = append(created, stack)
 		}
 		return []QuestRewardState{{
-			Kind:       "card",
-			CardType:   strings.TrimSpace(strings.ToLower(reward.CardType)),
-			CardCount:  count,
-			CardCharge: reward.CardCharge,
+			Kind:         "card",
+			CardType:     strings.TrimSpace(strings.ToLower(reward.CardType)),
+			CardCount:    count,
+			CardCharge:   reward.CardCharge,
+			ModifierType: reward.ModifierType,
+			LootID:       reward.LootID,
 		}}, created, nil
+	case "blueprint":
+		discovered, err := DiscoverBlueprint(meta, s.cfg, reward.BlueprintID, time.Now())
+		if err != nil {
+			return nil, nil, err
+		}
+		if !discovered {
+			return nil, nil, nil
+		}
+		return []QuestRewardState{{Kind: "blueprint", BlueprintID: reward.BlueprintID}}, nil, nil
 	case "roll_table":
 		tableID := strings.TrimSpace(strings.ToLower(reward.TableID))
 		table, ok := s.quests.RewardTables[tableID]

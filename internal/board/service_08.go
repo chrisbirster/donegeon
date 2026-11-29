@@ -184,6 +184,9 @@ func countZombieStacks(state *State) int {
 }
 
 func (s *Service) isDeckUnlocked(ctx context.Context, state *State, deckCfg deckConfig) (bool, string) {
+	if len(deckCfg.UnlockCondition) > 0 {
+		return s.evaluateDeckUnlockCondition(ctx, state, deckCfg.UnlockCondition)
+	}
 	condType := strings.ToLower(strings.TrimSpace(deckCfg.Unlock.Type))
 	switch condType {
 	case "", "always", "unlocked":
@@ -223,6 +226,41 @@ func (s *Service) isDeckUnlocked(ctx context.Context, state *State, deckCfg deck
 		return false, fmt.Sprintf("zombies seen %d/%d", seen, need)
 	default:
 		return false, fmt.Sprintf("unsupported unlock condition: %s", condType)
+	}
+}
+
+func (s *Service) evaluateDeckUnlockCondition(ctx context.Context, state *State, condition map[string]any) (bool, string) {
+	if rawAll, ok := condition["all"]; ok {
+		items, ok := rawAll.([]any)
+		if !ok || len(items) == 0 {
+			return false, "empty compound unlock"
+		}
+		for _, raw := range items {
+			child, ok := raw.(map[string]any)
+			if !ok {
+				return false, "invalid compound unlock"
+			}
+			if unlocked, reason := s.evaluateDeckUnlockCondition(ctx, state, child); !unlocked {
+				return false, reason
+			}
+		}
+		return true, ""
+	}
+	t := strings.ToLower(strings.TrimSpace(asString(condition["type"])))
+	switch t {
+	case "", "always":
+		return true, ""
+	case "quest_complete":
+		id := strings.TrimSpace(asString(condition["quest_id"]))
+		if questPermanentlyCompleted(ensureQuestState(ensureMeta(state)), id) {
+			return true, ""
+		}
+		return false, "quest incomplete: " + id
+	case "processed_tasks_gte", "zombies_seen_gte", "day_ticks_gte":
+		legacy := deckConfig{Unlock: deckUnlock{Type: t, Value: intFromAny(condition["value"])}}
+		return s.isDeckUnlocked(ctx, state, legacy)
+	default:
+		return false, "unsupported unlock condition: " + t
 	}
 }
 

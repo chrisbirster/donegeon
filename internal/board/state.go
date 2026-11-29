@@ -60,14 +60,17 @@ type QuestObjectiveState struct {
 }
 
 type QuestRewardState struct {
-	Kind       string `json:"kind"`
-	Currency   string `json:"currency,omitempty"`
-	Amount     int    `json:"amount,omitempty"`
-	TableID    string `json:"tableId,omitempty"`
-	CardType   string `json:"cardType,omitempty"`
-	CardCount  int    `json:"cardCount,omitempty"`
-	CardCharge int    `json:"cardCharge,omitempty"`
-	XP         int    `json:"xp,omitempty"`
+	Kind         string `json:"kind"`
+	Currency     string `json:"currency,omitempty"`
+	Amount       int    `json:"amount,omitempty"`
+	TableID      string `json:"tableId,omitempty"`
+	CardType     string `json:"cardType,omitempty"`
+	ModifierType string `json:"modifierType,omitempty"`
+	LootID       string `json:"lootId,omitempty"`
+	BlueprintID  string `json:"blueprintId,omitempty"`
+	CardCount    int    `json:"cardCount,omitempty"`
+	CardCharge   int    `json:"cardCharge,omitempty"`
+	XP           int    `json:"xp,omitempty"`
 }
 
 type QuestUnlockState struct {
@@ -135,14 +138,16 @@ type QuestState struct {
 }
 
 type BoardMeta struct {
-	Inventory     map[string]int               `json:"inventory,omitempty"`
-	Villagers     map[string]*VillagerProgress `json:"villagers,omitempty"`
-	Progression   *ProgressionState            `json:"progression,omitempty"`
-	Metrics       map[string]int               `json:"metrics,omitempty"`
-	DeckOpen      map[string]int               `json:"deckOpen,omitempty"`
-	StoreReceipts map[string]*StoreReceipt     `json:"storeReceipts,omitempty"`
-	DayTickCount  int                          `json:"dayTickCount,omitempty"`
-	Quests        *QuestState                  `json:"quests,omitempty"`
+	Inventory     map[string]int                `json:"inventory,omitempty"`
+	Villagers     map[string]*VillagerProgress  `json:"villagers,omitempty"`
+	Progression   *ProgressionState             `json:"progression,omitempty"`
+	Metrics       map[string]int                `json:"metrics,omitempty"`
+	DeckOpen      map[string]int                `json:"deckOpen,omitempty"`
+	StoreReceipts map[string]*StoreReceipt      `json:"storeReceipts,omitempty"`
+	DayTickCount  int                           `json:"dayTickCount,omitempty"`
+	Quests        *QuestState                   `json:"quests,omitempty"`
+	Discovery     *DiscoveryState               `json:"discovery,omitempty"`
+	Codex         map[string]CodexCategoryCount `json:"codex,omitempty"`
 }
 
 type Stack struct {
@@ -230,6 +235,7 @@ func (s *State) normalize() {
 			s.Meta.Quests.Unlocked = []QuestUnlockState{}
 		}
 	}
+	ensureDiscovery(&s.Meta)
 	for villagerID, progress := range s.Meta.Villagers {
 		if progress == nil {
 			s.Meta.Villagers[villagerID] = &VillagerProgress{

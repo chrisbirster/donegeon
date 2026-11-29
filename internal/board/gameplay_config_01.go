@@ -76,9 +76,14 @@ func (c *GameplayConfig) Normalize() {
 	if c.Villagers.Actions.EatFood.StaminaCost < 0 {
 		c.Villagers.Actions.EatFood.StaminaCost = 0
 	}
-	if c.Modifiers.GlobalRules.MaxModifiersPerTask <= 0 {
-		c.Modifiers.GlobalRules.MaxModifiersPerTask = 6
+	if c.Modifiers.MaxPerTask <= 0 {
+		c.Modifiers.MaxPerTask = 4
 	}
+	c.Modifiers.GlobalRules.MaxModifiersPerTask = c.Modifiers.MaxPerTask
+	c.Modifiers.GlobalRules.AllowDuplicateTypes = c.Modifiers.AllowDuplicateTypes
+	c.Modifiers.GlobalRules.DuplicateTypeAllowlist = nil
+	c.Rules.Uniqueness.GlobalUniqueModifiers = nil
+	applyDefaultV2Catalogs(c)
 	if strings.TrimSpace(c.Decks.Economy.BaseCostCurrency) == "" {
 		c.Decks.Economy.BaseCostCurrency = "coin"
 	}
@@ -93,12 +98,25 @@ func (c *GameplayConfig) Normalize() {
 		if deck.UnlockCondition == nil {
 			deck.UnlockCondition = map[string]any{"type": "always"}
 		}
-		if len(deck.Draws.RNGPool) == 0 {
+		if len(deck.Draws.RNGPool) == 0 && len(deck.Draws.Slots) == 0 && deck.Kind != "collector" {
 			deck.Draws.RNGPool = []DeckRNGEntry{{CardType: "blank", Weight: 1}}
 		}
 		for j := range deck.Draws.RNGPool {
 			if deck.Draws.RNGPool[j].Weight <= 0 {
 				deck.Draws.RNGPool[j].Weight = 1
+			}
+		}
+		for slotIndex := range deck.Draws.Slots {
+			slot := &deck.Draws.Slots[slotIndex]
+			for entryIndex := range slot.Pool {
+				if slot.Pool[entryIndex].Weight <= 0 {
+					slot.Pool[entryIndex].Weight = 1
+				}
+			}
+			for entryIndex := range slot.FallbackPool {
+				if slot.FallbackPool[entryIndex].Weight <= 0 {
+					slot.FallbackPool[entryIndex].Weight = 1
+				}
 			}
 		}
 	}

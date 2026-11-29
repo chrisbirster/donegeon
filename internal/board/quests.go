@@ -22,14 +22,17 @@ type questObjectiveSpec struct {
 }
 
 type questRewardSpec struct {
-	Kind      string `yaml:"kind"`
-	Currency  string `yaml:"currency,omitempty"`
-	Amount    int    `yaml:"amount,omitempty"`
-	TableID   string `yaml:"table_id,omitempty"`
-	CardType  string `yaml:"card_type,omitempty"`
-	CardCount int    `yaml:"card_count,omitempty"`
-	CardUsage int    `yaml:"card_usage,omitempty"`
-	XP        int    `yaml:"xp,omitempty"`
+	Kind         string `yaml:"kind"`
+	Currency     string `yaml:"currency,omitempty"`
+	Amount       int    `yaml:"amount,omitempty"`
+	TableID      string `yaml:"table_id,omitempty"`
+	CardType     string `yaml:"card_type,omitempty"`
+	ModifierType string `yaml:"modifier_type,omitempty"`
+	LootID       string `yaml:"loot_id,omitempty"`
+	BlueprintID  string `yaml:"blueprint_id,omitempty"`
+	CardCount    int    `yaml:"card_count,omitempty"`
+	CardUsage    int    `yaml:"card_usage,omitempty"`
+	XP           int    `yaml:"xp,omitempty"`
 }
 
 type questUnlockSpec struct {
@@ -45,6 +48,8 @@ type questConsequenceSpec struct {
 
 type questDefinition struct {
 	ID                 string                 `yaml:"id"`
+	Order              int                    `yaml:"order,omitempty"`
+	Prerequisites      []string               `yaml:"prerequisites,omitempty"`
 	TemplateID         string                 `yaml:"template_id,omitempty"`
 	Title              string                 `yaml:"title"`
 	Type               string                 `yaml:"type"`
@@ -242,10 +247,10 @@ var questRewardTables = map[string]questRewardTable{
 		Rolls: 1,
 		Entries: []questRewardTableEntry{
 			{Weight: 40, Reward: questRewardSpec{Kind: "currency", Currency: "coin", Amount: 10}},
-			{Weight: 20, Reward: questRewardSpec{Kind: "card", CardType: "paper_card", CardCount: 1}},
-			{Weight: 20, Reward: questRewardSpec{Kind: "card", CardType: "ink_card", CardCount: 1}},
-			{Weight: 15, Reward: questRewardSpec{Kind: "card", CardType: "coin_card", CardCount: 1}},
-			{Weight: 5, Reward: questRewardSpec{Kind: "card", CardType: "blank_task", CardCount: 1}},
+			{Weight: 20, Reward: questRewardSpec{Kind: "card", CardType: "loot", LootID: "paper", CardCount: 1}},
+			{Weight: 20, Reward: questRewardSpec{Kind: "card", CardType: "loot", LootID: "ink", CardCount: 1}},
+			{Weight: 15, Reward: questRewardSpec{Kind: "card", CardType: "loot", LootID: "coin", CardCount: 1}},
+			{Weight: 5, Reward: questRewardSpec{Kind: "card", CardType: "blank", CardCount: 1}},
 		},
 	},
 	"weekly_story": {
@@ -253,11 +258,11 @@ var questRewardTables = map[string]questRewardTable{
 		Rolls: 1,
 		Entries: []questRewardTableEntry{
 			{Weight: 30, Reward: questRewardSpec{Kind: "currency", Currency: "coin", Amount: 50}},
-			{Weight: 20, Reward: questRewardSpec{Kind: "card", CardType: "recurring_contract", CardCount: 1, CardUsage: 4}},
-			{Weight: 15, Reward: questRewardSpec{Kind: "card", CardType: "deadline_pin", CardCount: 1}},
-			{Weight: 15, Reward: questRewardSpec{Kind: "card", CardType: "schedule_token", CardCount: 1, CardUsage: 2}},
+			{Weight: 20, Reward: questRewardSpec{Kind: "card", CardType: "modifier", ModifierType: "recurrence", CardCount: 1, CardUsage: 4}},
+			{Weight: 15, Reward: questRewardSpec{Kind: "card", CardType: "modifier", ModifierType: "deadlinePin", CardCount: 1}},
+			{Weight: 15, Reward: questRewardSpec{Kind: "card", CardType: "modifier", ModifierType: "scheduled", CardCount: 1, CardUsage: 2}},
 			{Weight: 10, Reward: questRewardSpec{Kind: "card", CardType: "villager", CardCount: 1}},
-			{Weight: 10, Reward: questRewardSpec{Kind: "card", CardType: "blueprint_shard", CardCount: 1}},
+			{Weight: 10, Reward: questRewardSpec{Kind: "card", CardType: "loot", LootID: "blueprint_shard", CardCount: 1}},
 		},
 	},
 	"boss_big": {
@@ -266,9 +271,9 @@ var questRewardTables = map[string]questRewardTable{
 		Entries: []questRewardTableEntry{
 			{Weight: 35, Reward: questRewardSpec{Kind: "currency", Currency: "coin", Amount: 150}},
 			{Weight: 20, Reward: questRewardSpec{Kind: "card", CardType: "villager", CardCount: 1}},
-			{Weight: 20, Reward: questRewardSpec{Kind: "card", CardType: "blueprint_shard", CardCount: 2}},
-			{Weight: 15, Reward: questRewardSpec{Kind: "card", CardType: "recurring_contract", CardCount: 2, CardUsage: 4}},
-			{Weight: 10, Reward: questRewardSpec{Kind: "card", CardType: "integration_core_part", CardCount: 1}},
+			{Weight: 20, Reward: questRewardSpec{Kind: "card", CardType: "loot", LootID: "blueprint_shard", CardCount: 2}},
+			{Weight: 15, Reward: questRewardSpec{Kind: "card", CardType: "modifier", ModifierType: "recurrence", CardCount: 2, CardUsage: 4}},
+			{Weight: 10, Reward: questRewardSpec{Kind: "card", CardType: "loot", LootID: "integration_core_part", CardCount: 1}},
 		},
 	},
 }

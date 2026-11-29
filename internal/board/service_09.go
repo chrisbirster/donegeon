@@ -149,6 +149,16 @@ func (s *Service) responseMeta(meta BoardMeta) BoardMeta {
 	out.Inventory = copyIntMap(meta.Inventory)
 	out.Metrics = copyIntMap(meta.Metrics)
 	out.DeckOpen = copyIntMap(meta.DeckOpen)
+	if meta.Discovery != nil {
+		out.Discovery = &DiscoveryState{Cards: map[string]DiscoveryRecord{}, Blueprints: map[string]DiscoveryRecord{}}
+		for id, record := range meta.Discovery.Cards {
+			out.Discovery.Cards[id] = record
+		}
+		for id, record := range meta.Discovery.Blueprints {
+			out.Discovery.Blueprints[id] = record
+		}
+	}
+	out.Codex = s.cfg.CodexCounts(&meta)
 	if meta.StoreReceipts != nil {
 		out.StoreReceipts = make(map[string]*StoreReceipt, len(meta.StoreReceipts))
 		for key, value := range meta.StoreReceipts {

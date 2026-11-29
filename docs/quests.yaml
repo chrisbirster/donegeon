@@ -2,7 +2,98 @@ meta:
   daily_draw_count: 2
   daily_no_repeat_days: 2
 
-story_labels_by_week:
+story_progression:
+  quests:
+    - id: story.awakening
+      order: 1
+      title: Awakening
+      type: story
+      scope: permanent
+      how_to_complete: Create a task, open First Day, and assign a villager at your own pace.
+      definition_of_done: All onboarding actions have occurred, even across different days.
+      objectives: [{ op: create_task, count: 1 }, { op: open_deck, ref: deck.first_day, count: 1 }, { op: assign_villager, count: 1 }]
+      rewards: [{ kind: currency, currency: coin, amount: 10 }]
+      unlocks: [{ kind: deck, id: deck.first_day }, { kind: system_feature, id: board_view }]
+    - id: story.first_win
+      order: 2
+      title: First Win
+      type: story
+      scope: permanent
+      prerequisites: [story.awakening]
+      objectives: [{ op: process_inbox_count, count: 3 }, { op: complete_task, count: 3 }]
+      rewards: [{ kind: blueprint, blueprint_id: blueprint.assignment }]
+      unlocks: [{ kind: deck, id: deck.humble_beginnings }, { kind: system_feature, id: modifier_stacking }, { kind: system_feature, id: codex }]
+    - id: story.modifiers_appear
+      order: 3
+      title: Modifiers Appear
+      type: story
+      scope: permanent
+      prerequisites: [story.first_win]
+      objectives: [{ op: apply_modifier, ref: nextAction, count: 1 }, { op: apply_modifier, ref: recurrence, count: 1 }]
+      rewards: [{ kind: blueprint, blueprint_id: blueprint.next_action }, { kind: blueprint, blueprint_id: blueprint.recurrence }, { kind: card, card_type: modifier, modifier_type: deadlinePin, card_count: 1 }]
+      unlocks: [{ kind: deck, id: deck.seeking_wisdom }, { kind: system_feature, id: due_dates }]
+    - id: story.recurring_basics
+      order: 4
+      title: Recurring Basics
+      type: story
+      scope: permanent
+      prerequisites: [story.modifiers_appear]
+      objectives: [{ op: complete_recurring_occurrence, count: 1 }]
+      rewards: [{ kind: blueprint, blueprint_id: blueprint.resources }]
+      unlocks: [{ kind: deck, id: deck.reap_sow }, { kind: system_feature, id: resource_gathering }]
+    - id: story.deadlines
+      order: 5
+      title: Deadlines
+      type: story
+      scope: permanent
+      prerequisites: [story.recurring_basics]
+      objectives: [{ op: apply_modifier, ref: deadlinePin, count: 1 }, { op: complete_task_before_deadline, count: 1 }]
+      rewards: [{ kind: blueprint, blueprint_id: blueprint.deadlines }]
+      unlocks: [{ kind: deck, id: deck.survival }]
+    - id: story.first_cleanup
+      order: 6
+      title: First Cleanup
+      type: story
+      scope: permanent
+      prerequisites: [story.deadlines]
+      objectives: [{ op: clear_zombie, count: 1 }]
+      unlocks: [{ kind: deck, id: deck.armory }]
+    - id: story.stamina_matters
+      order: 7
+      title: Stamina Matters
+      type: story
+      scope: permanent
+      prerequisites: [story.first_cleanup]
+      objectives: [{ op: gather_resource_cycle, count: 1 }, { op: eat_food, count: 1 }]
+    - id: story.knowledge
+      order: 8
+      title: Knowledge Is Power
+      type: story
+      scope: permanent
+      prerequisites: [story.stamina_matters]
+      objectives: [{ op: discover_blueprint, count: 3 }, { op: open_deck, ref: deck.seeking_wisdom, count: 1 }]
+      rewards: [{ kind: blueprint, blueprint_id: blueprint.scheduled }, { kind: card, card_type: modifier, modifier_type: scheduled, card_count: 1 }]
+      unlocks: [{ kind: deck, id: deck.organization }, { kind: system_feature, id: calendar_integration }]
+    - id: story.scheduled_work
+      order: 9
+      title: Scheduled Work
+      type: story
+      scope: permanent
+      prerequisites: [story.knowledge]
+      objectives: [{ op: apply_modifier, ref: scheduled, count: 1 }, { op: calendar_event_synced, count: 1 }]
+      rewards: [{ kind: blueprint, blueprint_id: blueprint.automation }]
+      unlocks: [{ kind: system_feature, id: automations }]
+    - id: story.automation_first_rule
+      order: 10
+      title: "Automation: First Rule"
+      type: story
+      scope: permanent
+      prerequisites: [story.scheduled_work]
+      objectives: [{ op: run_automation, count: 1 }]
+      rewards: [{ kind: currency, currency: coin, amount: 100 }]
+      unlocks: [{ kind: deck, id: deck.explorers }]
+
+seasonal_labels_by_week:
   1: { id: W01_Awakening, title: "Awakening" }
   2: { id: W02_InboxToProject, title: "Inbox to Project" }
   3: { id: W03_ModifiersAppear, title: "Modifiers Appear" }
@@ -18,7 +109,7 @@ story_labels_by_week:
   43: { id: W43_AutomationFirstRule, title: "Automation: First Rule" }
   52: { id: W52_YearEnd, title: "Year End: The Eternal Backlog" }
 
-weekly_story_overrides_by_week:
+seasonal_challenges_by_week:
   1:
     how_to_complete: "Create one task, open First Day deck one time, and assign one villager."
     definition_of_done: "All three onboarding actions are complete in the same week."
@@ -38,30 +129,8 @@ weekly_story_overrides_by_week:
         count: 1
         time_window: this_week
     unlocks:
-      - kind: deck
-        id: deck.first_day
-      - kind: system_feature
-        id: board_view
-  5:
-    unlocks:
-      - kind: system_feature
-        id: due_dates
-  13:
-    unlocks:
-      - kind: deck
-        id: deck.maintenance
-  26:
-    unlocks:
-      - kind: building
-        id: routine_farm
-  39:
-    unlocks:
-      - kind: system_feature
-        id: calendar_integration
-  43:
-    unlocks:
-      - kind: system_feature
-        id: automations
+      - { kind: deck, id: deck.first_day }
+      - { kind: system_feature, id: board_view }
 
 bosses_by_week:
   1:
@@ -334,13 +403,13 @@ reward_tables:
       - weight: 40
         reward: { kind: currency, currency: coin, amount: 10 }
       - weight: 20
-        reward: { kind: card, card_type: paper_card, card_count: 1 }
+        reward: { kind: card, card_type: loot, loot_id: paper, card_count: 1 }
       - weight: 20
-        reward: { kind: card, card_type: ink_card, card_count: 1 }
+        reward: { kind: card, card_type: loot, loot_id: ink, card_count: 1 }
       - weight: 15
-        reward: { kind: card, card_type: coin_card, card_count: 1 }
+        reward: { kind: card, card_type: loot, loot_id: coin, card_count: 1 }
       - weight: 5
-        reward: { kind: card, card_type: blank_task, card_count: 1 }
+        reward: { kind: card, card_type: blank, card_count: 1 }
 
   weekly_story:
     id: weekly_story
@@ -349,15 +418,15 @@ reward_tables:
       - weight: 30
         reward: { kind: currency, currency: coin, amount: 50 }
       - weight: 20
-        reward: { kind: card, card_type: recurring_contract, card_count: 1, card_usage: 4 }
+        reward: { kind: card, card_type: modifier, modifier_type: recurrence, card_count: 1, card_usage: 4 }
       - weight: 15
-        reward: { kind: card, card_type: deadline_pin, card_count: 1 }
+        reward: { kind: card, card_type: modifier, modifier_type: deadlinePin, card_count: 1 }
       - weight: 15
-        reward: { kind: card, card_type: schedule_token, card_count: 1, card_usage: 2 }
+        reward: { kind: card, card_type: modifier, modifier_type: scheduled, card_count: 1, card_usage: 2 }
       - weight: 10
         reward: { kind: card, card_type: villager, card_count: 1 }
       - weight: 10
-        reward: { kind: card, card_type: blueprint_shard, card_count: 1 }
+        reward: { kind: card, card_type: loot, loot_id: blueprint_shard, card_count: 1 }
 
   boss_big:
     id: boss_big
@@ -368,8 +437,8 @@ reward_tables:
       - weight: 20
         reward: { kind: card, card_type: villager, card_count: 1 }
       - weight: 20
-        reward: { kind: card, card_type: blueprint_shard, card_count: 2 }
+        reward: { kind: card, card_type: loot, loot_id: blueprint_shard, card_count: 2 }
       - weight: 15
-        reward: { kind: card, card_type: recurring_contract, card_count: 2, card_usage: 4 }
+        reward: { kind: card, card_type: modifier, modifier_type: recurrence, card_count: 2, card_usage: 4 }
       - weight: 10
-        reward: { kind: card, card_type: integration_core_part, card_count: 1 }
+        reward: { kind: card, card_type: loot, loot_id: integration_core_part, card_count: 1 }
