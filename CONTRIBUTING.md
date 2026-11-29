@@ -10,7 +10,7 @@ By contributing to this repository, you agree that your contribution is licensed
 
 ## Development requirements
 
-- Go 1.26.7+
+- Go 1.26.9+
 - Node.js 22+
 - npm 10+
 
@@ -47,6 +47,14 @@ Keep durable domain behavior on the Go side.
 Go owns persisted task/project/workspace rules, authentication/authorization, board command validation, progression, persistence, and integrations. SolidJS owns browser presentation, interaction state, local caching, optimistic presentation, and other client-only concerns.
 
 A browser-side preview may duplicate a small deterministic rule when it improves responsiveness, but persistence and final validation must still go through the server-authoritative implementation.
+
+See [the architecture map](docs/architecture.md) for entry points and code locations.
+Name files for their responsibility (for example, `quest_rewards.go` or
+`billing_handlers.go`) rather than adding numbered continuations such as
+`service_01.go`. Keep a move separate from a behavior change when practical.
+Prefer a cohesive file in the existing package before introducing a new package;
+new packages should have a clear dependency direction and a small public API.
+Run `python3 scripts/check-go-filenames.py` to check Go source filenames.
 
 ## Tests
 

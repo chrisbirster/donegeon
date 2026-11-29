@@ -1,5 +1,10 @@
 # Modular architecture and Solid 2 refactor
 
+> Historical proposal: its TypeScript ownership and SQLite-only goals do not
+> describe the current system. See [architecture.md](architecture.md) for the
+> current boundaries and [repository-revamp-plan.md](repository-revamp-plan.md)
+> for the active readability work.
+
 ## Goals
 
 - Keep SQLite as the only runtime database and preserve existing migrations.

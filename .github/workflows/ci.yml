@@ -55,6 +55,9 @@ jobs:
       - name: Vet
         run: go vet ./...
 
+      - name: Check Go source filenames
+        run: python3 scripts/check-go-filenames.py
+
       - name: Test
         run: go test ./...
 

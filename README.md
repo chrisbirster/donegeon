@@ -20,8 +20,8 @@ donegeon/
 │   ├── quickadd/            server-authoritative quick-add parsing
 │   ├── account/             users, sessions, teams, invitations, billing state
 │   ├── calendar/            calendar integrations
-│   └── httpapi/             HTTP transport and middleware
-├── migrations/              database migrations
+│   ├── httpapi/             HTTP transport and middleware
+│   └── database/            embedded SQL queries and migrations
 ├── docs/                    architecture, specs, quests, and audit material
 ├── web/
 │   ├── apps/client/         authenticated SolidJS application
@@ -81,17 +81,17 @@ The UI should not become an independent source of truth for durable task or game
 
 ### Server
 
-- Go 1.26.7
+- Go 1.26.9
 - `net/http`
 - SQLite for local/self-hosted use
 - Turso/libSQL for the hosted deployment
-- SQL migrations in `migrations/`
+- SQL migrations in `internal/database/migrations/`
 
 ### Web
 
 - SolidJS 2 release-candidate packages
 - Solid Router 2 prerelease
-- Vite 7
+- Vite 8
 - TanStack Solid Query
 - Linaria / WyW-in-JS
 - Playwright

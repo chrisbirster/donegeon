@@ -1,5 +1,22 @@
 # Repository readability and structure plan
 
+## Implementation status
+
+The `codex/repository-revamp` integration branch merges the preserved snapshot,
+current main and the M5 tip identified below. The incomplete marketing
+stylesheet was restored to the matching main version; its alternative remains
+in the preservation commit. The 26 numbered Go continuation files have been
+renamed without changing their contents, the marketing home styles have semantic
+names, and an architecture map and filename check have been added.
+
+This is not yet merge-ready. The M5 theme test reports raw colors in the
+combined client sources; reconcile the palettes and verify light and dark
+themes visually. Other client and marketing components still use numbered style
+names. Several newly named Go files contain multiple responsibilities and need
+focused splits. Review progression V2 and the account split against their
+intended behavior, run the full browser and deployment checks, and review the
+integration with the team before promoting it. Recheck remote tips first.
+
 ## Starting point and decisions
 
 The preserved working tree is commit `489d725`, based on M5 commit `79aa715`. The remote M5 branch advanced to `85f825d`; remote `main` advanced independently to `6ff7d2a` (observed 2026-11-29). Neither the snapshot nor M5 is established as the latest releasable product state merely by commit date. Preserve both histories and reconcile them on a review branch based on current `main`; do not force-push or deploy the snapshot. Check current remote tips again when starting.
