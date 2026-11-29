@@ -57,7 +57,7 @@ export const completeStamp = css`
   transform: rotate(-8deg);
 `;
 
-export const style1 = css`
+export const heroLayout = css`
 display: grid;
 gap: calc(var(--spacing) * 10);
 @media (width >= 64rem) {
@@ -68,11 +68,11 @@ gap: calc(var(--spacing) * 10);
   }
 `;
 
-export const style2 = css`
+export const eyebrow = css`
 color: #9fe8b4; font-size: .75rem; font-weight: 700; letter-spacing: .18em; margin: 0 0 .6rem; text-transform: uppercase;
 `;
 
-export const style3 = css`
+export const heroTitle = css`
 max-width: var(--container-4xl);
 font-size: var(--text-5xl);
   line-height: var(--tw-leading, var(--text-5xl--line-height));
@@ -91,7 +91,7 @@ text-transform: uppercase;
 text-shadow: 5px 6px 0 #05040c, 0 0 24px rgba(255,32,114,.16);
 `;
 
-export const style4 = css`
+export const heroDescription = css`
 margin-top: calc(var(--spacing) * 6);
 max-width: var(--container-2xl);
 font-size: var(--text-lg);
@@ -105,14 +105,14 @@ color: var(--text-soft);
   }
 `;
 
-export const style5 = css`
+export const heroActions = css`
 margin-top: calc(var(--spacing) * 8);
 display: flex;
 flex-wrap: wrap;
 gap: calc(var(--spacing) * 3);
 `;
 
-export const style6 = css`
+export const primaryAction = css`
 display: inline-flex;
 border-radius: calc(infinity * 1px);
 background-color: var(--accent);
@@ -133,7 +133,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-export const style7 = css`
+export const secondaryAction = css`
 display: inline-flex;
 border-radius: calc(infinity * 1px);
 border-style: var(--tw-border-style);
@@ -162,7 +162,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-export const style8 = css`
+export const heroStats = css`
 margin-top: calc(var(--spacing) * 10);
 display: grid;
 gap: calc(var(--spacing) * 4);
@@ -171,7 +171,7 @@ gap: calc(var(--spacing) * 4);
   }
 `;
 
-export const style9 = css`
+export const heroStat = css`
 border-radius: 1.6rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -182,7 +182,7 @@ padding: calc(var(--spacing) * 5);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-export const style10 = css`
+export const heroStatLabel = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 --tw-tracking: 0.18em;
@@ -191,7 +191,7 @@ color: var(--text-muted);
 text-transform: uppercase;
 `;
 
-export const style11 = css`
+export const heroStatValue = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-4xl);
   line-height: var(--tw-leading, var(--text-4xl--line-height));
@@ -201,14 +201,14 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-export const style12 = css`
+export const heroStatDescription = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 color: var(--text-soft);
 `;
 
-export const style13 = css`
+export const missionBoardPanel = css`
 border-radius: 2rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -219,33 +219,7 @@ padding: calc(var(--spacing) * 7);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-export const style14 = css`
-margin-top: calc(var(--spacing) * 5);
-:where(& > :not(:last-child)) {
-    --tw-space-y-reverse: 0;
-    margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
-    margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
-  }
-`;
-
-export const style15 = css`
-border-radius: 1.3rem;
-border-style: var(--tw-border-style);
-  border-width: 1px;
-border-color: rgba(255,255,255,0.08);
-background-color: rgba(255,255,255,0.03);
-padding: calc(var(--spacing) * 4);
-`;
-
-export const style16 = css`
-font-size: var(--text-sm);
-  line-height: var(--tw-leading, var(--text-sm--line-height));
---tw-font-weight: var(--font-weight-semibold);
-  font-weight: var(--font-weight-semibold);
-color: var(--color-white);
-`;
-
-export const style17 = css`
+export const resourceExcerpt = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
@@ -254,18 +228,18 @@ font-size: var(--text-sm);
 color: var(--text-soft);
 `;
 
-export const style18 = css`
+export const featureSection = css`
 margin-top: calc(var(--spacing) * 20);
 `;
 
-export const style19 = css`
+export const sectionHeader = css`
 display: flex;
 align-items: flex-end;
 justify-content: space-between;
 gap: calc(var(--spacing) * 4);
 `;
 
-export const style20 = css`
+export const featureSectionTitle = css`
 font-size: var(--text-3xl);
   line-height: var(--tw-leading, var(--text-3xl--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -278,7 +252,7 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-export const style21 = css`
+export const sectionLink = css`
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -294,7 +268,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-export const style22 = css`
+export const featureGrid = css`
 margin-top: calc(var(--spacing) * 8);
 display: grid;
 gap: calc(var(--spacing) * 5);
@@ -303,7 +277,7 @@ gap: calc(var(--spacing) * 5);
   }
 `;
 
-export const style23 = css`
+export const featureCard = css`
 border-radius: 1.8rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -314,14 +288,14 @@ padding: calc(var(--spacing) * 6);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-export const style24 = css`
+export const featureCategoryWrap = css`
 display: flex;
 align-items: center;
 justify-content: space-between;
 gap: calc(var(--spacing) * 4);
 `;
 
-export const style25 = css`
+export const featureCategory = css`
 border-radius: calc(infinity * 1px);
 background-color: rgba(138,228,163,0.12);
 padding-inline: calc(var(--spacing) * 3);
@@ -336,7 +310,7 @@ color: #9fe8b4;
 text-transform: uppercase;
 `;
 
-export const style26 = css`
+export const featureTitle = css`
 margin-top: calc(var(--spacing) * 4);
 font-size: var(--text-2xl);
   line-height: var(--tw-leading, var(--text-2xl--line-height));
@@ -346,7 +320,7 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-export const style27 = css`
+export const cardDescription = css`
 margin-top: calc(var(--spacing) * 3);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
@@ -355,7 +329,7 @@ font-size: var(--text-sm);
 color: var(--text-soft);
 `;
 
-export const style28 = css`
+export const featureList = css`
 margin-top: calc(var(--spacing) * 5);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -367,7 +341,7 @@ font-size: var(--text-sm);
 color: var(--text-main);
 `;
 
-export const style29 = css`
+export const resourcesSection = css`
 margin-top: calc(var(--spacing) * 20);
 display: grid;
 gap: calc(var(--spacing) * 6);
@@ -376,7 +350,7 @@ gap: calc(var(--spacing) * 6);
   }
 `;
 
-export const style30 = css`
+export const contentPanel = css`
 border-radius: 2rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -387,7 +361,7 @@ padding: calc(var(--spacing) * 7);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-export const style31 = css`
+export const sectionTitle = css`
 font-size: var(--text-3xl);
   line-height: var(--tw-leading, var(--text-3xl--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -396,13 +370,13 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-export const style32 = css`
+export const docsList = css`
 margin-top: calc(var(--spacing) * 6);
 display: grid;
 gap: calc(var(--spacing) * 4);
 `;
 
-export const style33 = css`
+export const docCard = css`
 border-radius: 1.4rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -424,7 +398,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-export const style34 = css`
+export const resourceMeta = css`
 display: flex;
 flex-wrap: wrap;
 align-items: center;
@@ -437,7 +411,7 @@ color: var(--text-muted);
 text-transform: uppercase;
 `;
 
-export const style35 = css`
+export const resourceTitle = css`
 margin-top: calc(var(--spacing) * 3);
 font-size: var(--text-2xl);
   line-height: var(--tw-leading, var(--text-2xl--line-height));
@@ -447,7 +421,7 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-export const style36 = css`
+export const postsList = css`
 margin-top: calc(var(--spacing) * 6);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -456,7 +430,7 @@ margin-top: calc(var(--spacing) * 6);
   }
 `;
 
-export const style37 = css`
+export const postCard = css`
 display: block;
 border-radius: 1.4rem;
 border-style: var(--tw-border-style);
@@ -479,7 +453,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-export const style38 = css`
+export const pricingSection = css`
 margin-top: calc(var(--spacing) * 20);
 display: grid;
 gap: calc(var(--spacing) * 6);
@@ -488,7 +462,7 @@ gap: calc(var(--spacing) * 6);
   }
 `;
 
-export const style39 = css`
+export const pricingPanel = css`
 border-radius: 2rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -499,7 +473,7 @@ padding: calc(var(--spacing) * 7);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-export const style40 = css`
+export const pricingIntro = css`
 margin-top: calc(var(--spacing) * 3);
 max-width: var(--container-2xl);
 font-size: var(--text-base);
@@ -509,7 +483,7 @@ font-size: var(--text-base);
 color: var(--text-soft);
 `;
 
-export const style41 = css`
+export const pricingGrid = css`
 margin-top: calc(var(--spacing) * 7);
 display: grid;
 gap: calc(var(--spacing) * 4);
@@ -518,24 +492,24 @@ gap: calc(var(--spacing) * 4);
   }
 `;
 
-export const style42 = css`
+export const pricingCard = css`
 border-radius: 1.5rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
 padding: calc(var(--spacing) * 5);
 `;
 
-export const style43 = css`
+export const featuredPricingCard = css`
 border-color: #5478a2;
 background-color: rgba(18,35,54,0.94);
 `;
 
-export const style44 = css`
+export const standardPricingCard = css`
 border-color: rgba(255,255,255,0.08);
 background-color: rgba(255,255,255,0.03);
 `;
 
-export const style45 = css`
+export const planName = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 --tw-tracking: 0.14em;
@@ -544,7 +518,7 @@ color: var(--text-muted);
 text-transform: uppercase;
 `;
 
-export const style46 = css`
+export const planPrice = css`
 margin-top: calc(var(--spacing) * 3);
 font-size: var(--text-3xl);
   line-height: var(--tw-leading, var(--text-3xl--line-height));
@@ -554,14 +528,14 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-export const style47 = css`
+export const planCadence = css`
 margin-top: calc(var(--spacing) * 1);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 color: var(--text-muted);
 `;
 
-export const style48 = css`
+export const trustList = css`
 margin-top: calc(var(--spacing) * 5);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -570,7 +544,7 @@ margin-top: calc(var(--spacing) * 5);
   }
 `;
 
-export const style49 = css`
+export const trustItem = css`
 border-radius: 1.2rem;
 border-style: var(--tw-border-style);
   border-width: 1px;

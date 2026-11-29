@@ -4,7 +4,7 @@ import MarketingLayout from "../components/MarketingLayout";
 import { usePublicConfig } from "../context/PublicConfigContext";
 import { docs, formatPublishDate, posts } from "../lib/content";
 import { FEATURES, PLAN_SUMMARIES, TRUST_POINTS, planHref, waitlistHref } from "../lib/site";
-import { completeStamp, heroArtwork, missionBoard, missionColumns, missionTitle, style1, style2, style3, style4, style5, style6, style7, style8, style9, style10, style11, style12, style13, style14, style15, style16, style17, style18, style19, style20, style21, style22, style23, style24, style25, style26, style27, style28, style29, style30, style31, style32, style33, style34, style35, style36, style37, style38, style39, style40, style41, style42, style43, style44, style45, style46, style47, style48, style49 } from "./styles/HomeRoute.styles";
+import { completeStamp, heroArtwork, missionBoard, missionColumns, missionTitle, heroLayout, eyebrow, heroTitle, heroDescription, heroActions, primaryAction, secondaryAction, heroStats, heroStat, heroStatLabel, heroStatValue, heroStatDescription, missionBoardPanel, resourceExcerpt, featureSection, sectionHeader, featureSectionTitle, sectionLink, featureGrid, featureCard, featureCategoryWrap, featureCategory, featureTitle, cardDescription, featureList, resourcesSection, contentPanel, sectionTitle, docsList, docCard, resourceMeta, resourceTitle, postsList, postCard, pricingSection, pricingPanel, pricingIntro, pricingGrid, pricingCard, featuredPricingCard, standardPricingCard, planName, planPrice, planCadence, trustList, trustItem } from "./styles/HomeRoute.styles";
 
 const featuredDocs = docs.filter((entry) => entry.featured).slice(0, 3);
 const docHighlights = featuredDocs.length > 0 ? featuredDocs : docs.slice(0, 3);
@@ -59,57 +59,57 @@ function HomeContent() {
 
   return (
     <>
-      <section class={`${heroArtwork} ${style1}`}>
+      <section class={`${heroArtwork} ${heroLayout}`}>
         <div>
-          <p class={style2}>Turn chaos into coordination. Make your team legendary.</p>
-          <h1 class={style3}>
+          <p class={eyebrow}>Turn chaos into coordination. Make your team legendary.</p>
+          <h1 class={heroTitle}>
             Welcome to the Donegeon.
           </h1>
-          <p class={style4}>
+          <p class={heroDescription}>
             Donegeon turns disorganized work into clear missions, shared intel, and team momentum. Plan the job. Assign the crew. Execute. Get paid.
           </p>
 
-          <div class={style5}>
+          <div class={heroActions}>
             <a
               href={heroPrimaryHref()}
-              class={style6}
+              class={primaryAction}
             >
               {publicConfig.openBeta ? "Enter the Donegeon" : "Join waitlist"}
             </a>
             <a
               href="/features"
-              class={style7}
+              class={secondaryAction}
             >
               See how it works
             </a>
           </div>
 
-          <div class={style8}>
-            <div class={style9}>
-              <p class={style10}>Built for planning</p>
-              <p class={style11}>{FEATURES.length}</p>
-              <p class={style12}>
+          <div class={heroStats}>
+            <div class={heroStat}>
+              <p class={heroStatLabel}>Built for planning</p>
+              <p class={heroStatValue}>{FEATURES.length}</p>
+              <p class={heroStatDescription}>
                 Feature areas covering capture, scheduling, boards, collaboration, and more.
               </p>
             </div>
 
-            <div class={style9}>
-              <p class={style10}>Built for teamwork</p>
-              <p class={style11}>{docs.length}</p>
-              <p class={style12}>Guides and walkthroughs to help your team get started faster.</p>
+            <div class={heroStat}>
+              <p class={heroStatLabel}>Built for teamwork</p>
+              <p class={heroStatValue}>{docs.length}</p>
+              <p class={heroStatDescription}>Guides and walkthroughs to help your team get started faster.</p>
             </div>
 
-            <div class={style9}>
-              <p class={style10}>Built for momentum</p>
-              <p class={style11}>{posts.length}</p>
-              <p class={style12}>
+            <div class={heroStat}>
+              <p class={heroStatLabel}>Built for momentum</p>
+              <p class={heroStatValue}>{posts.length}</p>
+              <p class={heroStatDescription}>
                 Product updates and ideas to keep teams learning as Donegeon grows.
               </p>
             </div>
           </div>
         </div>
 
-        <aside class={`${style13} ${missionBoard}`}>
+        <aside class={`${missionBoardPanel} ${missionBoard}`}>
           <p class={missionTitle}>Mission Board</p>
           <div class={missionColumns}>
             <div><b>Planning</b><span>Stakeout</span><span>Recon</span></div>
@@ -120,29 +120,29 @@ function HomeContent() {
         </aside>
       </section>
 
-      <section class={style18}>
-        <div class={style19}>
+      <section class={featureSection}>
+        <div class={sectionHeader}>
           <div>
-            <p class={style2}>Everything your team needs</p>
-            <h2 class={style20}>Everything your team needs to plan and execute.</h2>
+            <p class={eyebrow}>Everything your team needs</p>
+            <h2 class={featureSectionTitle}>Everything your team needs to plan and execute.</h2>
           </div>
-          <a href="/features" class={style21}>
+          <a href="/features" class={sectionLink}>
             Explore features
           </a>
         </div>
 
-        <div class={style22}>
+        <div class={featureGrid}>
           <For each={homeFeatureHighlights}>
             {(feature) => (
-              <article class={style23}>
-                <div class={style24}>
-                  <p class={style25}>
+              <article class={featureCard}>
+                <div class={featureCategoryWrap}>
+                  <p class={featureCategory}>
                     {feature.category}
                   </p>
                 </div>
-                <h3 class={style26}>{feature.title}</h3>
-                <p class={style27}>{feature.description}</p>
-                <ul class={style28}>
+                <h3 class={featureTitle}>{feature.title}</h3>
+                <p class={cardDescription}>{feature.description}</p>
+                <ul class={featureList}>
                   <For each={feature.bullets}>{(bullet) => <li>• {bullet}</li>}</For>
                 </ul>
               </article>
@@ -151,63 +151,63 @@ function HomeContent() {
         </div>
       </section>
 
-      <section class={style29}>
-        <div class={style30}>
-          <div class={style19}>
+      <section class={resourcesSection}>
+        <div class={contentPanel}>
+          <div class={sectionHeader}>
             <div>
-              <p class={style2}>Learn the essentials</p>
-              <h2 class={style31}>Guides that help your team get started quickly.</h2>
+              <p class={eyebrow}>Learn the essentials</p>
+              <h2 class={sectionTitle}>Guides that help your team get started quickly.</h2>
             </div>
-            <a href="/docs" class={style21}>
+            <a href="/docs" class={sectionLink}>
               Browse docs
             </a>
           </div>
 
-          <div class={style32}>
+          <div class={docsList}>
             <For each={docHighlights}>
               {(entry) => (
                 <a
                   href={`/docs/${entry.slug}`}
-                  class={style33}
+                  class={docCard}
                 >
-                  <div class={style34}>
+                  <div class={resourceMeta}>
                     <span>{entry.category}</span>
                     <span>•</span>
                     <span>{entry.readingMinutes} min read</span>
                   </div>
-                  <h3 class={style35}>{entry.title}</h3>
-                  <p class={style17}>{entry.excerpt}</p>
+                  <h3 class={resourceTitle}>{entry.title}</h3>
+                  <p class={resourceExcerpt}>{entry.excerpt}</p>
                 </a>
               )}
             </For>
           </div>
         </div>
 
-        <div class={style30}>
-          <div class={style19}>
+        <div class={contentPanel}>
+          <div class={sectionHeader}>
             <div>
-              <p class={style2}>Tips, updates, and product news</p>
-              <h2 class={style31}>Stay in the loop as the product grows.</h2>
+              <p class={eyebrow}>Tips, updates, and product news</p>
+              <h2 class={sectionTitle}>Stay in the loop as the product grows.</h2>
             </div>
-            <a href="/blog" class={style21}>
+            <a href="/blog" class={sectionLink}>
               Visit blog
             </a>
           </div>
 
-          <div class={style36}>
+          <div class={postsList}>
             <For each={postHighlights}>
               {(entry) => (
                 <a
                   href={`/blog/${entry.slug}`}
-                  class={style37}
+                  class={postCard}
                 >
-                  <div class={style34}>
+                  <div class={resourceMeta}>
                     <span>{formatPublishDate(entry.publishedAt)}</span>
                     <span>•</span>
                     <span>{entry.readingMinutes} min read</span>
                   </div>
-                  <h3 class={style35}>{entry.title}</h3>
-                  <p class={style17}>{entry.excerpt}</p>
+                  <h3 class={resourceTitle}>{entry.title}</h3>
+                  <p class={resourceExcerpt}>{entry.excerpt}</p>
                 </a>
               )}
             </For>
@@ -215,40 +215,40 @@ function HomeContent() {
         </div>
       </section>
 
-      <section class={style38}>
-        <div class={style39}>
-          <p class={style2}>Simple pricing as you grow</p>
-          <h2 class={style31}>Start simple and add more when your team is ready.</h2>
-          <p class={style40}>
+      <section class={pricingSection}>
+        <div class={pricingPanel}>
+          <p class={eyebrow}>Simple pricing as you grow</p>
+          <h2 class={sectionTitle}>Start simple and add more when your team is ready.</h2>
+          <p class={pricingIntro}>
             Start free, add collaboration when it matters, and talk to us when rollout needs more support.
           </p>
 
-          <div class={style41}>
+          <div class={pricingGrid}>
             <For each={PLAN_SUMMARIES}>
               {(plan) => (
                 <article
-                  class={` ${style42} ${
+                  class={` ${pricingCard} ${
                     plan.featured
-                      ? style43
-                      : style44
+                      ? featuredPricingCard
+                      : standardPricingCard
                   }`}
                 >
-                  <p class={style45}>{plan.name}</p>
-                  <h3 class={style46}>{plan.price}</h3>
-                  <p class={style47}>{plan.cadence}</p>
-                  <p class={style27}>{plan.description}</p>
+                  <p class={planName}>{plan.name}</p>
+                  <h3 class={planPrice}>{plan.price}</h3>
+                  <p class={planCadence}>{plan.cadence}</p>
+                  <p class={cardDescription}>{plan.description}</p>
                 </article>
               )}
             </For>
           </div>
         </div>
 
-        <div class={style30}>
-          <p class={style2}>Why teams stick with it</p>
-          <ul class={style48}>
+        <div class={contentPanel}>
+          <p class={eyebrow}>Why teams stick with it</p>
+          <ul class={trustList}>
             <For each={TRUST_POINTS}>
               {(item) => (
-                <li class={style49}>
+                <li class={trustItem}>
                   {item}
                 </li>
               )}

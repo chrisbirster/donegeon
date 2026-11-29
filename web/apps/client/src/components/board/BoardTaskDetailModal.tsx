@@ -75,7 +75,7 @@ export default function BoardTaskDetailModal() {
 
             <Show when={detailParsedChips().length > 0}>
               <div class={chipRow} aria-label="Parsed task metadata">
-                <For each={detailParsedChips()}>{(chip) => <span class={chip}>{chip}</span>}</For>
+                <For each={detailParsedChips()}>{(value) => <span class={chip}>{value}</span>}</For>
               </div>
             </Show>
 
