@@ -24,6 +24,10 @@ Progression V2 needs a product review against its plan and migration behavior;
 the passing tests alone do not establish that it is complete. Complete the full
 browser and deployment checks, inspect both themes visually, and review the
 integration with the team before promoting it. Recheck remote tips first.
+The 2026-11-30 browser run was stopped after failures surfaced in board
+scenario, board membership, task-list, and onboarding cases. Some tests still
+target controls that have changed; other failures need behavioral investigation.
+Do not treat the partial run as certification.
 
 ## Starting point and decisions
 

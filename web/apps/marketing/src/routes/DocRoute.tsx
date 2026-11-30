@@ -20,13 +20,13 @@ export default function DocRoute() {
       <Show
         when={doc()}
         fallback={
-          <section class={style1}>
-            <p class={style2}>Documentation</p>
-            <h1 class={style3}>Guide not found</h1>
-            <p class={style4}>That guide is not available right now.</p>
+          <section class={notFoundPanel}>
+            <p class={eyebrow}>Documentation</p>
+            <h1 class={notFoundTitle}>Guide not found</h1>
+            <p class={notFoundDescription}>That guide is not available right now.</p>
             <a
               href="/docs"
-              class={style5}
+              class={notFoundLink}
             >
               Back to docs
             </a>
@@ -34,32 +34,32 @@ export default function DocRoute() {
         }
       >
         {(entry) => (
-          <div class={style6}>
-            <article class={style7}>
-              <a href="/docs" class={style8}>
+          <div class={articleLayout}>
+            <article class={articlePanel}>
+              <a href="/docs" class={backLink}>
                 ← Back to docs
               </a>
 
-              <div class={style9}>
+              <div class={articleMeta}>
                 <span>{entry().category}</span>
                 <span>•</span>
                 <span>{entry().readingMinutes} min read</span>
               </div>
 
-              <h1 class={style10}>{entry().title}</h1>
-              <p class={style11}>{entry().description || entry().excerpt}</p>
+              <h1 class={articleTitle}>{entry().title}</h1>
+              <p class={articleDescription}>{entry().description || entry().excerpt}</p>
 
               <Show when={video()}>
                 {(asset) => (
-                  <section class={style12}>
-                    <div class={style13}>
+                  <section class={videoPanel}>
+                    <div class={videoLabel}>
                       {entry().videoLabel || "Selected feature walkthrough"}
                     </div>
                     {asset().kind === "iframe" ? (
                       <iframe
                         src={asset().src}
                         title={entry().videoLabel || `${entry().title} video`}
-                        class={style14}
+                        class={videoFrame}
                         loading="lazy"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen
@@ -70,47 +70,47 @@ export default function DocRoute() {
                         poster={entry().videoPoster}
                         controls
                         preload="metadata"
-                        class={style15}
+                        class={videoPlayer}
                       />
                     )}
                   </section>
                 )}
               </Show>
 
-              <div class={style16}>
+              <div class={articleBody}>
                 <MarkdownContent html={entry().html} />
               </div>
             </article>
 
-            <aside class={style17}>
-              <div class={style18}>
-                <p class={style2}>Guide details</p>
-                <div class={style19}>
+            <aside class={sidebar}>
+              <div class={sidebarPanel}>
+                <p class={eyebrow}>Guide details</p>
+                <div class={detailsList}>
                   <p>
-                    <span class={style20}>Category:</span> {entry().category}
+                    <span class={detailLabel}>Category:</span> {entry().category}
                   </p>
                   <p>
-                    <span class={style20}>Reading time:</span> {entry().readingMinutes} min
+                    <span class={detailLabel}>Reading time:</span> {entry().readingMinutes} min
                   </p>
                   <Show when={entry().video}>
                     <p>
-                      <span class={style20}>Media:</span> Video walkthrough included
+                      <span class={detailLabel}>Media:</span> Video walkthrough included
                     </p>
                   </Show>
                 </div>
               </div>
 
               <Show when={relatedDocs().length > 0}>
-                <div class={style18}>
-                  <p class={style2}>Related guides</p>
-                  <div class={style21}>
+                <div class={sidebarPanel}>
+                  <p class={eyebrow}>Related guides</p>
+                  <div class={relatedList}>
                     {relatedDocs().map((item) => (
                       <a
                         href={`/docs/${item.slug}`}
-                        class={style22}
+                        class={relatedLink}
                       >
-                        <span class={style23}>{item.title}</span>
-                        <span class={style24}>{item.readingMinutes} min read</span>
+                        <span class={relatedTitle}>{item.title}</span>
+                        <span class={relatedMeta}>{item.readingMinutes} min read</span>
                       </a>
                     ))}
                   </div>
@@ -125,7 +125,7 @@ export default function DocRoute() {
 }
 
 
-const style1 = css`
+const notFoundPanel = css`
 border-radius: 2rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -137,11 +137,11 @@ text-align: center;
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-const style2 = css`
+const eyebrow = css`
 color: #9fe8b4; font-size: .75rem; font-weight: 700; letter-spacing: .18em; margin: 0 0 .6rem; text-transform: uppercase;
 `;
 
-const style3 = css`
+const notFoundTitle = css`
 font-size: var(--text-4xl);
   line-height: var(--tw-leading, var(--text-4xl--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -150,7 +150,7 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-const style4 = css`
+const notFoundDescription = css`
 margin-top: calc(var(--spacing) * 4);
 font-size: var(--text-base);
   line-height: var(--tw-leading, var(--text-base--line-height));
@@ -159,7 +159,7 @@ font-size: var(--text-base);
 color: var(--text-soft);
 `;
 
-const style5 = css`
+const notFoundLink = css`
 margin-top: calc(var(--spacing) * 6);
 display: inline-flex;
 border-radius: calc(infinity * 1px);
@@ -181,7 +181,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-const style6 = css`
+const articleLayout = css`
 display: grid;
 gap: calc(var(--spacing) * 8);
 @media (width >= 64rem) {
@@ -192,7 +192,7 @@ gap: calc(var(--spacing) * 8);
   }
 `;
 
-const style7 = css`
+const articlePanel = css`
 border-radius: 2rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -203,7 +203,7 @@ padding: calc(var(--spacing) * 7);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-const style8 = css`
+const backLink = css`
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -219,7 +219,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-const style9 = css`
+const articleMeta = css`
 margin-top: calc(var(--spacing) * 5);
 display: flex;
 flex-wrap: wrap;
@@ -233,7 +233,7 @@ color: var(--text-muted);
 text-transform: uppercase;
 `;
 
-const style10 = css`
+const articleTitle = css`
 margin-top: calc(var(--spacing) * 4);
 font-size: var(--text-4xl);
   line-height: var(--tw-leading, var(--text-4xl--line-height));
@@ -247,7 +247,7 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-const style11 = css`
+const articleDescription = css`
 margin-top: calc(var(--spacing) * 4);
 max-width: var(--container-3xl);
 font-size: var(--text-lg);
@@ -257,7 +257,7 @@ font-size: var(--text-lg);
 color: var(--text-soft);
 `;
 
-const style12 = css`
+const videoPanel = css`
 margin-top: calc(var(--spacing) * 8);
 overflow: hidden;
 border-radius: 1.7rem;
@@ -267,7 +267,7 @@ border-color: var(--border-strong);
 background-color: #08111a;
 `;
 
-const style13 = css`
+const videoLabel = css`
 border-bottom-style: var(--tw-border-style);
   border-bottom-width: 1px;
 border-color: rgba(255,255,255,0.08);
@@ -280,25 +280,25 @@ font-size: var(--text-sm);
 color: var(--color-white);
 `;
 
-const style14 = css`
+const videoFrame = css`
 aspect-ratio: var(--aspect-video);
 width: 100%;
 border-style: var(--tw-border-style);
   border-width: 0px;
 `;
 
-const style15 = css`
+const videoPlayer = css`
 aspect-ratio: var(--aspect-video);
 width: 100%;
 background-color: var(--color-black);
 object-fit: cover;
 `;
 
-const style16 = css`
+const articleBody = css`
 margin-top: calc(var(--spacing) * 10);
 `;
 
-const style17 = css`
+const sidebar = css`
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
@@ -306,7 +306,7 @@ const style17 = css`
   }
 `;
 
-const style18 = css`
+const sidebarPanel = css`
 border-radius: 1.7rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -317,7 +317,7 @@ padding: calc(var(--spacing) * 6);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-const style19 = css`
+const detailsList = css`
 margin-top: calc(var(--spacing) * 4);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -331,13 +331,13 @@ font-size: var(--text-sm);
 color: var(--text-soft);
 `;
 
-const style20 = css`
+const detailLabel = css`
 --tw-font-weight: var(--font-weight-semibold);
   font-weight: var(--font-weight-semibold);
 color: var(--color-white);
 `;
 
-const style21 = css`
+const relatedList = css`
 margin-top: calc(var(--spacing) * 4);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -346,7 +346,7 @@ margin-top: calc(var(--spacing) * 4);
   }
 `;
 
-const style22 = css`
+const relatedLink = css`
 display: block;
 border-radius: 1.1rem;
 border-style: var(--tw-border-style);
@@ -372,14 +372,14 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-const style23 = css`
+const relatedTitle = css`
 display: block;
 --tw-font-weight: var(--font-weight-semibold);
   font-weight: var(--font-weight-semibold);
 color: var(--color-white);
 `;
 
-const style24 = css`
+const relatedMeta = css`
 margin-top: calc(var(--spacing) * 1);
 display: block;
 color: var(--text-muted);
