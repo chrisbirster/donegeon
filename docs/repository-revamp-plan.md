@@ -9,12 +9,18 @@ in the preservation commit. The 26 numbered Go continuation files have been
 renamed without changing their contents, the marketing home styles have semantic
 names, and an architecture map and filename check have been added.
 
-This is not yet merge-ready. The M5 theme test reports raw colors in the
-combined client sources; reconcile the palettes and verify light and dark
-themes visually. Other client and marketing components still use numbered style
-names. Several newly named Go files contain multiple responsibilities and need
-focused splits. Review progression V2 and the account split against their
-intended behavior, run the full browser and deployment checks, and review the
+The theme contract now passes and the light-theme browser flow passes across
+settings, tasks and board. Literal colors and locally forced dark controls were
+reconciled with the shared tokens; browser verification uses a separate database.
+HTTP and board command files have been split further by capability. A formatted
+AST comparison found all 93 original account function bodies unchanged by its
+split; the subsequent board and HTTP splits also preserved their function bodies.
+
+This is not yet merge-ready. Other client and marketing components still use
+numbered style names, and several Go files still combine responsibilities.
+Progression V2 needs a product review against its plan and migration behavior;
+the passing tests alone do not establish that it is complete. Complete the full
+browser and deployment checks, inspect both themes visually, and review the
 integration with the team before promoting it. Recheck remote tips first.
 
 ## Starting point and decisions

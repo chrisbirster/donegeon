@@ -5,22 +5,22 @@ import MarketingLayout from "../components/MarketingLayout";
 export default function NotFoundRoute() {
   return (
     <MarketingLayout>
-      <section class={style1}>
-        <p class={style2}>404</p>
-        <h1 class={style3}>That page is not part of this dungeon.</h1>
-        <p class={style4}>
+      <section class={notFoundPanel}>
+        <p class={errorCode}>404</p>
+        <h1 class={notFoundTitle}>That page is not part of this dungeon.</h1>
+        <p class={notFoundDescription}>
           Use the site navigation to get back to the product overview, docs, blog, or pricing.
         </p>
-        <div class={style5}>
+        <div class={notFoundActions}>
           <a
             href="/"
-            class={style6}
+            class={homeLink}
           >
             Back home
           </a>
           <a
             href="/docs"
-            class={style7}
+            class={featuresLink}
           >
             Read docs
           </a>
@@ -31,7 +31,7 @@ export default function NotFoundRoute() {
 }
 
 
-const style1 = css`
+const notFoundPanel = css`
 border-radius: 2rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -43,11 +43,11 @@ text-align: center;
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-const style2 = css`
+const errorCode = css`
 color: #9fe8b4; font-size: .75rem; font-weight: 700; letter-spacing: .18em; margin: 0 0 .6rem; text-transform: uppercase;
 `;
 
-const style3 = css`
+const notFoundTitle = css`
 font-size: var(--text-4xl);
   line-height: var(--tw-leading, var(--text-4xl--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -60,7 +60,7 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-const style4 = css`
+const notFoundDescription = css`
 margin-top: calc(var(--spacing) * 4);
 font-size: var(--text-base);
   line-height: var(--tw-leading, var(--text-base--line-height));
@@ -69,14 +69,14 @@ font-size: var(--text-base);
 color: var(--text-soft);
 `;
 
-const style5 = css`
+const notFoundActions = css`
 margin-top: calc(var(--spacing) * 7);
 display: flex;
 justify-content: center;
 gap: calc(var(--spacing) * 3);
 `;
 
-const style6 = css`
+const homeLink = css`
 display: inline-flex;
 border-radius: calc(infinity * 1px);
 background-color: var(--accent);
@@ -97,7 +97,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-const style7 = css`
+const featuresLink = css`
 display: inline-flex;
 border-radius: calc(infinity * 1px);
 border-style: var(--tw-border-style);

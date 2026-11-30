@@ -96,15 +96,15 @@ export default function MarketingLayout(props: ParentProps) {
     publicConfig().openBeta ? planHref("pro_trial") : waitlistHref({ source: "marketing-footer", plan: "pro_trial" });
 
   return (
-    <div class={style1}>
-      <div class={style2}>
+    <div class={siteShell}>
+      <div class={siteContent}>
         <Show when={configChecked()}>
-          <div class={style3}>
-            <div class={style4}>
+          <div class={bannerWrap}>
+            <div class={bannerContent}>
               <p>☆ {publicConfig().openBeta ? "Open beta is live. Assemble your crew and get moving." : `Open beta starts ${publicConfig().openBetaStartsLabel}. Join the waitlist for early access.`}</p>
               <a
                 href={waitlistHref({ source: "marketing-banner" })}
-                class={style5}
+                class={bannerLink}
               >
                 Join the waitlist
               </a>
@@ -112,28 +112,28 @@ export default function MarketingLayout(props: ParentProps) {
           </div>
         </Show>
 
-        <header class={style6}>
-          <div class={style7}>
-            <div class={style8}>
-              <a href="/" class={style9}>
-                <span class={style10}>
+        <header class={siteHeader}>
+          <div class={headerContent}>
+            <div class={brandWrap}>
+              <a href="/" class={headerGroup}>
+                <span class={brandIcon}>
                   D
                 </span>
                 <div>
-                  <p class={style11}>Donegeon</p>
-                  <p class={style12}>Task management for teams</p>
+                  <p class={brandName}>Donegeon</p>
+                  <p class={brandTagline}>Task management for teams</p>
                 </div>
               </a>
             </div>
 
-            <nav class={style13}>
+            <nav class={desktopNav}>
               {NAV_ITEMS.map((item) => (
                 <a
                   href={item.href}
-                  class={` ${style14} ${
+                  class={` ${desktopNavLink} ${
                     isActivePath(location.pathname, item.href)
-                      ? style15
-                      : style16
+                      ? activeNavLink
+                      : inactiveDesktopNavLink
                   }`}
                 >
                   {item.label}
@@ -141,10 +141,10 @@ export default function MarketingLayout(props: ParentProps) {
               ))}
             </nav>
 
-            <div class={style9}>
+            <div class={headerGroup}>
               <a
                 href="/pricing"
-                class={style17}
+                class={plansLink}
               >
                 View plans
               </a>
@@ -155,7 +155,7 @@ export default function MarketingLayout(props: ParentProps) {
                   fallback={
                     <a
                       href={signInHref()}
-                      class={style18}
+                      class={signInLink}
                     >
                       {publicConfig().openBeta ? "Sign in" : "Join waitlist"}
                     </a>
@@ -165,7 +165,7 @@ export default function MarketingLayout(props: ParentProps) {
                     <a
                       href={APP_URL}
                       title={currentUser().name || currentUser().email}
-                      class={style19}
+                      class={userAvatarLink}
                     >
                       {userInitials(currentUser())}
                     </a>
@@ -175,15 +175,15 @@ export default function MarketingLayout(props: ParentProps) {
             </div>
           </div>
 
-          <div class={style20}>
-            <div class={style21}>
+          <div class={mobileNav}>
+            <div class={mobileNavItems}>
               {NAV_ITEMS.map((item) => (
                 <a
                   href={item.href}
-                  class={` ${style22} ${
+                  class={` ${mobileNavLink} ${
                     isActivePath(location.pathname, item.href)
-                      ? style15
-                      : style23
+                      ? activeNavLink
+                      : inactiveMobileNavLink
                   }`}
                 >
                   {item.label}
@@ -194,32 +194,32 @@ export default function MarketingLayout(props: ParentProps) {
         </header>
 
         <PublicConfigProvider config={publicConfig()}>
-          <main class={style24}>{props.children}</main>
+          <main class={mainContent}>{props.children}</main>
         </PublicConfigProvider>
 
-        <section class={style25}>
-          <div class={style26}>
-            <div class={style27}>
+        <section class={callToAction}>
+          <div class={callToActionContainer}>
+            <div class={callToActionPanel}>
               <div>
-                <p class={style28}>Bring more focus, energy, and visibility</p>
-                <h2 class={style29}>
+                <p class={callToActionEyebrow}>Bring more focus, energy, and visibility</p>
+                <h2 class={callToActionTitle}>
                   Bring more focus, energy, and visibility to your team's work.
                 </h2>
-                <p class={style30}>
+                <p class={callToActionCopy}>
                   Start on Free, add collaboration when it matters, or talk to us about a broader rollout.
                 </p>
               </div>
 
-              <div class={style31}>
+              <div class={callToActionButtons}>
                 <a
                   href={primaryCtaHref()}
-                  class={style32}
+                  class={primaryCallToAction}
                 >
                   {publicConfig().openBeta ? "Start Free" : "Join waitlist"}
                 </a>
                 <a
                   href={secondaryCtaHref()}
-                  class={style33}
+                  class={secondaryCallToAction}
                 >
                   {publicConfig().openBeta ? "Start Pro Trial" : "Join Pro waitlist"}
                 </a>
@@ -228,18 +228,18 @@ export default function MarketingLayout(props: ParentProps) {
           </div>
         </section>
 
-        <footer class={style34}>
-          <div class={style35}>
+        <footer class={siteFooter}>
+          <div class={footerGrid}>
             <div>
-              <p class={style36}>Donegeon</p>
-              <p class={style37}>
+              <p class={footerBrand}>Donegeon</p>
+              <p class={footerDescription}>
                 Task management for teams that want clarity, momentum, and a little more fun.
               </p>
             </div>
 
             <div>
-              <p class={style38}>Product</p>
-              <div class={style39}>
+              <p class={footerHeading}>Product</p>
+              <div class={footerLinks}>
                 <a href="/features">Features</a>
                 <a href="/pricing">Pricing</a>
                 <a href={APP_URL}>Open app</a>
@@ -247,8 +247,8 @@ export default function MarketingLayout(props: ParentProps) {
             </div>
 
             <div>
-              <p class={style38}>Resources</p>
-              <div class={style39}>
+              <p class={footerHeading}>Resources</p>
+              <div class={footerLinks}>
                 <a href="/docs">Documentation</a>
                 <a href="/blog">Blog</a>
                 <a href={PLAN_LINKS.enterprise}>Enterprise contact</a>
@@ -256,8 +256,8 @@ export default function MarketingLayout(props: ParentProps) {
             </div>
 
             <div>
-              <p class={style38}>Support</p>
-              <div class={style39}>
+              <p class={footerHeading}>Support</p>
+              <div class={footerLinks}>
                 <a href="mailto:hello@donegeon.com">hello@donegeon.com</a>
                 <a href="mailto:sales@donegeon.com">sales@donegeon.com</a>
                 <span>Support for teams, trials, and enterprise rollout.</span>
@@ -272,22 +272,22 @@ export default function MarketingLayout(props: ParentProps) {
 }
 
 
-const style1 = css`
+const siteShell = css`
 min-height: 100vh;
 background: #05040c;
 color: var(--text-main);
 `;
 
-const style2 = css`
+const siteContent = css`
 min-height: 100vh;
 `;
 
-const style3 = css`
+const bannerWrap = css`
 border-bottom: 1px solid rgba(255,32,114,.24);
 background: #070812;
 `;
 
-const style4 = css`
+const bannerContent = css`
 margin-inline: auto;
 display: flex;
 max-width: var(--container-6xl);
@@ -315,7 +315,7 @@ text-transform: uppercase;
   }
 `;
 
-const style5 = css`
+const bannerLink = css`
 --tw-font-weight: var(--font-weight-semibold);
   font-weight: var(--font-weight-semibold);
 color: var(--color-white);
@@ -329,7 +329,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-const style6 = css`
+const siteHeader = css`
 position: sticky;
 top: calc(var(--spacing) * 0);
 z-index: 40;
@@ -343,7 +343,7 @@ box-shadow: 0 12px 36px rgba(0,0,0,.46);
   backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
 `;
 
-const style7 = css`
+const headerContent = css`
 margin-inline: auto;
 display: flex;
 max-width: var(--container-6xl);
@@ -357,19 +357,19 @@ padding-block: calc(var(--spacing) * 4);
   }
 `;
 
-const style8 = css`
+const brandWrap = css`
 display: flex;
 align-items: center;
 gap: calc(var(--spacing) * 4);
 `;
 
-const style9 = css`
+const headerGroup = css`
 display: flex;
 align-items: center;
 gap: calc(var(--spacing) * 3);
 `;
 
-const style10 = css`
+const brandIcon = css`
 display: flex;
 height: calc(var(--spacing) * 10);
 width: calc(var(--spacing) * 10);
@@ -391,7 +391,7 @@ box-shadow: 0 0 18px rgba(196,69,255,.48);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-const style11 = css`
+const brandName = css`
 font-size: 2rem;
   line-height: var(--tw-leading, var(--text-lg--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -404,7 +404,7 @@ transform: rotate(-2deg);
 text-shadow: 0 0 16px rgba(255,32,114,.38);
 `;
 
-const style12 = css`
+const brandTagline = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 --tw-tracking: 0.18em;
@@ -413,7 +413,7 @@ color: var(--text-muted);
 text-transform: uppercase;
 `;
 
-const style13 = css`
+const desktopNav = css`
 display: none;
 align-items: center;
 gap: calc(var(--spacing) * 2);
@@ -422,7 +422,7 @@ gap: calc(var(--spacing) * 2);
   }
 `;
 
-const style14 = css`
+const desktopNavLink = css`
 border-radius: 4px;
 padding-inline: calc(var(--spacing) * 3);
 padding-block: calc(var(--spacing) * 2);
@@ -436,13 +436,13 @@ transition-property: color, background-color, border-color, outline-color, text-
   transition-duration: var(--tw-duration, var(--default-transition-duration));
 `;
 
-const style15 = css`
+const activeNavLink = css`
 background: linear-gradient(135deg, rgba(255,138,0,.22), rgba(255,32,114,.12));
 color: #ffb15c;
 box-shadow: inset 0 -2px #ff5a20, 0 0 18px rgba(255,90,32,.16);
 `;
 
-const style16 = css`
+const inactiveDesktopNavLink = css`
 color: var(--text-muted);
 &:hover {
     @media (hover: hover) {
@@ -456,7 +456,7 @@ color: var(--text-muted);
   }
 `;
 
-const style17 = css`
+const plansLink = css`
 display: none;
 border-radius: calc(infinity * 1px);
 border-style: var(--tw-border-style);
@@ -486,7 +486,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-const style18 = css`
+const signInLink = css`
 display: inline-flex;
 border-radius: calc(infinity * 1px);
 background-color: var(--accent);
@@ -507,7 +507,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-const style19 = css`
+const userAvatarLink = css`
 display: inline-flex;
 height: calc(var(--spacing) * 10);
 width: calc(var(--spacing) * 10);
@@ -532,14 +532,14 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-const style20 = css`
+const mobileNav = css`
 border-color: rgba(255,255,255,0.04);
 @media (width >= 48rem) {
     display: none;
   }
 `;
 
-const style21 = css`
+const mobileNavItems = css`
 margin-inline: auto;
 display: flex;
 max-width: var(--container-6xl);
@@ -552,7 +552,7 @@ padding-block: calc(var(--spacing) * 3);
   }
 `;
 
-const style22 = css`
+const mobileNavLink = css`
 border-radius: calc(infinity * 1px);
 padding-inline: calc(var(--spacing) * 3);
 padding-block: calc(var(--spacing) * 1.5);
@@ -564,11 +564,11 @@ transition-property: color, background-color, border-color, outline-color, text-
   transition-duration: var(--tw-duration, var(--default-transition-duration));
 `;
 
-const style23 = css`
+const inactiveMobileNavLink = css`
 color: var(--text-muted);
 `;
 
-const style24 = css`
+const mainContent = css`
 margin-inline: auto;
 max-width: var(--container-6xl);
 padding-inline: calc(var(--spacing) * 6);
@@ -581,7 +581,7 @@ padding-block: calc(var(--spacing) * 10);
   }
 `;
 
-const style25 = css`
+const callToAction = css`
 margin-inline: auto;
 max-width: var(--container-6xl);
 padding-inline: calc(var(--spacing) * 6);
@@ -594,7 +594,7 @@ padding-bottom: calc(var(--spacing) * 8);
   }
 `;
 
-const style26 = css`
+const callToActionContainer = css`
 overflow: hidden;
 border-radius: 2rem;
 border-style: var(--tw-border-style);
@@ -606,7 +606,7 @@ padding: calc(var(--spacing) * 8);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-const style27 = css`
+const callToActionPanel = css`
 display: grid;
 gap: calc(var(--spacing) * 6);
 @media (width >= 48rem) {
@@ -617,11 +617,11 @@ gap: calc(var(--spacing) * 6);
   }
 `;
 
-const style28 = css`
+const callToActionEyebrow = css`
 color: #9fe8b4; font-size: .75rem; font-weight: 700; letter-spacing: .18em; margin: 0 0 .6rem; text-transform: uppercase;
 `;
 
-const style29 = css`
+const callToActionTitle = css`
 font-size: var(--text-3xl);
   line-height: var(--tw-leading, var(--text-3xl--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -634,7 +634,7 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-const style30 = css`
+const callToActionCopy = css`
 margin-top: calc(var(--spacing) * 3);
 max-width: var(--container-2xl);
 font-size: var(--text-base);
@@ -646,13 +646,13 @@ color: var(--text-soft);
   }
 `;
 
-const style31 = css`
+const callToActionButtons = css`
 display: flex;
 flex-wrap: wrap;
 gap: calc(var(--spacing) * 3);
 `;
 
-const style32 = css`
+const primaryCallToAction = css`
 display: inline-flex;
 border-radius: calc(infinity * 1px);
 background-color: var(--accent);
@@ -673,7 +673,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-const style33 = css`
+const secondaryCallToAction = css`
 display: inline-flex;
 border-radius: calc(infinity * 1px);
 border-style: var(--tw-border-style);
@@ -702,12 +702,12 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-const style34 = css`
+const siteFooter = css`
 border-color: var(--border-strong);
 background-color: rgba(4,8,12,0.82);
 `;
 
-const style35 = css`
+const footerGrid = css`
 margin-inline: auto;
 display: grid;
 max-width: var(--container-6xl);
@@ -724,7 +724,7 @@ font-size: var(--text-sm);
   }
 `;
 
-const style36 = css`
+const footerBrand = css`
 font-size: var(--text-lg);
   line-height: var(--tw-leading, var(--text-lg--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -733,13 +733,13 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-const style37 = css`
+const footerDescription = css`
 margin-top: calc(var(--spacing) * 3);
 max-width: var(--container-xs);
 color: var(--text-muted);
 `;
 
-const style38 = css`
+const footerHeading = css`
 --tw-font-weight: var(--font-weight-semibold);
   font-weight: var(--font-weight-semibold);
 --tw-tracking: 0.12em;
@@ -748,7 +748,7 @@ color: #9db8d3;
 text-transform: uppercase;
 `;
 
-const style39 = css`
+const footerLinks = css`
 margin-top: calc(var(--spacing) * 3);
 display: flex;
 flex-direction: column;

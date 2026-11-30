@@ -161,6 +161,12 @@ const lightDeclarations = paletteEntries
 const generated = `${generatedStart}\n:root {\n${darkDeclarations}\n}\n\n:root[data-theme="light"] {\n${lightDeclarations}\n}\n${generatedEnd}`;
 
 const currentTheme = readFileSync(themeFile, "utf8");
+// This one-time migration derives its palette only from literals still in the
+// source. Re-running it after migration would discard tokens already in use.
+if (write && currentTheme.includes(generatedStart)) {
+  console.error("A generated palette already exists; refusing to replace tokens still used by the client.");
+  process.exit(1);
+}
 const generatedPattern = new RegExp(`\\n?${generatedStart.replace(/[.*+?^${}()|[\\]\\]/g, "\\$&")}[\\s\\S]*?${generatedEnd.replace(/[.*+?^${}()|[\\]\\]/g, "\\$&")}\\n?`, "m");
 const themeWithoutGenerated = currentTheme.replace(generatedPattern, "\n").trimEnd();
 const nextTheme = `${themeWithoutGenerated}\n\n${generated}\n`;
