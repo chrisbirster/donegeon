@@ -15,18 +15,18 @@ const groupedDocs = Object.entries(
 export default function DocsRoute() {
   return (
     <MarketingLayout>
-      <section class={style1}>
+      <section class={introSection}>
         <div>
-          <p class={style2}>Documentation</p>
-          <h1 class={style3}>Guides that help your team get productive faster.</h1>
-          <p class={style4}>
+          <p class={eyebrow}>Documentation</p>
+          <h1 class={pageTitle}>Guides that help your team get productive faster.</h1>
+          <p class={pageDescription}>
             Start with capture, scheduling, boards, and collaboration. These guides explain how Donegeon works in day-to-day use.
           </p>
         </div>
 
-        <aside class={style5}>
-          <p class={style2}>What you'll find</p>
-          <ul class={style6}>
+        <aside class={overviewPanel}>
+          <p class={eyebrow}>What you'll find</p>
+          <ul class={overviewList}>
             <li>• Quick-start guides by workflow</li>
             <li>• Explanations for key features and team setup</li>
             <li>• Video walkthroughs on selected guides</li>
@@ -34,23 +34,23 @@ export default function DocsRoute() {
         </aside>
       </section>
 
-      <section class={style7}>
+      <section class={guideSections}>
         <For each={groupedDocs}>
           {([category, items]) => (
             <div>
-              <div class={style8}>
-                <p class={style2}>{category}</p>
-                <h2 class={style9}>{category} guides</h2>
+              <div class={categoryHeader}>
+                <p class={eyebrow}>{category}</p>
+                <h2 class={categoryTitle}>{category} guides</h2>
               </div>
 
-              <div class={style10}>
+              <div class={guideGrid}>
                 <For each={items}>
                   {(entry) => (
                     <a
                       href={`/docs/${entry.slug}`}
-                      class={style11}
+                      class={guideCard}
                     >
-                      <div class={style12}>
+                      <div class={guideMeta}>
                         <span>{entry.readingMinutes} min read</span>
                         {entry.video ? (
                           <>
@@ -59,8 +59,8 @@ export default function DocsRoute() {
                           </>
                         ) : null}
                       </div>
-                      <h3 class={style13}>{entry.title}</h3>
-                      <p class={style14}>{entry.excerpt}</p>
+                      <h3 class={guideTitle}>{entry.title}</h3>
+                      <p class={guideExcerpt}>{entry.excerpt}</p>
                     </a>
                   )}
                 </For>
@@ -74,7 +74,7 @@ export default function DocsRoute() {
 }
 
 
-const style1 = css`
+const introSection = css`
 display: grid;
 gap: calc(var(--spacing) * 8);
 @media (width >= 64rem) {
@@ -85,11 +85,11 @@ gap: calc(var(--spacing) * 8);
   }
 `;
 
-const style2 = css`
+const eyebrow = css`
 color: #9fe8b4; font-size: .75rem; font-weight: 700; letter-spacing: .18em; margin: 0 0 .6rem; text-transform: uppercase;
 `;
 
-const style3 = css`
+const pageTitle = css`
 font-size: var(--text-5xl);
   line-height: var(--tw-leading, var(--text-5xl--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -102,7 +102,7 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-const style4 = css`
+const pageDescription = css`
 margin-top: calc(var(--spacing) * 5);
 max-width: var(--container-3xl);
 font-size: var(--text-lg);
@@ -112,7 +112,7 @@ font-size: var(--text-lg);
 color: var(--text-soft);
 `;
 
-const style5 = css`
+const overviewPanel = css`
 border-radius: 1.8rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -123,7 +123,7 @@ padding: calc(var(--spacing) * 6);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-const style6 = css`
+const overviewList = css`
 margin-top: calc(var(--spacing) * 4);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -137,7 +137,7 @@ font-size: var(--text-sm);
 color: var(--text-soft);
 `;
 
-const style7 = css`
+const guideSections = css`
 margin-top: calc(var(--spacing) * 14);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -146,11 +146,11 @@ margin-top: calc(var(--spacing) * 14);
   }
 `;
 
-const style8 = css`
+const categoryHeader = css`
 margin-bottom: calc(var(--spacing) * 5);
 `;
 
-const style9 = css`
+const categoryTitle = css`
 font-size: var(--text-3xl);
   line-height: var(--tw-leading, var(--text-3xl--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -159,7 +159,7 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-const style10 = css`
+const guideGrid = css`
 display: grid;
 gap: calc(var(--spacing) * 5);
 @media (width >= 48rem) {
@@ -170,7 +170,7 @@ gap: calc(var(--spacing) * 5);
   }
 `;
 
-const style11 = css`
+const guideCard = css`
 border-radius: 1.8rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -194,7 +194,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-const style12 = css`
+const guideMeta = css`
 display: flex;
 flex-wrap: wrap;
 align-items: center;
@@ -207,7 +207,7 @@ color: var(--text-muted);
 text-transform: uppercase;
 `;
 
-const style13 = css`
+const guideTitle = css`
 margin-top: calc(var(--spacing) * 4);
 font-size: var(--text-2xl);
   line-height: var(--tw-leading, var(--text-2xl--line-height));
@@ -217,7 +217,7 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-const style14 = css`
+const guideExcerpt = css`
 margin-top: calc(var(--spacing) * 3);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));

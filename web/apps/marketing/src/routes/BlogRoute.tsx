@@ -11,47 +11,47 @@ export default function BlogRoute() {
   return (
     <MarketingLayout>
       <section>
-        <p class={style1}>Blog</p>
-        <h1 class={style2}>Ideas, updates, and lessons from building Donegeon.</h1>
-        <p class={style3}>
+        <p class={eyebrow}>Blog</p>
+        <h1 class={pageTitle}>Ideas, updates, and lessons from building Donegeon.</h1>
+        <p class={pageDescription}>
           Read product announcements, workflow ideas, and practical notes on how teams can get more out of Donegeon.
         </p>
       </section>
 
       {featuredPost ? (
-        <section class={style4}>
+        <section class={featuredSection}>
           <a
             href={`/blog/${featuredPost.slug}`}
-            class={style5}
+            class={featuredCard}
           >
-            <div class={style6}>
+            <div class={featuredMeta}>
               <span>{featuredPost.category}</span>
               <span>•</span>
               <span>{formatPublishDate(featuredPost.publishedAt)}</span>
               <span>•</span>
               <span>{featuredPost.readingMinutes} min read</span>
             </div>
-            <h2 class={style7}>{featuredPost.title}</h2>
-            <p class={style8}>{featuredPost.excerpt}</p>
+            <h2 class={featuredTitle}>{featuredPost.title}</h2>
+            <p class={featuredExcerpt}>{featuredPost.excerpt}</p>
           </a>
         </section>
       ) : null}
 
-      <section class={style9}>
+      <section class={postGrid}>
         <For each={remainingPosts}>
           {(entry) => (
             <a
               href={`/blog/${entry.slug}`}
-              class={style10}
+              class={postCard}
             >
-              <div class={style11}>
+              <div class={postMeta}>
                 <span>{entry.category}</span>
                 <span>•</span>
                 <span>{formatPublishDate(entry.publishedAt)}</span>
               </div>
-              <h3 class={style12}>{entry.title}</h3>
-              <p class={style13}>{entry.excerpt}</p>
-              <p class={style14}>{entry.readingMinutes} min read</p>
+              <h3 class={postTitle}>{entry.title}</h3>
+              <p class={postExcerpt}>{entry.excerpt}</p>
+              <p class={readingTime}>{entry.readingMinutes} min read</p>
             </a>
           )}
         </For>
@@ -61,11 +61,11 @@ export default function BlogRoute() {
 }
 
 
-const style1 = css`
+const eyebrow = css`
 color: #9fe8b4; font-size: .75rem; font-weight: 700; letter-spacing: .18em; margin: 0 0 .6rem; text-transform: uppercase;
 `;
 
-const style2 = css`
+const pageTitle = css`
 font-size: var(--text-5xl);
   line-height: var(--tw-leading, var(--text-5xl--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -78,7 +78,7 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-const style3 = css`
+const pageDescription = css`
 margin-top: calc(var(--spacing) * 5);
 max-width: var(--container-3xl);
 font-size: var(--text-lg);
@@ -88,11 +88,11 @@ font-size: var(--text-lg);
 color: var(--text-soft);
 `;
 
-const style4 = css`
+const featuredSection = css`
 margin-top: calc(var(--spacing) * 12);
 `;
 
-const style5 = css`
+const featuredCard = css`
 display: block;
 border-radius: 2rem;
 border-style: var(--tw-border-style);
@@ -112,7 +112,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-const style6 = css`
+const featuredMeta = css`
 display: flex;
 flex-wrap: wrap;
 align-items: center;
@@ -125,7 +125,7 @@ color: var(--text-muted);
 text-transform: uppercase;
 `;
 
-const style7 = css`
+const featuredTitle = css`
 margin-top: calc(var(--spacing) * 4);
 max-width: var(--container-4xl);
 font-size: var(--text-4xl);
@@ -140,7 +140,7 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-const style8 = css`
+const featuredExcerpt = css`
 margin-top: calc(var(--spacing) * 4);
 max-width: var(--container-3xl);
 font-size: var(--text-lg);
@@ -150,7 +150,7 @@ font-size: var(--text-lg);
 color: var(--text-soft);
 `;
 
-const style9 = css`
+const postGrid = css`
 margin-top: calc(var(--spacing) * 12);
 display: grid;
 gap: calc(var(--spacing) * 5);
@@ -162,7 +162,7 @@ gap: calc(var(--spacing) * 5);
   }
 `;
 
-const style10 = css`
+const postCard = css`
 border-radius: 1.8rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -186,7 +186,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-const style11 = css`
+const postMeta = css`
 display: flex;
 flex-wrap: wrap;
 align-items: center;
@@ -199,7 +199,7 @@ color: var(--text-muted);
 text-transform: uppercase;
 `;
 
-const style12 = css`
+const postTitle = css`
 margin-top: calc(var(--spacing) * 4);
 font-size: var(--text-2xl);
   line-height: var(--tw-leading, var(--text-2xl--line-height));
@@ -209,7 +209,7 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-const style13 = css`
+const postExcerpt = css`
 margin-top: calc(var(--spacing) * 3);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
@@ -218,7 +218,7 @@ font-size: var(--text-sm);
 color: var(--text-soft);
 `;
 
-const style14 = css`
+const readingTime = css`
 margin-top: calc(var(--spacing) * 4);
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
