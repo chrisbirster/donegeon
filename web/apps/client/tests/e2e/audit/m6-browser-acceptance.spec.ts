@@ -52,8 +52,8 @@ test.describe("M6 — desktop human browser journey", () => {
     await addQuickTask(page, "m6 metadata @focus p2 // visible metadata");
     const modal = await openDetail(page, "m6 metadata");
     await expect(modal.getByTestId("task-detail-description")).toHaveValue("visible metadata");
-    await expect(modal.getByTestId("task-detail-tags")).toHaveValue("@focus");
-    await expect(modal.getByTestId("task-detail-priority")).toHaveValue("2");
+    await expect(modal.getByTestId("task-detail-tags")).toContainText("@focus");
+    await expect(modal.getByTestId("task-detail-priority")).toContainText("P2");
   });
 
   test("[M6] Reload", async ({ page }) => {
@@ -91,6 +91,7 @@ test.describe("M6 — desktop human browser journey", () => {
     await modal.getByTestId("task-detail-due").fill(localDateTime(1, 9, 0));
     await modal.getByTestId("task-detail-recurrence").fill("FREQ=WEEKLY;INTERVAL=1;BYDAY=MO");
     await modal.getByTestId("task-detail-save").click();
+    await expect(modal).toBeHidden();
     await page.reload();
     const reopened = await openDetail(page, "m6 scheduling controls");
     await expect(reopened.getByTestId("task-detail-due")).not.toHaveValue("");
@@ -99,7 +100,8 @@ test.describe("M6 — desktop human browser journey", () => {
 
   test("[M6] Complete normal task", async ({ page }) => {
     await addQuickTask(page, "m6 normal completion");
-    await taskRowByContent(page, "m6 normal completion").getByRole("button", { name: "Complete task" }).click();
+    await taskRowByContent(page, "m6 normal completion").getByRole("button", { name: "Complete m6 normal completion", exact: true }).click();
+    await expect(taskRowByContent(page, "m6 normal completion")).toHaveCount(0);
     await page.reload();
     await expect(page.getByTestId("completed-task-row").filter({ hasText: "m6 normal completion" })).toBeVisible();
   });
@@ -145,7 +147,6 @@ test.describe("M6 — mobile/responsive human browser journey", () => {
     await openMobileSidebar(page);
     await page.locator("aside:visible").getByRole("button", { name: /Search/i }).click();
     await expect(page.getByTestId("search-input")).toBeVisible();
-    await closeMobileSidebar(page);
     await page.getByTestId("search-input").fill("mobile-search-context");
     await expect(page.getByRole("button", { name: /m6 mobile searchable/i })).toBeVisible();
   });
@@ -155,13 +156,14 @@ test.describe("M6 — mobile/responsive human browser journey", () => {
     const modal = await openDetail(page, "m6 mobile detail");
     await expect(modal.getByTestId("task-detail-title")).toBeVisible();
     await expect(modal.getByTestId("task-detail-description")).toHaveValue("readable mobile fields");
-    await expect(modal.getByTestId("task-detail-tags")).toHaveValue("@mobile");
-    await expect(modal.getByTestId("task-detail-priority")).toHaveValue("3");
+    await expect(modal.getByTestId("task-detail-tags")).toContainText("@mobile");
+    await expect(modal.getByTestId("task-detail-priority")).toContainText("P3");
   });
 
   test("[M6] Complete task", async ({ page }) => {
     await addQuickTask(page, "m6 mobile completion");
-    await taskRowByContent(page, "m6 mobile completion").getByRole("button", { name: "Complete task" }).click();
+    await taskRowByContent(page, "m6 mobile completion").getByRole("button", { name: "Complete m6 mobile completion", exact: true }).click();
+    await expect(taskRowByContent(page, "m6 mobile completion")).toHaveCount(0);
     await page.reload();
     await expect(page.getByTestId("completed-task-row").filter({ hasText: "m6 mobile completion" })).toBeVisible();
   });

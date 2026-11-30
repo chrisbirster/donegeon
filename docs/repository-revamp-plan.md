@@ -15,6 +15,8 @@ reconciled with the shared tokens; browser verification uses a separate database
 HTTP and board command files have been split further by capability. A formatted
 AST comparison found all 93 original account function bodies unchanged by its
 split; the subsequent board and HTTP splits also preserved their function bodies.
+The M6 desktop and mobile browser journey passes after its stale picker, action
+selectors and save synchronization were updated.
 
 This is not yet merge-ready. Other client and marketing components still use
 numbered style names, and several Go files still combine responsibilities.
