@@ -119,7 +119,7 @@ const deckTitle = css`background: var(--palette-rgba-193-216-239-9-ff258f); colo
 const modifierShell = css`${artworkShell} border-color: var(--palette-hex-00e0ff-93d32f); background-image: url('/images/cards/modifier.png'); color: var(--palette-hex-121722-749dc7);`;
 const modifierTitle = css`background: var(--palette-rgba-206-222-238-9-255746); color: var(--palette-hex-07111e-9493d8);`;
 const lootShell = css`${artworkShell} border-color: var(--palette-hex-ffc229-7a6498); background-image: url('/images/cards/loot-coin.svg'); color: var(--palette-hex-1d1807-757efd);`;
-const lootTitle = css`background: transparent; color: transparent;`;
+const lootTitle = css`background: var(--color-transparent); color: var(--color-transparent);`;
 const defaultShell = css`border-color: var(--palette-hex-4b505a-64fb41); background: var(--palette-hex-bbc2cc-12f214); color: var(--palette-hex-141820-656757);`;
 const defaultTitle = css`background: var(--palette-hex-9ea7b3-82a25d); color: var(--palette-hex-111722-d9f8be);`;
 

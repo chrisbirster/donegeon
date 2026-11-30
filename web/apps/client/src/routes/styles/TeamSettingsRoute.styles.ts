@@ -117,7 +117,7 @@ transition-property: color, background-color, border-color, outline-color, text-
 &:disabled {
     opacity: 60%;
   }
-background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, white 22%); border-color: var(--border-hover); }
+background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, var(--color-white) 22%); border-color: var(--border-hover); }
 `;
 
 export const style11 = css`
@@ -134,7 +134,7 @@ transition-property: color, background-color, border-color, outline-color, text-
 &:disabled {
     opacity: 60%;
   }
-background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, white 22%); border-color: var(--border-hover); }
+background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, var(--color-white) 22%); border-color: var(--border-hover); }
 `;
 
 export const style12 = css`

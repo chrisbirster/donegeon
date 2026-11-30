@@ -15,7 +15,7 @@ export const taskList = css`
 export const sectionJump = css`
   position:sticky; top:0; z-index:5; display:flex; justify-content:flex-end; gap:.4rem;
   margin:0 0 .75rem; padding:.35rem 0 .55rem;
-  background:linear-gradient(180deg,var(--panel-strong-start) 68%,transparent);
+  background:linear-gradient(180deg,var(--panel-strong-start) 68%,var(--color-transparent));
 `;
 export const jumpButton = css`
   border:1px solid var(--border-strong); border-radius:999px; padding:.34rem .62rem;
@@ -51,7 +51,7 @@ export const completedTaskRow = css`
 `;
 export const dragHandle = css`
   display:flex; align-items:center; justify-content:center; width:1.6rem; height:1.8rem;
-  border:0; border-radius:.35rem; background:transparent; color:var(--text-dim);
+  border:0; border-radius:.35rem; background:var(--color-transparent); color:var(--text-dim);
   cursor:grab; user-select:none; font-size:.9rem; letter-spacing:-.08em;
   &:hover, &:focus-visible { background:var(--palette-rgba-255-255-255-05-44501a); color:var(--text-main); outline:none; }
   &:active { cursor:grabbing; }
@@ -59,7 +59,7 @@ export const dragHandle = css`
 export const dragHandleActive = css`color:var(--palette-hex-e59cff-70194a);`;
 export const openStatus = css`
   width:1.25rem; height:1.25rem; border:1px solid var(--palette-rgba-196-69-255-58-d3ddfb); border-radius:999px;
-  background:transparent; transition:background 140ms ease,border-color 140ms ease;
+  background:var(--color-transparent); transition:background 140ms ease,border-color 140ms ease;
   &:hover { border-color:var(--palette-hex-d943ff-12f58f); background:var(--palette-rgba-196-69-255-16-058e42); }
 `;
 export const completedStatus = css`

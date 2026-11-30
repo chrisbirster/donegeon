@@ -83,7 +83,7 @@ display: inline-flex;
 min-height: 38px;
 align-items: center;
 justify-content: center;
-border: 1px solid transparent;
+border: 1px solid var(--color-transparent);
 border-radius: calc(infinity * 1px);
 padding-inline: calc(var(--spacing) * 3);
 padding-block: calc(var(--spacing) * 1.5);

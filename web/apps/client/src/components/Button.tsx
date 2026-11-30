@@ -37,8 +37,8 @@ const variants: Record<ButtonVariant, string> = {
     &:hover:not(:disabled) { border-color: var(--palette-hex-c445ff-7a9c18); color: var(--palette-hex-fff-d14f90); box-shadow: 0 0 18px var(--palette-rgba-196-69-255-22-7769cd); }
   `,
   ghost: css`
-    border-color: transparent;
-    background: transparent;
+    border-color: var(--color-transparent);
+    background: var(--color-transparent);
     color: var(--palette-hex-b5afba-eb564a);
     box-shadow: none;
     &:hover:not(:disabled) { border-color: var(--palette-rgba-196-69-255-42-dc5806); background: var(--palette-rgba-196-69-255-08-daca1e); color: var(--palette-hex-fff-d14f90); }
@@ -70,7 +70,7 @@ const buttonBase = css`
   align-items: center;
   justify-content: center;
   gap: .45rem;
-  border: 1px solid transparent;
+  border: 1px solid var(--color-transparent);
   border-radius: 6px;
   font-family: "Bebas Neue", "IBM Plex Sans", sans-serif;
   font-weight: 700;

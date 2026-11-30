@@ -179,7 +179,7 @@ const menuStyle = css`
   padding:.35rem; border:1px solid var(--border-strong); border-radius:.65rem; background:var(--panel); box-shadow:var(--shadow-elevated);
 `;
 const menuItemStyle = css`
-  width:100%; border:0; border-radius:.45rem; padding:.55rem .65rem; background:transparent; color:var(--text-main); text-align:left; cursor:pointer;
+  width:100%; border:0; border-radius:.45rem; padding:.55rem .65rem; background:var(--color-transparent); color:var(--text-main); text-align:left; cursor:pointer;
   &:hover, &:focus-visible{background:var(--palette-rgba-196-69-255-12-d30007); outline:none; box-shadow:inset 0 0 0 2px var(--palette-hex-00e0ff-93d32f);}
   &:disabled{opacity:.45; cursor:not-allowed;}
 `;

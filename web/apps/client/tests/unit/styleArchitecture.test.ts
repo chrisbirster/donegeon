@@ -8,9 +8,9 @@ const tailwindDirective = /@(?:tailwind|apply|config|plugin)\b/;
 const rawColorPatterns = [
   { name: "hex color", pattern: /#[0-9a-fA-F]{3,8}\b/g },
   { name: "rgb/hsl color", pattern: /\b(?:rgb|rgba|hsl|hsla)\s*\(/g },
-  { name: "named black/white color", pattern: /\b(?:black|white)\b/g },
-  { name: "transparent color", pattern: /\btransparent\b/g },
-  { name: "local color-scheme", pattern: /\bcolor-scheme\s*:/g },
+  { name: "named black/white color", pattern: /(?<![\w-])(?:black|white)(?![\w-])/g },
+  { name: "transparent color", pattern: /(?<![\w-])transparent(?![\w-])/g },
+  { name: "local color-scheme", pattern: /(?<![\w-])color-scheme\s*:/g },
 ] as const;
 
 function sourceFiles(root: string): string[] {
@@ -36,6 +36,15 @@ function isStylingSource(file: string, content: string): boolean {
 }
 
 describe("client styling architecture", () => {
+  it("detects literal colors without flagging CSS variable and media names", () => {
+    for (const { pattern } of rawColorPatterns.slice(2)) {
+      pattern.lastIndex = 0;
+      assert.equal(pattern.test("var(--color-white) var(--color-black) var(--color-transparent) (prefers-color-scheme: dark)"), false);
+    }
+    assert.match("background: white;", rawColorPatterns[2].pattern);
+    assert.match("background: transparent;", rawColorPatterns[3].pattern);
+    assert.match("color-scheme: dark;", rawColorPatterns[4].pattern);
+  });
   it("does not ship Tailwind arbitrary utility classes or directives in runtime source", () => {
     const root = join(process.cwd(), "src");
     const violations: string[] = [];

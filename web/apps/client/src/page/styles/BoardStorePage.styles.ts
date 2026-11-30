@@ -147,7 +147,7 @@ border-radius: 28px;
 border-style: var(--tw-border-style);
   border-width: 1px;
 border-color: var(--palette-hex-384b68-667e1d);
-background-color: color-mix(in oklab, var(--palette-hex-0f1a2b-1aa23f) 95%, transparent);
+background-color: color-mix(in oklab, var(--palette-hex-0f1a2b-1aa23f) 95%, var(--color-transparent));
 padding: calc(var(--spacing) * 5);
 --tw-shadow: 0 24px 70px var(--tw-shadow-color, var(--palette-rgba-0-0-0-0-42-5428af));
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -272,7 +272,7 @@ border-radius: 28px;
 border-style: var(--tw-border-style);
   border-width: 1px;
 border-color: var(--palette-hex-4f472e-5f434b);
-background-color: color-mix(in oklab, var(--palette-hex-18140d-519d1b) 95%, transparent);
+background-color: color-mix(in oklab, var(--palette-hex-18140d-519d1b) 95%, var(--color-transparent));
 padding: calc(var(--spacing) * 5);
 --tw-shadow: 0 24px 70px var(--tw-shadow-color, var(--palette-rgba-0-0-0-0-36-6598dd));
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -419,7 +419,7 @@ border-radius: 24px;
 border-style: var(--tw-border-style);
   border-width: 1px;
 border-color: var(--palette-hex-354863-3d97d0);
-background-color: color-mix(in oklab, var(--palette-hex-0d1626-5de8b9) 95%, transparent);
+background-color: color-mix(in oklab, var(--palette-hex-0d1626-5de8b9) 95%, var(--color-transparent));
 padding: calc(var(--spacing) * 5);
 --tw-shadow: 0 18px 45px var(--tw-shadow-color, var(--palette-rgba-0-0-0-0-32-a213c9));
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -528,7 +528,7 @@ border-radius: var(--radius-xl);
 border-style: var(--tw-border-style);
   border-width: 1px;
 border-color: var(--palette-hex-c59a51-9bb8c6);
-background-color: color-mix(in oklab, var(--palette-hex-c59a51-9bb8c6) 12%, transparent);
+background-color: color-mix(in oklab, var(--palette-hex-c59a51-9bb8c6) 12%, var(--color-transparent));
 padding-inline: calc(var(--spacing) * 4);
 padding-block: calc(var(--spacing) * 2.5);
 font-size: var(--text-sm);
@@ -541,7 +541,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   transition-duration: var(--tw-duration, var(--default-transition-duration));
 &:hover {
     @media (hover: hover) {
-      background-color: color-mix(in oklab, var(--palette-hex-c59a51-9bb8c6) 18%, transparent);
+      background-color: color-mix(in oklab, var(--palette-hex-c59a51-9bb8c6) 18%, var(--color-transparent));
     }
   }
 &:disabled {

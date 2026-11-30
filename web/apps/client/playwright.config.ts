@@ -9,7 +9,9 @@ const repoRoot = path.resolve(__dirname, "../../..");
 
 const apiPort = Number(process.env.PW_API_PORT || "42169");
 const webPort = Number(process.env.PW_WEB_PORT || "4173");
-const dbPath = path.resolve(repoRoot, "tmp", "playwright-e2e.db");
+const dbPath = process.env.PW_DB_PATH
+  ? path.resolve(process.env.PW_DB_PATH)
+  : path.resolve(repoRoot, "tmp", `playwright-e2e-${process.pid}.db`);
 const dbDir = path.dirname(dbPath);
 const outputDir = process.env.PW_OUTPUT_DIR || "test-results";
 const realAuth = process.env.PW_REAL_AUTH === "true";

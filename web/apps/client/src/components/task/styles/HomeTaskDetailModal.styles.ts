@@ -8,9 +8,9 @@ display: flex;
 align-items: flex-start;
 justify-content: center;
 overflow-y: auto;
-background-color: color-mix(in srgb, var(--palette-hex-000-598b32) 60%, transparent);
+background-color: color-mix(in srgb, var(--palette-hex-000-598b32) 60%, var(--color-transparent));
   @supports (color: color-mix(in lab, red, red)) {
-    background-color: color-mix(in oklab, var(--color-black) 60%, transparent);
+    background-color: color-mix(in oklab, var(--color-black) 60%, var(--color-transparent));
   }
 padding: calc(var(--spacing) * 3);
 --tw-backdrop-blur: blur(var(--blur-sm));
@@ -67,7 +67,7 @@ padding-inline: calc(var(--spacing) * 3);
 padding-block: calc(var(--spacing) * 1);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
-background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, white 22%); border-color: var(--border-hover); }
+background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, var(--color-white) 22%); border-color: var(--border-hover); }
 `;
 
 export const style6 = css`
@@ -178,7 +178,7 @@ padding-inline: calc(var(--spacing) * 2);
 padding-block: calc(var(--spacing) * 2);
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
-background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, white 22%); border-color: var(--border-hover); }
+background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, var(--color-white) 22%); border-color: var(--border-hover); }
 `;
 
 export const style15 = css`
@@ -192,7 +192,6 @@ color: var(--text-dim);
 `;
 
 export const style17 = css`
-color-scheme: dark;
 `;
 
 export const style18 = css`
@@ -213,7 +212,7 @@ padding-inline: calc(var(--spacing) * 3);
 padding-block: calc(var(--spacing) * 2);
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
-background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, white 22%); border-color: var(--border-hover); }
+background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, var(--color-white) 22%); border-color: var(--border-hover); }
 `;
 
 export const style21 = css`
@@ -311,7 +310,7 @@ font-size: var(--text-xs);
 &:disabled {
     opacity: 60%;
   }
-background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, white 22%); border-color: var(--border-hover); }
+background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, var(--color-white) 22%); border-color: var(--border-hover); }
 `;
 
 export const style31 = css`
@@ -331,7 +330,7 @@ padding-inline: calc(var(--spacing) * 3);
 padding-block: calc(var(--spacing) * 2);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
-background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, white 22%); border-color: var(--border-hover); }
+background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, var(--color-white) 22%); border-color: var(--border-hover); }
 `;
 
 export const style33 = css`

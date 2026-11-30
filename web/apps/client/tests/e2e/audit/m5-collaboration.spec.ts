@@ -99,7 +99,7 @@ test.describe("M5 — deterministic collaboration browser surfaces", () => {
     await page.goto("/board");
     await expectLightTheme(page);
     await expect.poll(() =>
-      page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--board-chrome-bg").trim()),
+      page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--board-chrome-bg").replace(/\s+/g, "")),
     ).toBe("rgba(255,255,255,.94)");
   });
 });

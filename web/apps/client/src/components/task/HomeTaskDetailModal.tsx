@@ -359,7 +359,7 @@ const metadataColumn = css`
 const fieldLabel = css`font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--text-dim);`;
 const textInput = css`
   width:100%; border:1px solid var(--border-strong); border-radius:.7rem; padding:.68rem .8rem; background:var(--palette-rgba-255-255-255-035-b36273);
-  color:var(--text-main); color-scheme:dark; outline:none;
+  color:var(--text-main); outline:none;
   &:focus-visible{border-color:var(--accent); outline:2px solid var(--palette-hex-00e0ff-93d32f); outline-offset:2px;}
 `;
 const textarea = css`

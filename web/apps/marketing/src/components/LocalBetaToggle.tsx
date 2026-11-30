@@ -12,15 +12,15 @@ type LocalBetaToggleProps = {
 export default function LocalBetaToggle(props: LocalBetaToggleProps) {
   return (
     <Show when={localBetaToggleAvailable()}>
-      <div class={style1}>
-        <p class={style2}>Local beta toggle</p>
-        <div class={style3}>
+      <div class={togglePanel}>
+        <p class={toggleTitle}>Local beta toggle</p>
+        <div class={toggleActions}>
           <Button
             type="button"
             aria-pressed={props.openBeta ? "true" : "false"}
             onClick={() => props.onToggle(true)}
-            class={` ${style4} ${
-              props.openBeta ? style5 : style6
+            class={` ${toggleButton} ${
+              props.openBeta ? openSelected : unselected
             }`}
           >
             Open beta
@@ -29,8 +29,8 @@ export default function LocalBetaToggle(props: LocalBetaToggleProps) {
             type="button"
             aria-pressed={!props.openBeta ? "true" : "false"}
             onClick={() => props.onToggle(false)}
-            class={` ${style4} ${
-              !props.openBeta ? style7 : style6
+            class={` ${toggleButton} ${
+              !props.openBeta ? closedSelected : unselected
             }`}
           >
             Waitlist
@@ -42,7 +42,7 @@ export default function LocalBetaToggle(props: LocalBetaToggleProps) {
 }
 
 
-const style1 = css`
+const togglePanel = css`
 position: fixed;
 bottom: calc(var(--spacing) * 4);
 left: calc(var(--spacing) * 4);
@@ -61,7 +61,7 @@ padding-block: calc(var(--spacing) * 3);
   backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
 `;
 
-const style2 = css`
+const toggleTitle = css`
 font-size: 11px;
 --tw-font-weight: var(--font-weight-semibold);
   font-weight: var(--font-weight-semibold);
@@ -71,13 +71,13 @@ color: var(--text-muted);
 text-transform: uppercase;
 `;
 
-const style3 = css`
+const toggleActions = css`
 margin-top: calc(var(--spacing) * 3);
 display: flex;
 gap: calc(var(--spacing) * 2);
 `;
 
-const style4 = css`
+const toggleButton = css`
 border-radius: calc(infinity * 1px);
 padding-inline: calc(var(--spacing) * 3);
 padding-block: calc(var(--spacing) * 1.5);
@@ -90,17 +90,17 @@ transition-property: color, background-color, border-color, outline-color, text-
   transition-duration: var(--tw-duration, var(--default-transition-duration));
 `;
 
-const style5 = css`
+const openSelected = css`
 background-color: #5bd08d;
 color: #102117;
 `;
 
-const style6 = css`
+const unselected = css`
 background-color: rgba(255,255,255,0.06);
 color: var(--text-main);
 `;
 
-const style7 = css`
+const closedSelected = css`
 background-color: #ff8b50;
 color: #1d1108;
 `;

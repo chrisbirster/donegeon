@@ -125,7 +125,7 @@ const searchHeader = css`
 `;
 const searchGlyph = css`font-size:1.35rem; color:var(--palette-hex-e59cff-70194a); text-shadow:0 0 14px var(--palette-rgba-196-69-255-5-684b1e);`;
 const searchInput = css`
-  width:100%; border:0; outline:0; background:transparent; color:var(--text-main);
+  width:100%; border:0; outline:0; background:var(--color-transparent); color:var(--text-main);
   font:500 1.12rem/1.4 "Space Grotesk","IBM Plex Sans",sans-serif;
   &::placeholder { color:var(--text-dim); }
   &:focus-visible { outline:2px solid var(--palette-hex-00e0ff-93d32f); outline-offset:4px; border-radius:.25rem; }
@@ -146,7 +146,7 @@ const resultHeading = css`margin:0; padding:.2rem .45rem .55rem; color:var(--tex
 const resultList = css`display:flex; flex-direction:column; gap:.4rem;`;
 const resultButton = css`
   display:flex; align-items:center; justify-content:space-between; gap:1rem; width:100%;
-  border:1px solid transparent; border-radius:.85rem; padding:.8rem .9rem;
+  border:1px solid var(--color-transparent); border-radius:.85rem; padding:.8rem .9rem;
   background:var(--palette-rgba-255-255-255-018-d34853); color:var(--text-main); text-align:left;
   &:hover, &:focus-visible { border-color:var(--palette-rgba-196-69-255-34-3a2502); background:var(--palette-rgba-196-69-255-075-e4e941); outline:2px solid var(--palette-hex-00e0ff-93d32f); outline-offset:2px; }
 `;

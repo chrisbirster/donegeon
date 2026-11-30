@@ -289,7 +289,7 @@ color: var(--board-chrome-text);
 
 const style8 = css`
 color: var(--text-main);
-background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, white 22%); border-color: var(--border-hover); }
+background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, var(--color-white) 22%); border-color: var(--border-hover); }
 `;
 
 const style9 = css`
@@ -427,9 +427,9 @@ z-index: 60;
 const style24 = css`
 position: absolute;
 inset: calc(var(--spacing) * 0);
-background-color: color-mix(in srgb, var(--palette-hex-000-598b32) 55%, transparent);
+background-color: color-mix(in srgb, var(--palette-hex-000-598b32) 55%, var(--color-transparent));
   @supports (color: color-mix(in lab, red, red)) {
-    background-color: color-mix(in oklab, var(--color-black) 55%, transparent);
+    background-color: color-mix(in oklab, var(--color-black) 55%, var(--color-transparent));
   }
 `;
 
@@ -516,7 +516,7 @@ color: var(--board-chrome-text);
 `;
 
 const style35 = css`
-background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, white 22%); border-color: var(--border-hover); }
+background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, var(--color-white) 22%); border-color: var(--border-hover); }
 `;
 
 const style36 = css`

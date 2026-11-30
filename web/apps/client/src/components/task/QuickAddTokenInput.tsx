@@ -96,8 +96,8 @@ const input = css`
   border:1px solid var(--border-strong);
   border-radius:var(--radius-xl);
   padding:.5rem .75rem;
-  background:transparent;
-  color:transparent;
+  background:var(--color-transparent);
+  color:var(--color-transparent);
   caret-color:var(--text-main);
   font-family:inherit;
   font-size:1.25rem;

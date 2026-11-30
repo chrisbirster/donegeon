@@ -202,7 +202,7 @@ const popupStyle = css`
 `;
 const optionStyle = css`
   display:flex; align-items:center; justify-content:space-between; gap:.75rem; width:100%; border:0; border-radius:.5rem;
-  padding:.6rem .7rem; background:transparent; color:var(--text-main); text-align:left; cursor:pointer;
+  padding:.6rem .7rem; background:var(--color-transparent); color:var(--text-main); text-align:left; cursor:pointer;
   &:hover:not(:disabled), &:focus-visible{background:var(--palette-rgba-196-69-255-12-d30007); outline:none;}
   &:focus-visible{box-shadow:inset 0 0 0 2px var(--palette-hex-00e0ff-93d32f);}
   &:disabled{opacity:.45; cursor:not-allowed;}
@@ -210,6 +210,6 @@ const optionStyle = css`
 const optionSelected = css`background:var(--accent-wash); color:var(--accent-text);`;
 const separator = css`height:1px; margin:.2rem .25rem; background:var(--border-soft);`;
 const actionStyle = css`
-  width:100%; border:0; border-radius:.5rem; padding:.6rem .7rem; background:transparent; color:var(--accent-text); text-align:left;
+  width:100%; border:0; border-radius:.5rem; padding:.6rem .7rem; background:var(--color-transparent); color:var(--accent-text); text-align:left;
   cursor:pointer; &:hover, &:focus-visible{background:var(--palette-rgba-196-69-255-12-d30007); outline:none; box-shadow:inset 0 0 0 2px var(--palette-hex-00e0ff-93d32f);}
 `;

@@ -345,8 +345,8 @@ const boardMapPanel = css`pointer-events: auto; border: 1px solid var(--palette-
 const boardMapTitle = css`color: var(--palette-hex-fff2dc-c2092d); font: 700 15px 'Bebas Neue', sans-serif; letter-spacing: .1em; text-transform: uppercase;`;
 const boardMapStatus = css`color: var(--palette-hex-8ea0bc-39e74b);`;
 const boardMapWarning = css`color: var(--palette-hex-ffb13b-a8378a);`;
-const boardMinimapSurface = css`position: relative; width: 220px; height: 144px; overflow: hidden; cursor: crosshair; border: 1px solid var(--palette-hex-00e0ff-93d32f); border-radius: 6px; background: radial-gradient(circle at 30% 0%, var(--palette-rgba-138-43-226-28-c4bbdb), transparent 48%), var(--palette-hex-07111f-f0ecda); box-shadow: 0 0 16px var(--palette-rgba-0-224-255-14-3b917d) inset;`;
-const boardMinimapGrid = css`pointer-events: none; position: absolute; inset: 0; opacity: .6; background-size: 15px 15px; background-image: linear-gradient(var(--palette-rgba-96-126-160-13-fdd4a4) 1px, transparent 1px), linear-gradient(90deg, var(--palette-rgba-96-126-160-13-fdd4a4) 1px, transparent 1px);`;
+const boardMinimapSurface = css`position: relative; width: 220px; height: 144px; overflow: hidden; cursor: crosshair; border: 1px solid var(--palette-hex-00e0ff-93d32f); border-radius: 6px; background: radial-gradient(circle at 30% 0%, var(--palette-rgba-138-43-226-28-c4bbdb), var(--color-transparent) 48%), var(--palette-hex-07111f-f0ecda); box-shadow: 0 0 16px var(--palette-rgba-0-224-255-14-3b917d) inset;`;
+const boardMinimapGrid = css`pointer-events: none; position: absolute; inset: 0; opacity: .6; background-size: 15px 15px; background-image: linear-gradient(var(--palette-rgba-96-126-160-13-fdd4a4) 1px, var(--color-transparent) 1px), linear-gradient(90deg, var(--palette-rgba-96-126-160-13-fdd4a4) 1px, var(--color-transparent) 1px);`;
 const boardMinimapViewport = css`pointer-events: none; position: absolute; border: 1px solid var(--palette-hex-ff2072-43b6fd); border-radius: 2px; background: var(--palette-rgba-255-32-114-1-740ffb); box-shadow: 0 0 8px var(--palette-rgba-255-32-114-5-0f2a9d);`;
 const deckHubBackdrop = css`position: absolute; inset: 0; z-index: 50; background: var(--palette-rgba-2-4-10-64-bc3ab9); backdrop-filter: blur(2px);`;
 const deckHubPanel = css`position: absolute; right: .75rem; top: .75rem; width: min(460px, calc(100% - 1.5rem)); border: 1px solid var(--palette-hex-ff2072-43b6fd); border-radius: 10px; padding: .9rem; background: var(--palette-rgba-7-11-21-98-69daaf); box-shadow: 0 20px 60px var(--palette-rgba-0-0-0-72-551182), 0 0 24px var(--palette-rgba-138-43-226-18-600419);`;
@@ -357,9 +357,9 @@ const deckHubSectionTitle = css`color: var(--palette-hex-c8d4e8-a8be71); font: 7
 const deckHubSectionMeta = css`color: var(--palette-hex-7487a4-ac1fef);`;
 const deckHubRowZone = css`margin-top: .25rem; padding: .55rem; border: 1px solid var(--palette-hex-284c68-c99c87); border-radius: 7px; background: var(--palette-rgba-8-30-44-82-cc286e); & > * + * { margin-top: .25rem; }`;
 const deckHubReserveZone = css`margin-top: .25rem; padding: .55rem; border: 1px solid var(--palette-hex-4a2d63-b1209b); border-radius: 7px; background: var(--palette-rgba-25-14-39-82-28280a); & > * + * { margin-top: .25rem; }`;
-const boardCanvas = css`position: relative; width: 100%; height: 100%; overflow: hidden; touch-action: none; background-color: var(--palette-hex-050914-9ed8f3); background-image: radial-gradient(circle at 50% 25%, var(--palette-rgba-16-31-52-24-9e483c), transparent 52%), url('/images/donegeon-board-city.png'); background-position: center; background-size: cover;`;
-const boardGridOverlay = css`pointer-events: none; position: absolute; inset: 0; opacity: .38; background-size: 24px 24px; background-image: linear-gradient(var(--palette-rgba-80-112-145-13-04dfb7) 1px, transparent 1px), linear-gradient(90deg, var(--palette-rgba-80-112-145-13-04dfb7) 1px, transparent 1px), radial-gradient(circle at center, transparent 40%, var(--palette-rgba-0-0-0-48-c5c38f) 100%);`;
-const boardCanvasFade = css`pointer-events: none; position: absolute; left: 0; right: 0; bottom: 0; z-index: 0; height: 170px; background: linear-gradient(to top, var(--palette-rgba-3-5-12-78-4b8c61), transparent);`;
+const boardCanvas = css`position: relative; width: 100%; height: 100%; overflow: hidden; touch-action: none; background-color: var(--palette-hex-050914-9ed8f3); background-image: radial-gradient(circle at 50% 25%, var(--palette-rgba-16-31-52-24-9e483c), var(--color-transparent) 52%), url('/images/donegeon-board-city.png'); background-position: center; background-size: cover;`;
+const boardGridOverlay = css`pointer-events: none; position: absolute; inset: 0; opacity: .38; background-size: 24px 24px; background-image: linear-gradient(var(--palette-rgba-80-112-145-13-04dfb7) 1px, var(--color-transparent) 1px), linear-gradient(90deg, var(--palette-rgba-80-112-145-13-04dfb7) 1px, var(--color-transparent) 1px), radial-gradient(circle at center, var(--color-transparent) 40%, var(--palette-rgba-0-0-0-48-c5c38f) 100%);`;
+const boardCanvasFade = css`pointer-events: none; position: absolute; left: 0; right: 0; bottom: 0; z-index: 0; height: 170px; background: linear-gradient(to top, var(--palette-rgba-3-5-12-78-4b8c61), var(--color-transparent));`;
 const style1 = css`
 border-radius: var(--radius-md);
 padding-inline: calc(var(--spacing) * 2);
@@ -449,7 +449,7 @@ color: var(--text-main);
 &:disabled {
     opacity: 60%;
   }
-background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, white 22%); border-color: var(--border-hover); }
+background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, var(--color-white) 22%); border-color: var(--border-hover); }
 `;
 
 const style9 = css`
