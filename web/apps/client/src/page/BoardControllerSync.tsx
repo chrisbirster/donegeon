@@ -215,44 +215,44 @@ export function createBoardControllerSync(context: BoardControllerLifecycleConte
     window.setTimeout(() => runtime.createBoardInputRef?.focus(), 0);
   });
 
-  const boardSelectorFieldClass = style1;
+  const boardSelectorFieldClass = boardSelectorFieldStyle;
   const boardChipClass =
-    style2;
+    boardChipStyle;
   const boardSidebarClass =
-    style3;
-  const boardSidebarSectionClass = style4;
-  const boardSidebarHeadingClass = style5;
-  const boardSidebarCardClass = style6;
+    boardSidebarStyle;
+  const boardSidebarSectionClass = boardSidebarSectionStyle;
+  const boardSidebarHeadingClass = boardSidebarHeadingStyle;
+  const boardSidebarCardClass = boardSidebarCardStyle;
   const boardPerkChipClass =
-    style7;
+    boardPerkChipStyle;
   const boardHeaderButtonClass =
-    style8;
+    boardHeaderButtonStyle;
   const boardWarningButtonClass =
-    style9;
+    boardWarningButtonStyle;
   const boardDangerButtonClass =
-    style10;
+    boardDangerButtonStyle;
   const boardModalPanelClass =
-    style11;
+    boardModalPanelStyle;
   const boardModalBackdropClass = () => boardModalBackdrop;
-  const boardModalBodyClass = style12;
-  const boardModalSubpanelClass = style13;
+  const boardModalBodyClass = boardModalBodyStyle;
+  const boardModalSubpanelClass = boardModalSubpanelStyle;
   const boardModalHeaderBarClass =
-    style14;
+    boardModalHeaderBarStyle;
   const boardModalFooterBarClass =
-    style15;
-  const boardModalSectionLabelClass = style16;
+    boardModalFooterBarStyle;
+  const boardModalSectionLabelClass = boardModalSectionLabelStyle;
   const boardModalTextareaClass =
-    style17;
+    boardModalTextareaStyle;
   const boardModalSoftNoteClass =
-    style18;
+    boardModalSoftNoteStyle;
   const boardModalWarningNoteClass =
-    style19;
+    boardModalWarningNoteStyle;
   const boardModalChipClass =
-    style20;
+    boardModalChipStyle;
   const boardModalPrimaryTagClass =
-    style21;
+    boardModalPrimaryTagStyle;
   const boardModalAccentTagClass =
-    style22;
+    boardModalAccentTagStyle;
   const boardModalPriorityButtonClass = (selected: boolean) =>
     selected ? boardPrioritySelected : boardPriorityButton;
   const showDeveloperBoardActions = BOARD_DEV_CONTROLS_ENABLED;
@@ -360,7 +360,7 @@ const deckHubReserveZone = css`margin-top: .25rem; padding: .55rem; border: 1px 
 const boardCanvas = css`position: relative; width: 100%; height: 100%; overflow: hidden; touch-action: none; background-color: var(--palette-hex-050914-9ed8f3); background-image: radial-gradient(circle at 50% 25%, var(--palette-rgba-16-31-52-24-9e483c), var(--color-transparent) 52%), url('/images/donegeon-board-city.png'); background-position: center; background-size: cover;`;
 const boardGridOverlay = css`pointer-events: none; position: absolute; inset: 0; opacity: .38; background-size: 24px 24px; background-image: linear-gradient(var(--palette-rgba-80-112-145-13-04dfb7) 1px, var(--color-transparent) 1px), linear-gradient(90deg, var(--palette-rgba-80-112-145-13-04dfb7) 1px, var(--color-transparent) 1px), radial-gradient(circle at center, var(--color-transparent) 40%, var(--palette-rgba-0-0-0-48-c5c38f) 100%);`;
 const boardCanvasFade = css`pointer-events: none; position: absolute; left: 0; right: 0; bottom: 0; z-index: 0; height: 170px; background: linear-gradient(to top, var(--palette-rgba-3-5-12-78-4b8c61), var(--color-transparent));`;
-const style1 = css`
+const boardSelectorFieldStyle = css`
 border-radius: var(--radius-md);
 padding-inline: calc(var(--spacing) * 2);
 padding-block: calc(var(--spacing) * 1.5);
@@ -370,7 +370,7 @@ color: var(--text-main);
 background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); &:focus { border-color: var(--accent); outline: none; }
 `;
 
-const style2 = css`
+const boardChipStyle = css`
 border-radius: calc(infinity * 1px);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -382,7 +382,7 @@ font-size: 11px;
 color: var(--text-soft);
 `;
 
-const style3 = css`
+const boardSidebarStyle = css`
 height: 100%;
 flex-direction: column;
 overflow-y: auto;
@@ -396,7 +396,7 @@ color: var(--text-main);
   }
 `;
 
-const style4 = css`
+const boardSidebarSectionStyle = css`
 border-bottom-style: var(--tw-border-style);
   border-bottom-width: 1px;
 border-color: var(--border-strong);
@@ -406,7 +406,7 @@ background: linear-gradient(180deg, var(--palette-rgba-8-13-24-92-fd8363), var(-
 box-shadow: inset -1px 0 var(--palette-rgba-255-32-114-08-dd7e73);
 `;
 
-const style5 = css`
+const boardSidebarHeadingStyle = css`
 font-family: "Permanent Marker", cursive;
 font-size: .95rem;
 line-height: 1.1;
@@ -416,14 +416,14 @@ text-shadow: 0 0 9px var(--palette-rgba-255-32-114-3-b072eb);
 text-transform: uppercase;
 `;
 
-const style6 = css`
+const boardSidebarCardStyle = css`
 border-radius: 7px;
 padding-inline: calc(var(--spacing) * 3);
 padding-block: calc(var(--spacing) * 3);
 background: linear-gradient(145deg, var(--palette-rgba-8-14-25-96-8b8a7a), var(--palette-rgba-5-9-17-92-a8fc70)); border: 1px solid var(--palette-rgba-255-32-114-42-b4c3f2); box-shadow: inset 0 0 20px var(--palette-rgba-0-0-0-32-78ad00); backdrop-filter: blur(12px);
 `;
 
-const style7 = css`
+const boardPerkChipStyle = css`
 border-radius: calc(infinity * 1px);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -437,7 +437,7 @@ font-size: 10px;
 color: var(--text-soft);
 `;
 
-const style8 = css`
+const boardHeaderButtonStyle = css`
 border-radius: var(--radius-md);
 padding-inline: calc(var(--spacing) * 3);
 padding-block: calc(var(--spacing) * 1);
@@ -452,7 +452,7 @@ color: var(--text-main);
 background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, var(--color-white) 22%); border-color: var(--border-hover); }
 `;
 
-const style9 = css`
+const boardWarningButtonStyle = css`
 border-radius: var(--radius-md);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -473,7 +473,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-const style10 = css`
+const boardDangerButtonStyle = css`
 border-radius: var(--radius-md);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -494,7 +494,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-const style11 = css`
+const boardModalPanelStyle = css`
 width: 100%;
 max-width: var(--container-6xl);
 border-radius: 28px;
@@ -505,7 +505,7 @@ padding: calc(var(--spacing) * 4);
 background: linear-gradient(180deg, var(--panel-strong-start), var(--panel-strong-end)); border: 1px solid var(--border-strong); box-shadow: var(--shadow-elevated); backdrop-filter: blur(18px);
 `;
 
-const style12 = css`
+const boardModalBodyStyle = css`
 border-radius: var(--radius-2xl);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -513,13 +513,13 @@ border-color: var(--border-strong);
 background-color: var(--panel);
 `;
 
-const style13 = css`
+const boardModalSubpanelStyle = css`
 border-radius: var(--radius-2xl);
 padding: calc(var(--spacing) * 4);
 background: var(--panel-soft); border: 1px solid var(--border-soft); backdrop-filter: blur(12px);
 `;
 
-const style14 = css`
+const boardModalHeaderBarStyle = css`
 position: sticky;
 top: calc(var(--spacing) * 0);
 z-index: 10;
@@ -537,7 +537,7 @@ padding-block: calc(var(--spacing) * 4);
   backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
 `;
 
-const style15 = css`
+const boardModalFooterBarStyle = css`
 position: sticky;
 bottom: calc(var(--spacing) * 0);
 display: flex;
@@ -554,7 +554,7 @@ padding-block: calc(var(--spacing) * 4);
   backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
 `;
 
-const style16 = css`
+const boardModalSectionLabelStyle = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -565,7 +565,7 @@ color: var(--text-dim);
 text-transform: uppercase;
 `;
 
-const style17 = css`
+const boardModalTextareaStyle = css`
 width: 100%;
 resize: none;
 border-radius: var(--radius-xl);
@@ -577,7 +577,7 @@ color: var(--text-main);
 background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); &:focus { border-color: var(--accent); outline: none; }
 `;
 
-const style18 = css`
+const boardModalSoftNoteStyle = css`
 border-radius: var(--radius-xl);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -590,7 +590,7 @@ font-size: var(--text-sm);
 color: var(--text-soft);
 `;
 
-const style19 = css`
+const boardModalWarningNoteStyle = css`
 border-radius: var(--radius-xl);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -603,7 +603,7 @@ font-size: var(--text-xs);
 color: var(--warning);
 `;
 
-const style20 = css`
+const boardModalChipStyle = css`
 border-radius: var(--radius-md);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -615,7 +615,7 @@ font-size: 11px;
 color: var(--text-main);
 `;
 
-const style21 = css`
+const boardModalPrimaryTagStyle = css`
 border-radius: var(--radius-lg);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -628,7 +628,7 @@ font-size: var(--text-lg);
 color: var(--text-main);
 `;
 
-const style22 = css`
+const boardModalAccentTagStyle = css`
 border-radius: var(--radius-lg);
 border-style: var(--tw-border-style);
   border-width: 1px;

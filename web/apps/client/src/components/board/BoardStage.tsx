@@ -140,7 +140,61 @@ import {
   parseEmailEntries,
   sameStringArray,
 } from "../../features/board/board-rules";import { useBoard } from "../../page/BoardContext";
-import { boardArtwork, style1, style2, style3, style4, style5, style6, style7, style8, style9, style10, style11, style12, style13, style14, style15, style16, style17, style18, style19, style20, style21, style22, style23, style24, style25, style26, style27, style28, style29, style30, style31, style32, style33, style34, style35, style36, style37, style38, style39, style40, style41, style42, style43, style44, style45, style46, style47, style48, style49, style50, style51, style52 } from "./styles/BoardStage.styles";
+import {
+  boardArtwork,
+  boardStage,
+  mobileMapHub,
+  mobileMapHeader,
+  minimapSurface,
+  minimapDot,
+  selectedMinimapDot,
+  desktopMapHub,
+  desktopMapHeader,
+  deckHubHeader,
+  deckHubTitle,
+  deckHubDescription,
+  deckHubSections,
+  deckSectionHeader,
+  deckSectionTitle,
+  deckSectionMeta,
+  deckHubItem,
+  draggedDeckItem,
+  visibleDeckItem,
+  deckItemName,
+  hideDeckButton,
+  emptyDeckMessage,
+  lightEmptyDeck,
+  darkEmptyDeck,
+  reservedDeckItem,
+  showDeckButton,
+  darkEmptyReserve,
+  loadingMessage,
+  boardWorld,
+  boardStack,
+  deckStack,
+  cardStack,
+  mergeTargetStack,
+  exhaustedStack,
+  nextActionStack,
+  exhaustedIndicator,
+  miningProgressStyle,
+  miningTrack,
+  miningFill,
+  boardCard,
+  cardTitle,
+  titleInput,
+  cardTitleText,
+  cardBody,
+  cardIconStyle,
+  cardSubtitle,
+  stackCount,
+  deckHubPlaceholder,
+  deckHubStack,
+  deckHubLabel,
+  deckHubIcon,
+  hiddenDeckCount,
+  boardError,
+} from "./styles/BoardStage.styles";
 
 export default function BoardStage() {
   const {
@@ -215,7 +269,7 @@ export default function BoardStage() {
     boardCanvasFadeClass,
   } = useBoard();
   return (
-        <section class={`${boardArtwork} ${style1}`}>
+        <section class={`${boardArtwork} ${boardStage}`}>
           <Show when={minimapModel()}>
             {(model) => (
               <>
@@ -229,9 +283,9 @@ export default function BoardStage() {
                 </Button>
 
                 <Show when={mobileMapHubOpen()}>
-                  <div class={style2}>
+                  <div class={mobileMapHub}>
                     <div class={boardMapPanelClass()}>
-                      <div class={style3}>
+                      <div class={mobileMapHeader}>
                         <span class={boardMapTitleClass()}>Map Hub</span>
                         <span class={boardMapStatusClass(model().offscreenCount > 0)}>
                           {model().offscreenCount > 0 ? `${model().offscreenCount} off-screen` : "All visible"}
@@ -239,7 +293,7 @@ export default function BoardStage() {
                       </div>
 
                       <div
-                        class={` ${style4} ${boardMinimapSurfaceClass()}`}
+                        class={` ${minimapSurface} ${boardMinimapSurfaceClass()}`}
                         onPointerDown={onMinimapPointerDown}
                         onPointerMove={onMinimapPointerMove}
                         onPointerUp={onMinimapPointerUp}
@@ -251,8 +305,8 @@ export default function BoardStage() {
                         <For each={model().dots}>
                           {(dot) => (
                             <div
-                              class={` ${style5} ${
-                                dot.isSelected ? style6 : ""
+                              class={` ${minimapDot} ${
+                                dot.isSelected ? selectedMinimapDot : ""
                               } ${minimapDotClass(dot.kind, dot.isNextAction, dot.isExhausted)}`}
                               style={{
                                 left: `${dot.x}px`,
@@ -277,9 +331,9 @@ export default function BoardStage() {
                   </div>
                 </Show>
 
-                <div class={style7}>
+                <div class={desktopMapHub}>
                   <div class={boardMapPanelClass()}>
-                    <div class={style8}>
+                    <div class={desktopMapHeader}>
                       <span class={boardMapTitleClass()}>Map Hub</span>
                       <span class={boardMapStatusClass(model().offscreenCount > 0)}>
                         {model().offscreenCount > 0 ? `${model().offscreenCount} off-screen` : "All visible"}
@@ -299,8 +353,8 @@ export default function BoardStage() {
                       <For each={model().dots}>
                         {(dot) => (
                           <div
-                            class={` ${style5} ${
-                              dot.isSelected ? style6 : ""
+                            class={` ${minimapDot} ${
+                              dot.isSelected ? selectedMinimapDot : ""
                             } ${minimapDotClass(dot.kind, dot.isNextAction, dot.isExhausted)}`}
                             style={{
                               left: `${dot.x}px`,
@@ -340,10 +394,10 @@ export default function BoardStage() {
                 onPointerDown={(event) => event.stopPropagation()}
                 data-testid="board-deck-hub-panel"
               >
-                <div class={style9}>
+                <div class={deckHubHeader}>
                   <div>
-                    <p class={` ${style10} ${deckHubTitleClass()}`}>Deck Hub</p>
-                    <p class={` ${style11} ${deckHubTextClass()}`}>Drag decks between row and reserve.</p>
+                    <p class={` ${deckHubTitle} ${deckHubTitleClass()}`}>Deck Hub</p>
+                    <p class={` ${deckHubDescription} ${deckHubTextClass()}`}>Drag decks between row and reserve.</p>
                   </div>
                   <Button
                     type="button"
@@ -354,11 +408,11 @@ export default function BoardStage() {
                   </Button>
                 </div>
 
-                <div class={style12}>
+                <div class={deckHubSections}>
                   <section>
-                    <div class={style13}>
-                      <p class={` ${style14} ${deckHubSectionTitleClass()}`}>Deck Row</p>
-                      <p class={` ${style15} ${deckHubSectionMetaClass()}`}>Visible: {deckRowDefIDs().length}</p>
+                    <div class={deckSectionHeader}>
+                      <p class={` ${deckSectionTitle} ${deckHubSectionTitleClass()}`}>Deck Row</p>
+                      <p class={` ${deckSectionMeta} ${deckHubSectionMetaClass()}`}>Visible: {deckRowDefIDs().length}</p>
                     </div>
                     <div
                       class={deckHubRowZoneClass()}
@@ -372,21 +426,21 @@ export default function BoardStage() {
                             draggable="true"
                             data-testid="board-deck-hub-row-item"
                             data-def-id={defID}
-                            class={` ${style16} ${
+                            class={` ${deckHubItem} ${
                               deckHubDragDefID() === defID
-                                ? style17
-                                : style18
+                                ? draggedDeckItem
+                                : visibleDeckItem
                             }`}
                             onDragStart={(event) => beginDeckHubDrag(event, defID)}
                             onDragEnd={endDeckHubDrag}
                             onDragOver={(event) => event.preventDefault()}
                             onDrop={(event) => handleDeckHubDropToRow(event, index())}
                           >
-                            <span class={style19}>{deckDisplayName(defID)}</span>
+                            <span class={deckItemName}>{deckDisplayName(defID)}</span>
                             <Button
                               type="button"
                               data-testid="board-deck-hub-hide"
-                              class={style20}
+                              class={hideDeckButton}
                               onClick={() => moveDeckToReserve(defID)}
                             >
                               Hide
@@ -396,7 +450,7 @@ export default function BoardStage() {
                       </For>
 
                       <Show when={deckRowDefIDs().length === 0}>
-                        <p class={` ${style21} ${isLightTheme() ? style22 : style23}`}>
+                        <p class={` ${emptyDeckMessage} ${isLightTheme() ? lightEmptyDeck : darkEmptyDeck}`}>
                           No decks in row.
                         </p>
                       </Show>
@@ -404,9 +458,9 @@ export default function BoardStage() {
                   </section>
 
                   <section>
-                    <div class={style13}>
-                      <p class={` ${style14} ${deckHubSectionTitleClass()}`}>Reserve</p>
-                      <p class={` ${style15} ${deckHubSectionMetaClass()}`}>Hidden: {deckOverflowDefIDs().length}</p>
+                    <div class={deckSectionHeader}>
+                      <p class={` ${deckSectionTitle} ${deckHubSectionTitleClass()}`}>Reserve</p>
+                      <p class={` ${deckSectionMeta} ${deckHubSectionMetaClass()}`}>Hidden: {deckOverflowDefIDs().length}</p>
                     </div>
                     <div
                       class={deckHubReserveZoneClass()}
@@ -420,21 +474,21 @@ export default function BoardStage() {
                             draggable="true"
                             data-testid="board-deck-hub-reserve-item"
                             data-def-id={defID}
-                            class={` ${style16} ${
+                            class={` ${deckHubItem} ${
                               deckHubDragDefID() === defID
-                                ? style17
-                                : style24
+                                ? draggedDeckItem
+                                : reservedDeckItem
                             }`}
                             onDragStart={(event) => beginDeckHubDrag(event, defID)}
                             onDragEnd={endDeckHubDrag}
                             onDragOver={(event) => event.preventDefault()}
                             onDrop={(event) => handleDeckHubDropToReserve(event, index())}
                           >
-                            <span class={style19}>{deckDisplayName(defID)}</span>
+                            <span class={deckItemName}>{deckDisplayName(defID)}</span>
                             <Button
                               type="button"
                               data-testid="board-deck-hub-show"
-                              class={style25}
+                              class={showDeckButton}
                               onClick={() => moveDeckToRow(defID)}
                             >
                               Show
@@ -444,7 +498,7 @@ export default function BoardStage() {
                       </For>
 
                       <Show when={deckOverflowDefIDs().length === 0}>
-                        <p class={` ${style21} ${isLightTheme() ? style22 : style26}`}>
+                        <p class={` ${emptyDeckMessage} ${isLightTheme() ? lightEmptyDeck : darkEmptyReserve}`}>
                           No extra decks.
                         </p>
                       </Show>
@@ -472,9 +526,9 @@ export default function BoardStage() {
             />
             <div class={boardCanvasFadeClass()} />
 
-            <Show when={!loading()} fallback={<p class={style27}>Loading board...</p>}>
+            <Show when={!loading()} fallback={<p class={loadingMessage}>Loading board...</p>}>
               <div
-                class={style28}
+                class={boardWorld}
                 data-testid="board-world-layer"
                 style={{
                   transform: `translate(${boardPan().x}px, ${boardPan().y}px)`,
@@ -522,15 +576,15 @@ export default function BoardStage() {
                         data-stack-title={preview().title}
                         data-stack-root="true"
                         title={stackTooltip()}
-                        class={` ${style29} ${
-                          topIsDeckLike() ? style30 : style31
+                        class={` ${boardStack} ${
+                          topIsDeckLike() ? deckStack : cardStack
                         } ${
                           isMergeTarget()
-                            ? style32
+                            ? mergeTargetStack
                             : isExhaustedVillager()
-                              ? style33
+                              ? exhaustedStack
                               : hasNextActionModifier()
-                              ? style34
+                              ? nextActionStack
                               : ""
                         }`}
                         style={{
@@ -556,7 +610,7 @@ export default function BoardStage() {
                       >
                         <Show when={isExhaustedVillager()}>
                           <div
-                            class={style35}
+                            class={exhaustedIndicator}
                             data-testid="board-stack-exhausted"
                           >
                             No stamina
@@ -564,10 +618,10 @@ export default function BoardStage() {
                         </Show>
 
                         <Show when={miningProgress() !== null}>
-                          <div class={style36}>
-                            <div class={style37}>
+                          <div class={miningProgressStyle}>
+                            <div class={miningTrack}>
                               <div
-                                class={style38}
+                                class={miningFill}
                                 style={{
                                   width: `${Math.round((miningProgress() ?? 0) * 100)}%`,
                                 }}
@@ -597,7 +651,7 @@ export default function BoardStage() {
                             return (
                               <div
                                 data-card-index={index()}
-                                class={` ${style39} ${
+                                class={` ${boardCard} ${
                                   cardPreview().shellClass
                                 }`}
                                 style={{
@@ -606,7 +660,7 @@ export default function BoardStage() {
                                 }}
                               >
                                 <div
-                                  class={` ${style40} ${
+                                  class={` ${cardTitle} ${
                                     cardPreview().titleClass
                                   }`}
                                 >
@@ -616,7 +670,7 @@ export default function BoardStage() {
                                       <input
                                         value={inlineTitle()}
                                         onInput={(event) => setInlineTitle(event.currentTarget.value)}
-                                        class={style41}
+                                        class={titleInput}
                                         onClick={(event) => event.stopPropagation()}
                                         onPointerDown={(event) => event.stopPropagation()}
                                         onKeyDown={(event) => {
@@ -633,21 +687,21 @@ export default function BoardStage() {
                                       />
                                     }
                                   >
-                                    <span class={style42} data-testid="board-card-title">
+                                    <span class={cardTitleText} data-testid="board-card-title">
                                       {cardPreview().title}
                                     </span>
                                   </Show>
                                 </div>
 
-                                <div class={style43}>
-                                  <div class={style44}>
+                                <div class={cardBody}>
+                                  <div class={cardIconStyle}>
                                     {cardPreview().icon}
                                   </div>
-                                  <p class={style45}>{cardPreview().subtitle}</p>
+                                  <p class={cardSubtitle}>{cardPreview().subtitle}</p>
                                 </div>
 
                                 <Show when={isFace()}>
-                                  <span class={style46}>
+                                  <span class={stackCount}>
                                     {visibleCards().length}
                                   </span>
                                 </Show>
@@ -660,7 +714,7 @@ export default function BoardStage() {
 
                       <Show when={isSplittingStack() && draggedCards().length > 0 && !!splitDragPosition()}>
                         <article
-                          class={style47}
+                          class={deckHubPlaceholder}
                           style={{
                             left: `${splitDragPosition()?.x ?? 0}px`,
                             top: `${splitDragPosition()?.y ?? 0}px`,
@@ -689,7 +743,7 @@ export default function BoardStage() {
 
                               return (
                                 <div
-                                  class={` ${style39} ${
+                                  class={` ${boardCard} ${
                                     cardPreview().shellClass
                                   }`}
                                   style={{
@@ -698,22 +752,22 @@ export default function BoardStage() {
                                   }}
                                 >
                                   <div
-                                    class={` ${style40} ${
+                                    class={` ${cardTitle} ${
                                       cardPreview().titleClass
                                     }`}
                                   >
-                                    <span class={style42}>{cardPreview().title}</span>
+                                    <span class={cardTitleText}>{cardPreview().title}</span>
                                   </div>
 
-                                  <div class={style43}>
-                                    <div class={style44}>
+                                  <div class={cardBody}>
+                                    <div class={cardIconStyle}>
                                       {cardPreview().icon}
                                     </div>
-                                    <p class={style45}>{cardPreview().subtitle}</p>
+                                    <p class={cardSubtitle}>{cardPreview().subtitle}</p>
                                   </div>
 
                                   <Show when={isFace()}>
-                                    <span class={style46}>
+                                    <span class={stackCount}>
                                       {draggedCards().length}
                                     </span>
                                   </Show>
@@ -733,7 +787,7 @@ export default function BoardStage() {
                     <Button
                       type="button"
                       data-stack-root="true"
-                      class={style48}
+                      class={deckHubStack}
                       style={{
                         left: `${position().x}px`,
                         top: `${position().y}px`,
@@ -749,14 +803,14 @@ export default function BoardStage() {
                       data-testid="board-deck-hub-toggle"
                       title="Open deck hub"
                     >
-                      <div class={style49}>
+                      <div class={deckHubLabel}>
                         Deck Hub
                       </div>
-                      <div class={style43}>
-                        <div class={style50}>
+                      <div class={cardBody}>
+                        <div class={deckHubIcon}>
                           🗂️
                         </div>
-                        <p class={style51}>{deckOverflowDefIDs().length} hidden</p>
+                        <p class={hiddenDeckCount}>{deckOverflowDefIDs().length} hidden</p>
                       </div>
                     </Button>
                   )}
@@ -766,7 +820,7 @@ export default function BoardStage() {
           </div>
 
           <Show when={error() && !loading()}>
-            <div class={style52}>
+            <div class={boardError}>
               {error()}
             </div>
           </Show>

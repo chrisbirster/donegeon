@@ -1,6 +1,6 @@
 import { css } from "@linaria/core";
 
-export const style1 = css`
+export const profileHeaderActions = css`
 display: none;
 align-items: center;
 gap: calc(var(--spacing) * 2);
@@ -9,7 +9,7 @@ gap: calc(var(--spacing) * 2);
   }
 `;
 
-export const style2 = css`
+export const desktopBoardSelector = css`
 border-radius: var(--radius-md);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -27,7 +27,7 @@ color: var(--palette-hex-dbe7ff-2ea2ff);
   }
 `;
 
-export const style3 = css`
+export const teamBoardBadge = css`
 border-radius: var(--radius-md);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -39,7 +39,7 @@ font-size: 11px;
 color: var(--palette-hex-d5dcff-1a781e);
 `;
 
-export const style4 = css`
+export const profileMobileSidebar = css`
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
@@ -50,7 +50,7 @@ font-size: var(--text-sm);
 color: var(--palette-hex-c5d2ea-6ab4cd);
 `;
 
-export const style5 = css`
+export const mobileSidebarSection = css`
 border-radius: var(--radius-lg);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -60,7 +60,7 @@ padding-inline: calc(var(--spacing) * 3);
 padding-block: calc(var(--spacing) * 2.5);
 `;
 
-export const style6 = css`
+export const mobileSidebarHeading = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -71,33 +71,33 @@ color: var(--palette-hex-93a3bf-101935);
 text-transform: uppercase;
 `;
 
-export const style7 = css`
+export const accountNameText = css`
 margin-top: calc(var(--spacing) * 1);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 color: var(--palette-hex-e3edff-c6c934);
 `;
 
-export const style8 = css`
+export const accountEmailText = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 color: var(--palette-hex-9bb0d3-b97a37);
 `;
 
-export const style9 = css`
+export const activeQuestCount = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 color: var(--palette-hex-e3edff-c6c934);
 `;
 
-export const style10 = css`
+export const completedQuestCount = css`
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 color: var(--palette-hex-e3edff-c6c934);
 `;
 
-export const style11 = css`
+export const profilePage = css`
 height: 100%;
 overflow-y: auto;
 padding-inline: calc(var(--spacing) * 4);
@@ -110,7 +110,7 @@ padding-block: calc(var(--spacing) * 4);
   }
 `;
 
-export const style12 = css`
+export const profileContent = css`
 margin-inline: auto;
 display: flex;
 width: 100%;
@@ -119,7 +119,7 @@ flex-direction: column;
 gap: calc(var(--spacing) * 4);
 `;
 
-export const style13 = css`
+export const profileHeader = css`
 border-radius: var(--radius-2xl);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -129,7 +129,7 @@ padding-inline: calc(var(--spacing) * 5);
 padding-block: calc(var(--spacing) * 4);
 `;
 
-export const style14 = css`
+export const profileTitle = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-2xl);
   line-height: var(--tw-leading, var(--text-2xl--line-height));
@@ -140,14 +140,14 @@ font-size: var(--text-2xl);
 color: var(--palette-hex-edf3ff-e83556);
 `;
 
-export const style15 = css`
+export const profileDescription = css`
 margin-top: calc(var(--spacing) * 1);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 color: var(--palette-hex-9fb0cc-a9014d);
 `;
 
-export const style16 = css`
+export const profileLoading = css`
 border-radius: var(--radius-xl);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -160,7 +160,7 @@ font-size: var(--text-sm);
 color: var(--palette-hex-b8c8e4-8d2cec);
 `;
 
-export const style17 = css`
+export const profileError = css`
 border-radius: var(--radius-xl);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -173,7 +173,7 @@ font-size: var(--text-sm);
 color: var(--palette-hex-ffc0bd-ba503d);
 `;
 
-export const style18 = css`
+export const mobileBoardSection = css`
 border-radius: var(--radius-2xl);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -185,7 +185,7 @@ padding: calc(var(--spacing) * 5);
   }
 `;
 
-export const style19 = css`
+export const mobileBoardSelector = css`
 margin-top: calc(var(--spacing) * 2);
 width: 100%;
 border-radius: var(--radius-md);
@@ -205,7 +205,7 @@ color: var(--palette-hex-e7f0ff-a76aa4);
   }
 `;
 
-export const style20 = css`
+export const profilePanel = css`
 border-radius: var(--radius-2xl);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -214,7 +214,7 @@ background-color: var(--palette-hex-0f1728-a7ad52);
 padding: calc(var(--spacing) * 5);
 `;
 
-export const style21 = css`
+export const calendarHeader = css`
 display: flex;
 flex-wrap: wrap;
 align-items: center;
@@ -222,7 +222,7 @@ justify-content: space-between;
 gap: calc(var(--spacing) * 3);
 `;
 
-export const style22 = css`
+export const panelTitle = css`
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -233,14 +233,14 @@ color: var(--palette-hex-93a3bf-101935);
 text-transform: uppercase;
 `;
 
-export const style23 = css`
+export const panelDescription = css`
 margin-top: calc(var(--spacing) * 1);
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 color: var(--palette-hex-9eb4d8-b6cbaf);
 `;
 
-export const style24 = css`
+export const syncAllButton = css`
 border-radius: var(--radius-lg);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -266,14 +266,14 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-export const style25 = css`
+export const calendarActions = css`
 margin-top: calc(var(--spacing) * 3);
 display: flex;
 flex-wrap: wrap;
 gap: calc(var(--spacing) * 2);
 `;
 
-export const style26 = css`
+export const connectCalendarButton = css`
 border-radius: var(--radius-lg);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -299,14 +299,14 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-export const style27 = css`
+export const calendarLoadingMessage = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 color: var(--palette-hex-9db3d7-516bf5);
 `;
 
-export const style28 = css`
+export const calendarNoticeMessage = css`
 margin-top: calc(var(--spacing) * 3);
 border-radius: var(--radius-md);
 border-style: var(--tw-border-style);
@@ -320,7 +320,7 @@ font-size: var(--text-xs);
 color: var(--palette-hex-bcf0c9-48f4bc);
 `;
 
-export const style29 = css`
+export const calendarErrorMessage = css`
 margin-top: calc(var(--spacing) * 3);
 border-radius: var(--radius-md);
 border-style: var(--tw-border-style);
@@ -334,7 +334,7 @@ font-size: var(--text-xs);
 color: var(--palette-hex-ffb7b4-09aa13);
 `;
 
-export const style30 = css`
+export const emptyCalendarMessage = css`
 margin-top: calc(var(--spacing) * 3);
 border-radius: var(--radius-md);
 border-style: var(--tw-border-style);
@@ -348,7 +348,7 @@ font-size: var(--text-sm);
 color: var(--palette-hex-9cb2d6-1d8139);
 `;
 
-export const style31 = css`
+export const calendarList = css`
 margin-top: calc(var(--spacing) * 3);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -357,7 +357,7 @@ margin-top: calc(var(--spacing) * 3);
   }
 `;
 
-export const style32 = css`
+export const calendarCard = css`
 border-radius: var(--radius-lg);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -367,7 +367,7 @@ padding-inline: calc(var(--spacing) * 3);
 padding-block: calc(var(--spacing) * 3);
 `;
 
-export const style33 = css`
+export const calendarCardHeader = css`
 display: flex;
 flex-wrap: wrap;
 align-items: flex-start;
@@ -375,7 +375,7 @@ justify-content: space-between;
 gap: calc(var(--spacing) * 2);
 `;
 
-export const style34 = css`
+export const calendarProviderName = css`
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -383,20 +383,20 @@ font-size: var(--text-sm);
 color: var(--palette-hex-e0ebff-4c8561);
 `;
 
-export const style35 = css`
+export const calendarAccountName = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 color: var(--palette-hex-a9bedf-a63221);
 `;
 
-export const style36 = css`
+export const calendarCardActions = css`
 display: flex;
 flex-wrap: wrap;
 align-items: center;
 gap: calc(var(--spacing) * 2);
 `;
 
-export const style37 = css`
+export const syncCalendarButton = css`
 border-radius: var(--radius-md);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -421,7 +421,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-export const style38 = css`
+export const disconnectCalendarButton = css`
 border-radius: var(--radius-md);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -446,7 +446,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-export const style39 = css`
+export const statusRow = css`
 margin-top: calc(var(--spacing) * 2);
 display: flex;
 flex-wrap: wrap;
@@ -454,7 +454,7 @@ gap: calc(var(--spacing) * 1.5);
 font-size: 11px;
 `;
 
-export const style40 = css`
+export const connectedBadge = css`
 border-radius: 0.25rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -465,7 +465,7 @@ padding-block: calc(var(--spacing) * 0.5);
 color: var(--palette-hex-bff5cb-7fbc84);
 `;
 
-export const style41 = css`
+export const lastSyncLabel = css`
 border-radius: 0.25rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -476,20 +476,20 @@ padding-block: calc(var(--spacing) * 0.5);
 color: var(--palette-hex-c5d7f5-48eb4b);
 `;
 
-export const style42 = css`
+export const questSummaryHeader = css`
 display: flex;
 align-items: center;
 justify-content: space-between;
 gap: calc(var(--spacing) * 3);
 `;
 
-export const style43 = css`
+export const refreshingLabel = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 color: var(--palette-hex-9ab0d4-f7441a);
 `;
 
-export const style44 = css`
+export const questSummaryGrid = css`
 margin-top: calc(var(--spacing) * 3);
 display: grid;
 grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -499,7 +499,7 @@ gap: calc(var(--spacing) * 3);
   }
 `;
 
-export const style45 = css`
+export const questSummaryCard = css`
 border-radius: var(--radius-xl);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -509,7 +509,7 @@ padding-inline: calc(var(--spacing) * 3);
 padding-block: calc(var(--spacing) * 3);
 `;
 
-export const style46 = css`
+export const questSummaryLabel = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 --tw-tracking: 0.1em;
@@ -518,7 +518,7 @@ color: var(--palette-hex-96add1-e512ec);
 text-transform: uppercase;
 `;
 
-export const style47 = css`
+export const questSummaryCount = css`
 margin-top: calc(var(--spacing) * 1);
 font-size: var(--text-2xl);
   line-height: var(--tw-leading, var(--text-2xl--line-height));
@@ -527,7 +527,7 @@ font-size: var(--text-2xl);
 color: var(--palette-hex-e6f0ff-96911d);
 `;
 
-export const style48 = css`
+export const boardNameText = css`
 margin-top: calc(var(--spacing) * 1);
 overflow: hidden;
   text-overflow: ellipsis;
@@ -539,20 +539,20 @@ font-size: var(--text-sm);
 color: var(--palette-hex-e6f0ff-96911d);
 `;
 
-export const style49 = css`
+export const questCount = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 color: var(--palette-hex-9cb3d8-655453);
 `;
 
-export const style50 = css`
+export const questCardHeader = css`
 display: flex;
 align-items: flex-start;
 justify-content: space-between;
 gap: calc(var(--spacing) * 2);
 `;
 
-export const style51 = css`
+export const questTypeBadge = css`
 border-radius: 0.25rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -564,7 +564,7 @@ font-size: 10px;
 text-transform: uppercase;
 `;
 
-export const style52 = css`
+export const questObjectives = css`
 margin-top: calc(var(--spacing) * 2);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -573,7 +573,7 @@ margin-top: calc(var(--spacing) * 2);
   }
 `;
 
-export const style53 = css`
+export const objectiveRow = css`
 display: flex;
 align-items: center;
 justify-content: space-between;
@@ -582,23 +582,23 @@ font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 `;
 
-export const style54 = css`
+export const completedObjective = css`
 color: var(--palette-hex-8be39f-791baf);
 `;
 
-export const style55 = css`
+export const pendingObjective = css`
 color: var(--palette-hex-cdd9ef-febb91);
 `;
 
-export const style56 = css`
+export const completedObjectiveCount = css`
 color: var(--palette-hex-7ddf98-541a53);
 `;
 
-export const style57 = css`
+export const pendingObjectiveCount = css`
 color: var(--palette-hex-8ca4cf-59fe7d);
 `;
 
-export const style58 = css`
+export const questStatusBadge = css`
 border-radius: 0.25rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -606,19 +606,19 @@ padding-inline: calc(var(--spacing) * 2);
 padding-block: calc(var(--spacing) * 0.5);
 `;
 
-export const style59 = css`
+export const failedQuestBadge = css`
 border-color: var(--palette-hex-7f4247-180971);
 background-color: var(--palette-hex-2c1718-c4cebc);
 color: var(--palette-hex-ffb7b2-008591);
 `;
 
-export const style60 = css`
+export const completedQuestBadge = css`
 border-color: var(--palette-hex-3f6a4d-20c95f);
 background-color: var(--palette-hex-17301f-ea7f53);
 color: var(--palette-hex-bff5cb-7fbc84);
 `;
 
-export const style61 = css`
+export const claimedBadge = css`
 border-radius: 0.25rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -629,7 +629,7 @@ padding-block: calc(var(--spacing) * 0.5);
 color: var(--palette-hex-c4f1ff-ef162b);
 `;
 
-export const style62 = css`
+export const claimableHint = css`
 border-radius: 0.25rem;
 border-style: var(--tw-border-style);
   border-width: 1px;

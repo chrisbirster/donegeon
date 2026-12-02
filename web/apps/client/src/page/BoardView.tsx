@@ -16,7 +16,7 @@ export default function BoardView() {
       mobileSidebar={<BoardMobileSidebar />}
       headerRight={<BoardHeaderActions />}
     >
-      <div class={style1}>
+      <div class={boardLayout}>
         <BoardDesktopSidebar />
         <BoardStage />
       </div>
@@ -28,7 +28,7 @@ export default function BoardView() {
 }
 
 
-const style1 = css`
+const boardLayout = css`
 display: grid;
 height: 100%;
 min-height: calc(var(--spacing) * 0);

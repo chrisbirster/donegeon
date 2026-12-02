@@ -7,7 +7,59 @@ import { useApi } from "../context/ApiContext";
 import { useToast } from "../context/ToastContext";
 import { writeStoredBoardSelection } from "../lib/boardSelection";
 import { type BoardStateResponse, type Project, type StoreCatalogItem } from "../server/api";
-import { style1, style2, style3, style4, style5, style6, style7, style8, style9, style10, style11, style12, style13, style14, style15, style16, style17, style18, style19, style20, style21, style22, style23, style24, style25, style26, style27, style28, style29, style30, style31, style32, style33, style34, style35, style36, style37, style38, style39, style40, style41, style42, style43, style44, style45, style46, style47, style48, style49, style50, style51 } from "./styles/BoardStorePage.styles";
+import {
+  storeMobileSidebar,
+  sidebarSection,
+  sidebarHeading,
+  boardSelector,
+  backToBoardButton,
+  sidebarInventory,
+  headerActions,
+  headerBackButton,
+  storeBackground,
+  storeContent,
+  storeOverview,
+  overviewPanel,
+  overviewHeader,
+  storeEyebrow,
+  storeTitle,
+  storeDescription,
+  teamBoardBadge,
+  inventoryGrid,
+  inventoryCard,
+  inventoryLabel,
+  inventoryValueText,
+  materialsValue,
+  materialsDetails,
+  deliveryDescription,
+  checkoutPanel,
+  checkoutTitle,
+  checkoutHelp,
+  activeBoardLabel,
+  checkoutNotice,
+  checkoutSuccess,
+  checkoutPending,
+  configurationNotice,
+  storeError,
+  storeLoading,
+  categoryHeader,
+  categoryEyebrow,
+  categoryTitle,
+  categoryCount,
+  productGrid,
+  productCard,
+  productHeader,
+  productCategory,
+  productName,
+  productBadge,
+  productDescription,
+  productPricing,
+  productPrice,
+  checkoutCaption,
+  productContents,
+  productContentItem,
+  purchaseButton,
+} from "./styles/BoardStorePage.styles";
 
 const DEFAULT_BOARD = "default";
 const BOARD_ID_PATTERN = /^[A-Za-z0-9._-]+$/;
@@ -250,13 +302,13 @@ export default function BoardStorePage() {
       activeView="board"
       accountPlacement="sidebar"
       mobileSidebar={
-        <div class={style1}>
-          <section class={style2}>
-            <p class={style3}>Buy For Board</p>
+        <div class={storeMobileSidebar}>
+          <section class={sidebarSection}>
+            <p class={sidebarHeading}>Buy For Board</p>
             <select
               value={activeBoardID()}
               onInput={(event) => switchBoard(event.currentTarget.value)}
-              class={style4}
+              class={boardSelector}
               data-testid="board-store-selector-mobile"
             >
               <For each={boardChoices()}>
@@ -270,16 +322,16 @@ export default function BoardStorePage() {
             </select>
             <Button
               type="button"
-              class={style5}
+              class={backToBoardButton}
               onClick={() => navigate(boardHref(activeBoardID()))}
             >
               Return to board
             </Button>
           </section>
 
-          <section class={style2}>
-            <p class={style3}>Current Inventory</p>
-            <div class={style6}>
+          <section class={sidebarSection}>
+            <p class={sidebarHeading}>Current Inventory</p>
+            <div class={sidebarInventory}>
               <p>🪙 {inventoryValue(boardState(), "coin")}</p>
               <p>📄 {inventoryValue(boardState(), "paper")}</p>
               <p>🖋️ {inventoryValue(boardState(), "ink")}</p>
@@ -291,10 +343,10 @@ export default function BoardStorePage() {
       }
       headerRight={
         <>
-          <div class={style7}>
+          <div class={headerActions}>
             <Button
               type="button"
-              class={style8}
+              class={headerBackButton}
               onClick={() => navigate(boardHref(activeBoardID()))}
             >
               Return to board
@@ -304,70 +356,70 @@ export default function BoardStorePage() {
       }
     >
       <div
-        class={style9}
+        class={storeBackground}
         style={{
           background:
             "radial-gradient(circle at top left, var(--palette-rgba-212-169-95-0-18-40769d), var(--color-transparent) 26%), radial-gradient(circle at top right, var(--palette-rgba-96-132-196-0-16-cb76f3), var(--color-transparent) 24%), linear-gradient(180deg, var(--palette-hex-09101b-91223f) 0%, var(--palette-hex-070c15-9e72b5) 100%)",
         }}
         data-testid="board-store-page"
       >
-        <div class={style10}>
-          <section class={style11}>
-            <article class={style12}>
-              <div class={style13}>
+        <div class={storeContent}>
+          <section class={storeOverview}>
+            <article class={overviewPanel}>
+              <div class={overviewHeader}>
                 <div>
-                  <p class={style14}>Board Store</p>
-                  <h1 class={style15}>Power up {activeBoardName()}</h1>
-                  <p class={style16}>
+                  <p class={storeEyebrow}>Board Store</p>
+                  <h1 class={storeTitle}>Power up {activeBoardName()}</h1>
+                  <p class={storeDescription}>
                     Buy packs, coins, modifier bundles, and fresh crew through Stripe. Rewards are delivered straight to the
                     selected board.
                   </p>
                 </div>
                 <Show when={activeBoardChoice()?.isTeamBoard}>
-                  <span class={style17}>
+                  <span class={teamBoardBadge}>
                     Team board
                   </span>
                 </Show>
               </div>
 
-              <div class={style18}>
-                <div class={style19}>
-                  <p class={style20}>Coin</p>
-                  <p class={style21}>{inventoryValue(boardState(), "coin")}</p>
+              <div class={inventoryGrid}>
+                <div class={inventoryCard}>
+                  <p class={inventoryLabel}>Coin</p>
+                  <p class={inventoryValueText}>{inventoryValue(boardState(), "coin")}</p>
                 </div>
-                <div class={style19}>
-                  <p class={style20}>Materials</p>
-                  <p class={style22}>
+                <div class={inventoryCard}>
+                  <p class={inventoryLabel}>Materials</p>
+                  <p class={materialsValue}>
                     {inventoryValue(boardState(), "paper")} paper · {inventoryValue(boardState(), "ink")} ink
                   </p>
-                  <p class={style23}>
+                  <p class={materialsDetails}>
                     {inventoryValue(boardState(), "gear")} gear · {inventoryValue(boardState(), "parts")} parts
                   </p>
                 </div>
-                <div class={style19}>
-                  <p class={style20}>Delivery</p>
-                  <p class={style24}>Stripe checkout only. Rewards land on the board you have selected.</p>
+                <div class={inventoryCard}>
+                  <p class={inventoryLabel}>Delivery</p>
+                  <p class={deliveryDescription}>Stripe checkout only. Rewards land on the board you have selected.</p>
                 </div>
               </div>
             </article>
 
-            <article class={style25}>
-              <p class={style26}>Checkout Status</p>
+            <article class={checkoutPanel}>
+              <p class={checkoutTitle}>Checkout Status</p>
               <Show
                 when={notice()}
                 fallback={
-                  <p class={style27}>
+                  <p class={checkoutHelp}>
                     Purchases return here after Stripe. If checkout succeeds, delivery is fulfilled automatically for{" "}
-                    <span class={style28}>{activeBoardName()}</span>.
+                    <span class={activeBoardLabel}>{activeBoardName()}</span>.
                   </p>
                 }
               >
                 {(value) => (
                   <div
-                    class={` ${style29} ${
+                    class={` ${checkoutNotice} ${
                       value().tone === "success"
-                        ? style30
-                        : style31
+                        ? checkoutSuccess
+                        : checkoutPending
                     }`}
                     data-testid="board-store-notice"
                   >
@@ -376,7 +428,7 @@ export default function BoardStorePage() {
                 )}
               </Show>
               <Show when={!checkoutEnabled()}>
-                <div class={style32}>
+                <div class={configurationNotice}>
                   {configurationHint() || "Stripe checkout is not configured yet."}
                 </div>
               </Show>
@@ -384,61 +436,61 @@ export default function BoardStorePage() {
           </section>
 
           <Show when={error()}>
-            <div class={style33}>{error()}</div>
+            <div class={storeError}>{error()}</div>
           </Show>
 
           <Show when={loading() && items().length === 0}>
-            <div class={style34}>Loading store...</div>
+            <div class={storeLoading}>Loading store...</div>
           </Show>
 
           <For each={groupedItems()}>
             {([category, group]) => (
               <section>
-                <div class={style35}>
+                <div class={categoryHeader}>
                   <div>
-                    <p class={style36}>{category}</p>
-                    <h2 class={style37}>{category === "Crew" ? "Board Expansion" : category}</h2>
+                    <p class={categoryEyebrow}>{category}</p>
+                    <h2 class={categoryTitle}>{category === "Crew" ? "Board Expansion" : category}</h2>
                   </div>
-                  <p class={style38}>{group.length} item{group.length === 1 ? "" : "s"}</p>
+                  <p class={categoryCount}>{group.length} item{group.length === 1 ? "" : "s"}</p>
                 </div>
 
-                <div class={style39}>
+                <div class={productGrid}>
                   <For each={group}>
                     {(item) => (
                       <article
-                        class={style40}
+                        class={productCard}
                         data-testid={`store-item-${item.id}`}
                       >
-                        <div class={style41}>
+                        <div class={productHeader}>
                           <div>
-                            <p class={style42}>{item.category}</p>
-                            <h3 class={style43}>{item.name}</h3>
+                            <p class={productCategory}>{item.category}</p>
+                            <h3 class={productName}>{item.name}</h3>
                           </div>
                           <Show when={item.badge}>
-                            <span class={style44}>
+                            <span class={productBadge}>
                               {item.badge}
                             </span>
                           </Show>
                         </div>
 
-                        <p class={style45}>{item.description}</p>
+                        <p class={productDescription}>{item.description}</p>
 
-                        <div class={style46}>
-                          <p class={style47}>{formatPrice(item)}</p>
-                          <p class={style48}>One-time Stripe checkout</p>
+                        <div class={productPricing}>
+                          <p class={productPrice}>{formatPrice(item)}</p>
+                          <p class={checkoutCaption}>One-time Stripe checkout</p>
                         </div>
 
                         <Show when={(item.contents ?? []).length > 0}>
-                          <div class={style49}>
+                          <div class={productContents}>
                             <For each={item.contents ?? []}>
-                              {(content) => <p class={style50}>• {content}</p>}
+                              {(content) => <p class={productContentItem}>• {content}</p>}
                             </For>
                           </div>
                         </Show>
 
                         <Button
                           type="button"
-                          class={style51}
+                          class={purchaseButton}
                           disabled={!checkoutEnabled() || checkoutBusyItemID() === item.id}
                           onClick={() => void startCheckout(item)}
                           data-testid={`store-buy-${item.id}`}

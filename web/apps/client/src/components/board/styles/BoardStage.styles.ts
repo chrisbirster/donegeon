@@ -7,14 +7,14 @@ export const boardArtwork = css`
   box-shadow: inset 0 0 120px var(--palette-rgba-0-0-0-7-a6668f);
 `;
 
-export const style1 = css`
+export const boardStage = css`
 position: relative;
 height: 100%;
 min-height: calc(var(--spacing) * 0);
 overflow: hidden;
 `;
 
-export const style2 = css`
+export const mobileMapHub = css`
 pointer-events: none;
 position: absolute;
 top: calc(var(--spacing) * 3);
@@ -28,7 +28,7 @@ width: min(240px, calc(100% - 1.5rem));
   }
 `;
 
-export const style3 = css`
+export const mobileMapHeader = css`
 margin-bottom: calc(var(--spacing) * 2);
 display: flex;
 align-items: center;
@@ -40,11 +40,11 @@ font-size: 10px;
 text-transform: uppercase;
 `;
 
-export const style4 = css`
+export const minimapSurface = css`
 margin-inline: auto;
 `;
 
-export const style5 = css`
+export const minimapDot = css`
 position: absolute;
 height: 6px;
 width: 6px;
@@ -53,12 +53,12 @@ border-radius: 999px;
 box-shadow: 0 0 0 1px var(--palette-rgba-0-0-0-72-551182), 0 0 7px currentColor;
 `;
 
-export const style6 = css`
+export const selectedMinimapDot = css`
 outline: 2px solid var(--palette-hex-f7f0e7-7eccec);
 outline-offset: 1px;
 `;
 
-export const style7 = css`
+export const desktopMapHub = css`
 pointer-events: none;
 position: absolute;
 top: calc(var(--spacing) * 3);
@@ -70,7 +70,7 @@ display: none;
   }
 `;
 
-export const style8 = css`
+export const desktopMapHeader = css`
 margin-bottom: calc(var(--spacing) * 2);
 display: flex;
 align-items: center;
@@ -82,14 +82,14 @@ font-size: 11px;
 text-transform: uppercase;
 `;
 
-export const style9 = css`
+export const deckHubHeader = css`
 margin-bottom: calc(var(--spacing) * 3);
 display: flex;
 align-items: center;
 justify-content: space-between;
 `;
 
-export const style10 = css`
+export const deckHubTitle = css`
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -99,12 +99,12 @@ font-size: var(--text-sm);
 text-transform: uppercase;
 `;
 
-export const style11 = css`
+export const deckHubDescription = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 `;
 
-export const style12 = css`
+export const deckHubSections = css`
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
@@ -112,14 +112,14 @@ export const style12 = css`
   }
 `;
 
-export const style13 = css`
+export const deckSectionHeader = css`
 margin-bottom: calc(var(--spacing) * 1);
 display: flex;
 align-items: center;
 justify-content: space-between;
 `;
 
-export const style14 = css`
+export const deckSectionTitle = css`
 font-size: 11px;
 --tw-font-weight: var(--font-weight-semibold);
   font-weight: var(--font-weight-semibold);
@@ -128,11 +128,11 @@ font-size: 11px;
 text-transform: uppercase;
 `;
 
-export const style15 = css`
+export const deckSectionMeta = css`
 font-size: 11px;
 `;
 
-export const style16 = css`
+export const deckHubItem = css`
 display: flex;
 align-items: center;
 justify-content: space-between;
@@ -145,26 +145,26 @@ font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 `;
 
-export const style17 = css`
+export const draggedDeckItem = css`
 border-color: var(--palette-hex-8db4ff-7a4a8c);
 background-color: var(--palette-hex-243a63-30b2ed);
 color: var(--palette-hex-eff5ff-8d11fb);
 `;
 
-export const style18 = css`
+export const visibleDeckItem = css`
 border-color: var(--palette-hex-466288-46d637);
 background-color: var(--palette-hex-162946-a24987);
 color: var(--palette-hex-d9e7ff-e531e4);
 `;
 
-export const style19 = css`
+export const deckItemName = css`
 overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 padding-right: calc(var(--spacing) * 2);
 `;
 
-export const style20 = css`
+export const hideDeckButton = css`
 border-radius: 0.25rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -180,7 +180,7 @@ color: var(--palette-hex-d2e2ff-e519d7);
   }
 `;
 
-export const style21 = css`
+export const emptyDeckMessage = css`
 border-radius: var(--radius-md);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -191,25 +191,25 @@ padding-block: calc(var(--spacing) * 2);
 font-size: 11px;
 `;
 
-export const style22 = css`
+export const lightEmptyDeck = css`
 border-color: var(--border-strong);
 background-color: var(--palette-rgba-255-255-255-0-8-78f233);
 color: var(--text-soft);
 `;
 
-export const style23 = css`
+export const darkEmptyDeck = css`
 border-color: var(--palette-hex-42628f-a67299);
 background-color: var(--palette-hex-13223a-f17ea7);
 color: var(--palette-hex-8ca5cd-76a635);
 `;
 
-export const style24 = css`
+export const reservedDeckItem = css`
 border-color: var(--palette-hex-415a80-55df79);
 background-color: var(--palette-hex-141f34-a16c5c);
 color: var(--palette-hex-cedcf6-1fe260);
 `;
 
-export const style25 = css`
+export const showDeckButton = css`
 border-radius: 0.25rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -225,49 +225,49 @@ color: var(--palette-hex-d2e2ff-e519d7);
   }
 `;
 
-export const style26 = css`
+export const darkEmptyReserve = css`
 border-color: var(--palette-hex-375172-61316f);
 background-color: var(--palette-hex-121f32-c4209c);
 color: var(--palette-hex-8ca5cd-76a635);
 `;
 
-export const style27 = css`
+export const loadingMessage = css`
 padding: calc(var(--spacing) * 4);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 color: var(--text-soft);
 `;
 
-export const style28 = css`
+export const boardWorld = css`
 position: absolute;
 inset: calc(var(--spacing) * 0);
 `;
 
-export const style29 = css`
+export const boardStack = css`
 position: absolute;
 -webkit-user-select: none;
   user-select: none;
 `;
 
-export const style30 = css`
+export const deckStack = css`
 cursor: pointer;
 `;
 
-export const style31 = css`
+export const cardStack = css`
 cursor: grab;
 &:active {
     cursor: grabbing;
   }
 `;
 
-export const style32 = css`
+export const mergeTargetStack = css`
 --tw-ring-color: var(--palette-hex-efb05f-789320);
 --tw-ring-offset-width: 2px;
   --tw-ring-offset-shadow: var(--tw-ring-inset,) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
 --tw-ring-offset-color: var(--bg-base);
 `;
 
-export const style33 = css`
+export const exhaustedStack = css`
 --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 --tw-ring-color: var(--palette-hex-f87171-7062ff);
@@ -276,7 +276,7 @@ export const style33 = css`
 --tw-ring-offset-color: var(--bg-base);
 `;
 
-export const style34 = css`
+export const nextActionStack = css`
 --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 --tw-ring-color: color-mix(in oklab, var(--palette-hex-facc15-fb73b2) 90%, var(--color-transparent));
@@ -285,7 +285,7 @@ export const style34 = css`
 --tw-ring-offset-color: var(--bg-base);
 `;
 
-export const style35 = css`
+export const exhaustedIndicator = css`
 pointer-events: none;
 position: absolute;
 top: calc(var(--spacing) * -3);
@@ -308,7 +308,7 @@ text-transform: uppercase;
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-export const style36 = css`
+export const miningProgressStyle = css`
 pointer-events: none;
 position: absolute;
 right: calc(var(--spacing) * 0);
@@ -323,7 +323,7 @@ padding-inline: calc(var(--spacing) * 1);
 padding-block: calc(var(--spacing) * 0.5);
 `;
 
-export const style37 = css`
+export const miningTrack = css`
 height: calc(var(--spacing) * 1.5);
 width: 100%;
 overflow: hidden;
@@ -334,7 +334,7 @@ border-color: var(--palette-hex-2f4a3f-887e95);
 background-color: var(--palette-hex-13291f-6f5e84);
 `;
 
-export const style38 = css`
+export const miningFill = css`
 height: 100%;
 --tw-gradient-position: to right in oklab;
   background-image: linear-gradient(var(--tw-gradient-stops));
@@ -349,7 +349,7 @@ transition-property: width;
   transition-duration: 100ms;
 `;
 
-export const style39 = css`
+export const boardCard = css`
 position: absolute;
 left: calc(var(--spacing) * 0);
 height: 165px;
@@ -365,7 +365,7 @@ border-color: color-mix(in srgb, var(--palette-hex-000-598b32) 55%, var(--color-
 box-shadow: 0 9px 20px var(--palette-rgba-0-0-0-58-b16608), 0 0 12px var(--palette-rgba-196-69-255-22-7769cd);
 `;
 
-export const style40 = css`
+export const cardTitle = css`
 position: absolute;
 inset-inline: calc(var(--spacing) * 0);
 top: 6px;
@@ -390,7 +390,7 @@ opacity: 0;
 pointer-events: none;
 `;
 
-export const style41 = css`
+export const titleInput = css`
 height: calc(var(--spacing) * 4);
 width: 100%;
 --tw-border-style: none;
@@ -408,13 +408,13 @@ text-transform: uppercase;
   outline-style: none;
 `;
 
-export const style42 = css`
+export const cardTitleText = css`
 overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 `;
 
-export const style43 = css`
+export const cardBody = css`
 position: absolute;
 inset-inline: calc(var(--spacing) * 0);
 top: 27px;
@@ -427,7 +427,7 @@ gap: calc(var(--spacing) * 1);
 padding-inline: calc(var(--spacing) * 1);
 `;
 
-export const style44 = css`
+export const cardIconStyle = css`
 display: flex;
 height: 46px;
 width: 46px;
@@ -448,7 +448,7 @@ font-size: 18px;
 opacity: 0;
 `;
 
-export const style45 = css`
+export const cardSubtitle = css`
 max-width: 100%;
 overflow: hidden;
   text-overflow: ellipsis;
@@ -464,7 +464,7 @@ text-transform: uppercase;
 opacity: 0;
 `;
 
-export const style46 = css`
+export const stackCount = css`
 position: absolute;
 right: calc(var(--spacing) * 1);
 bottom: calc(var(--spacing) * 1);
@@ -491,14 +491,14 @@ font-size: 10px;
 color: var(--palette-hex-1a1e28-8e2cc3);
 `;
 
-export const style47 = css`
+export const deckHubPlaceholder = css`
 pointer-events: none;
 position: absolute;
 -webkit-user-select: none;
   user-select: none;
 `;
 
-export const style48 = css`
+export const deckHubStack = css`
 position: absolute;
 height: 124px;
 width: 92px;
@@ -518,7 +518,7 @@ color: var(--palette-hex-121722-749dc7);
   user-select: none;
 `;
 
-export const style49 = css`
+export const deckHubLabel = css`
 position: absolute;
 inset-inline: calc(var(--spacing) * 0);
 top: calc(var(--spacing) * 0);
@@ -542,7 +542,7 @@ font-size: 10px;
 text-transform: uppercase;
 `;
 
-export const style50 = css`
+export const deckHubIcon = css`
 display: flex;
 height: 46px;
 width: 46px;
@@ -562,7 +562,7 @@ background-color: color-mix(in srgb, var(--palette-hex-fff-d14f90) 30%, var(--co
 font-size: 20px;
 `;
 
-export const style51 = css`
+export const hiddenDeckCount = css`
 font-size: 9px;
 --tw-tracking: 0.12em;
   letter-spacing: 0.12em;
@@ -573,7 +573,7 @@ color: color-mix(in srgb, var(--palette-hex-000-598b32) 75%, var(--color-transpa
 text-transform: uppercase;
 `;
 
-export const style52 = css`
+export const boardError = css`
 position: absolute;
 bottom: calc(var(--spacing) * 4);
 left: calc(var(--spacing) * 4);

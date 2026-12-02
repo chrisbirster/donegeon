@@ -10,18 +10,18 @@ function PricingContent() {
 
   return (
     <>
-      <section class={style1}>
+      <section class={pricingIntro}>
         <div>
-          <p class={style2}>Pricing</p>
-          <h1 class={style3}>Pricing that stays simple as your team grows.</h1>
-          <p class={style4}>
+          <p class={eyebrow}>Pricing</p>
+          <h1 class={pageTitle}>Pricing that stays simple as your team grows.</h1>
+          <p class={pageDescription}>
             Start free for solo use, add collaboration when you need it, and talk to us when rollout needs more support.
           </p>
         </div>
 
-        <aside class={style5}>
-          <p class={style2}>What to expect</p>
-          <ul class={style6}>
+        <aside class={overviewPanel}>
+          <p class={eyebrow}>What to expect</p>
+          <ul class={overviewList}>
             <li>• A Free path for solo use</li>
             <li>• Team features when collaboration matters</li>
             <li>• Support for larger rollouts and enterprise questions</li>
@@ -29,21 +29,21 @@ function PricingContent() {
         </aside>
       </section>
 
-      <section class={style7}>
+      <section class={planGrid}>
         <For each={PLAN_SUMMARIES}>
           {(plan) => (
             <article
-              class={` ${style8} ${
+              class={` ${planCard} ${
                 plan.featured
-                  ? style9
-                  : style10
+                  ? featuredPlan
+                  : standardPlan
               }`}
             >
-              <p class={style11}>{plan.name}</p>
-              <h2 class={style12}>{plan.price}</h2>
-              <p class={style13}>{plan.cadence}</p>
-              <p class={style14}>{plan.description}</p>
-              <ul class={style15}>
+              <p class={planName}>{plan.name}</p>
+              <h2 class={planPrice}>{plan.price}</h2>
+              <p class={planCadence}>{plan.cadence}</p>
+              <p class={planDescription}>{plan.description}</p>
+              <ul class={planBenefits}>
                 <For each={plan.bullets}>{(bullet) => <li>• {bullet}</li>}</For>
               </ul>
               <a
@@ -57,10 +57,10 @@ function PricingContent() {
                         plan: plan.loginPlan,
                       })
                 }
-                class={` ${style16} ${
+                class={` ${planAction} ${
                   plan.featured
-                    ? style17
-                    : style18
+                    ? featuredPlanAction
+                    : standardPlanAction
                 }`}
               >
                 {publicConfig.openBeta || plan.id === "enterprise"
@@ -72,30 +72,30 @@ function PricingContent() {
         </For>
       </section>
 
-      <section class={style19}>
-        <div class={style20}>
+      <section class={comparisonSection}>
+        <div class={comparisonHeader}>
           <div>
-            <p class={style2}>Compare plans</p>
-            <h2 class={style21}>Choose the plan that fits your team.</h2>
+            <p class={eyebrow}>Compare plans</p>
+            <h2 class={comparisonTitle}>Choose the plan that fits your team.</h2>
           </div>
-          <div class={style22}>
-            <a href="/features" class={style23}>
+          <div class={comparisonActions}>
+            <a href="/features" class={comparisonLink}>
               Product detail
             </a>
-            <a href="/docs" class={style23}>
+            <a href="/docs" class={comparisonLink}>
               Docs
             </a>
           </div>
         </div>
 
-        <div class={style24}>
-          <table class={style25}>
+        <div class={comparisonTableContainer}>
+          <table class={comparisonTable}>
             <thead>
-              <tr class={style26}>
-                <th class={style27}>Capability</th>
-                <th class={style27}>Free</th>
-                <th class={style27}>Pro</th>
-                <th class={style27}>Enterprise</th>
+              <tr class={comparisonTableHeading}>
+                <th class={comparisonColumnHeading}>Capability</th>
+                <th class={comparisonColumnHeading}>Free</th>
+                <th class={comparisonColumnHeading}>Pro</th>
+                <th class={comparisonColumnHeading}>Enterprise</th>
               </tr>
             </thead>
             <tbody>
@@ -103,17 +103,17 @@ function PricingContent() {
                 {(group) => (
                   <>
                     <tr>
-                      <td colspan="4" class={style28}>
+                      <td colspan="4" class={comparisonGroupHeading}>
                         {group.title}
                       </td>
                     </tr>
                     <For each={group.rows}>
                       {(row) => (
-                        <tr class={style29}>
-                          <td class={style30}>{row.label}</td>
-                          <td class={style31}>{row.free}</td>
-                          <td class={style31}>{row.pro}</td>
-                          <td class={style31}>{row.enterprise}</td>
+                        <tr class={comparisonRow}>
+                          <td class={comparisonLabel}>{row.label}</td>
+                          <td class={comparisonValue}>{row.free}</td>
+                          <td class={comparisonValue}>{row.pro}</td>
+                          <td class={comparisonValue}>{row.enterprise}</td>
                         </tr>
                       )}
                     </For>
@@ -125,23 +125,23 @@ function PricingContent() {
         </div>
       </section>
 
-      <section class={style32}>
-        <div class={style33}>
-          <p class={style2}>Rollout support</p>
-          <h2 class={style21}>Get more help when your rollout goes beyond self-serve.</h2>
-          <p class={style34}>
+      <section class={supportSection}>
+        <div class={supportPanel}>
+          <p class={eyebrow}>Rollout support</p>
+          <h2 class={comparisonTitle}>Get more help when your rollout goes beyond self-serve.</h2>
+          <p class={supportDescription}>
             Compare plans, learn the product through docs, and reach out when setup, procurement, or migration needs a closer hand.
           </p>
         </div>
 
-        <div class={style35}>
-          <p class={style2}>FAQ</p>
-          <div class={style36}>
+        <div class={faqPanel}>
+          <p class={eyebrow}>FAQ</p>
+          <div class={faqList}>
             <For each={FAQS}>
               {(item) => (
-                <div class={style37}>
-                  <p class={style38}>{item.question}</p>
-                  <p class={style39}>{item.answer}</p>
+                <div class={faqItem}>
+                  <p class={faqQuestion}>{item.question}</p>
+                  <p class={faqAnswer}>{item.answer}</p>
                 </div>
               )}
             </For>
@@ -161,7 +161,7 @@ export default function PricingRoute() {
 }
 
 
-const style1 = css`
+const pricingIntro = css`
 display: grid;
 gap: calc(var(--spacing) * 8);
 @media (width >= 64rem) {
@@ -172,11 +172,11 @@ gap: calc(var(--spacing) * 8);
   }
 `;
 
-const style2 = css`
+const eyebrow = css`
 color: #9fe8b4; font-size: .75rem; font-weight: 700; letter-spacing: .18em; margin: 0 0 .6rem; text-transform: uppercase;
 `;
 
-const style3 = css`
+const pageTitle = css`
 font-size: var(--text-5xl);
   line-height: var(--tw-leading, var(--text-5xl--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -189,7 +189,7 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-const style4 = css`
+const pageDescription = css`
 margin-top: calc(var(--spacing) * 5);
 max-width: var(--container-3xl);
 font-size: var(--text-lg);
@@ -199,7 +199,7 @@ font-size: var(--text-lg);
 color: var(--text-soft);
 `;
 
-const style5 = css`
+const overviewPanel = css`
 border-radius: 1.8rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -210,7 +210,7 @@ padding: calc(var(--spacing) * 6);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-const style6 = css`
+const overviewList = css`
 margin-top: calc(var(--spacing) * 4);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -224,7 +224,7 @@ font-size: var(--text-sm);
 color: var(--text-soft);
 `;
 
-const style7 = css`
+const planGrid = css`
 margin-top: calc(var(--spacing) * 12);
 display: grid;
 gap: calc(var(--spacing) * 5);
@@ -233,7 +233,7 @@ gap: calc(var(--spacing) * 5);
   }
 `;
 
-const style8 = css`
+const planCard = css`
 border-radius: 2rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -242,17 +242,17 @@ padding: calc(var(--spacing) * 7);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-const style9 = css`
+const featuredPlan = css`
 border-color: #5579a3;
 background-image: linear-gradient(180deg,rgba(18,34,51,0.97),rgba(13,23,35,0.94));
 `;
 
-const style10 = css`
+const standardPlan = css`
 border-color: var(--border-strong);
 background-color: rgba(11,20,30,0.84);
 `;
 
-const style11 = css`
+const planName = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 --tw-tracking: 0.14em;
@@ -261,7 +261,7 @@ color: var(--text-muted);
 text-transform: uppercase;
 `;
 
-const style12 = css`
+const planPrice = css`
 margin-top: calc(var(--spacing) * 4);
 font-size: var(--text-4xl);
   line-height: var(--tw-leading, var(--text-4xl--line-height));
@@ -271,14 +271,14 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-const style13 = css`
+const planCadence = css`
 margin-top: calc(var(--spacing) * 1);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 color: var(--text-muted);
 `;
 
-const style14 = css`
+const planDescription = css`
 margin-top: calc(var(--spacing) * 4);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
@@ -287,7 +287,7 @@ font-size: var(--text-sm);
 color: var(--text-soft);
 `;
 
-const style15 = css`
+const planBenefits = css`
 margin-top: calc(var(--spacing) * 6);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -299,7 +299,7 @@ font-size: var(--text-sm);
 color: var(--text-main);
 `;
 
-const style16 = css`
+const planAction = css`
 margin-top: calc(var(--spacing) * 7);
 display: inline-flex;
 border-radius: calc(infinity * 1px);
@@ -314,7 +314,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   transition-duration: var(--tw-duration, var(--default-transition-duration));
 `;
 
-const style17 = css`
+const featuredPlanAction = css`
 background-color: var(--accent);
 color: #1d1108;
 &:hover {
@@ -324,7 +324,7 @@ color: #1d1108;
   }
 `;
 
-const style18 = css`
+const standardPlanAction = css`
 border-color: var(--border-strong);
 background-color: rgba(255,255,255,0.04);
 color: var(--text-main);
@@ -340,7 +340,7 @@ color: var(--text-main);
   }
 `;
 
-const style19 = css`
+const comparisonSection = css`
 margin-top: calc(var(--spacing) * 14);
 border-radius: 2rem;
 border-style: var(--tw-border-style);
@@ -352,14 +352,14 @@ padding: calc(var(--spacing) * 7);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-const style20 = css`
+const comparisonHeader = css`
 display: flex;
 align-items: flex-end;
 justify-content: space-between;
 gap: calc(var(--spacing) * 4);
 `;
 
-const style21 = css`
+const comparisonTitle = css`
 font-size: var(--text-3xl);
   line-height: var(--tw-leading, var(--text-3xl--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -368,7 +368,7 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-const style22 = css`
+const comparisonActions = css`
 display: flex;
 gap: calc(var(--spacing) * 3);
 font-size: var(--text-sm);
@@ -376,7 +376,7 @@ font-size: var(--text-sm);
 color: var(--text-muted);
 `;
 
-const style23 = css`
+const comparisonLink = css`
 transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
   transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
   transition-duration: var(--tw-duration, var(--default-transition-duration));
@@ -387,13 +387,13 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-const style24 = css`
+const comparisonTableContainer = css`
 margin-top: calc(var(--spacing) * 6);
 overflow-x: auto;
 scrollbar-color: rgba(137,160,182,.5) transparent;
 `;
 
-const style25 = css`
+const comparisonTable = css`
 min-width: 100%;
 border-collapse: separate;
 --tw-border-spacing-x: calc(var(--spacing) * 0);
@@ -406,11 +406,11 @@ border-style: var(--tw-border-style);
 border-color: rgba(255,255,255,0.08);
 `;
 
-const style26 = css`
+const comparisonTableHeading = css`
 background-color: rgba(255,255,255,0.04);
 `;
 
-const style27 = css`
+const comparisonColumnHeading = css`
 padding-inline: calc(var(--spacing) * 4);
 padding-block: calc(var(--spacing) * 4);
 text-align: left;
@@ -422,7 +422,7 @@ color: var(--text-muted);
 text-transform: uppercase;
 `;
 
-const style28 = css`
+const comparisonGroupHeading = css`
 border-top-style: var(--tw-border-style);
   border-top-width: 1px;
 border-color: rgba(255,255,255,0.08);
@@ -439,11 +439,11 @@ color: #9fe8b4;
 text-transform: uppercase;
 `;
 
-const style29 = css`
+const comparisonRow = css`
 border-color: rgba(255,255,255,0.08);
 `;
 
-const style30 = css`
+const comparisonLabel = css`
 padding-inline: calc(var(--spacing) * 4);
 padding-block: calc(var(--spacing) * 4);
 font-size: var(--text-sm);
@@ -451,7 +451,7 @@ font-size: var(--text-sm);
 color: var(--color-white);
 `;
 
-const style31 = css`
+const comparisonValue = css`
 padding-inline: calc(var(--spacing) * 4);
 padding-block: calc(var(--spacing) * 4);
 font-size: var(--text-sm);
@@ -459,7 +459,7 @@ font-size: var(--text-sm);
 color: var(--text-soft);
 `;
 
-const style32 = css`
+const supportSection = css`
 margin-top: calc(var(--spacing) * 14);
 display: grid;
 gap: calc(var(--spacing) * 6);
@@ -468,7 +468,7 @@ gap: calc(var(--spacing) * 6);
   }
 `;
 
-const style33 = css`
+const supportPanel = css`
 border-radius: 2rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -479,7 +479,7 @@ padding: calc(var(--spacing) * 7);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-const style34 = css`
+const supportDescription = css`
 margin-top: calc(var(--spacing) * 4);
 max-width: var(--container-2xl);
 font-size: var(--text-base);
@@ -489,7 +489,7 @@ font-size: var(--text-base);
 color: var(--text-soft);
 `;
 
-const style35 = css`
+const faqPanel = css`
 border-radius: 2rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -500,7 +500,7 @@ padding: calc(var(--spacing) * 7);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-const style36 = css`
+const faqList = css`
 margin-top: calc(var(--spacing) * 4);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -509,7 +509,7 @@ margin-top: calc(var(--spacing) * 4);
   }
 `;
 
-const style37 = css`
+const faqItem = css`
 border-radius: 1.2rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -518,13 +518,13 @@ background-color: rgba(255,255,255,0.03);
 padding: calc(var(--spacing) * 4);
 `;
 
-const style38 = css`
+const faqQuestion = css`
 --tw-font-weight: var(--font-weight-semibold);
   font-weight: var(--font-weight-semibold);
 color: var(--color-white);
 `;
 
-const style39 = css`
+const faqAnswer = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));

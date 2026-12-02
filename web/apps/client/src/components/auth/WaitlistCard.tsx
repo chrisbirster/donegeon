@@ -57,65 +57,65 @@ export default function WaitlistCard(props: WaitlistCardProps) {
   }
 
   return (
-    <main class={style1}>
-      <div class={style2}>
-        <p class={style3}>Donegeon</p>
-        <p class={style4}>
+    <main class={waitlistPage}>
+      <div class={waitlistPanel}>
+        <p class={waitlistBrand}>Donegeon</p>
+        <p class={betaStartLabel}>
           Open beta starts {props.openBetaStartsLabel}
         </p>
 
-        <h1 class={style5}>
+        <h1 class={waitlistTitle}>
           {props.title || "Join the waitlist"}
         </h1>
-        <p class={style6}>
+        <p class={waitlistDescription}>
           {props.description ||
             "Donegeon is currently in closed beta. Leave your name and email and we'll notify you as soon as access opens."}
         </p>
         {requestedPlan ? (
-          <p class={style7}>Requested plan: {requestedPlan}</p>
+          <p class={requestedPlanLabel}>Requested plan: {requestedPlan}</p>
         ) : null}
 
-        <form class={style8} onSubmit={(event) => void submit(event)}>
-          <label class={style9}>Name</label>
+        <form class={waitlistForm} onSubmit={(event) => void submit(event)}>
+          <label class={nameLabel}>Name</label>
           <input
             type="text"
             required
             value={name()}
             onInput={(event) => setName(event.currentTarget.value)}
-            class={style10}
+            class={waitlistInput}
             placeholder="Your name"
           />
 
-          <label class={style11}>Email</label>
+          <label class={emailLabel}>Email</label>
           <input
             type="email"
             required
             value={email()}
             onInput={(event) => setEmail(event.currentTarget.value)}
-            class={style10}
+            class={waitlistInput}
             placeholder="you@company.com"
           />
-          <p class={style12}>Confirmation emails are sent from no-reply@donegeon.com.</p>
+          <p class={confirmationNotice}>Confirmation emails are sent from no-reply@donegeon.com.</p>
 
           <Button
             type="submit"
             disabled={saving() || !name().trim() || !email().trim()}
-            class={style13}
+            class={waitlistSubmit}
           >
             {saving() ? "Joining..." : "Join the waitlist"}
           </Button>
         </form>
 
-        {success() ? <p class={style14}>{success()}</p> : null}
-        {deliveryWarning() ? <p class={style15}>{deliveryWarning()}</p> : null}
-        {error() ? <p class={style16}>{error()}</p> : null}
+        {success() ? <p class={successMessage}>{success()}</p> : null}
+        {deliveryWarning() ? <p class={deliveryWarningMessage}>{deliveryWarning()}</p> : null}
+        {error() ? <p class={errorMessage}>{error()}</p> : null}
       </div>
     </main>
   );
 }
 
 
-const style1 = css`
+const waitlistPage = css`
 display: flex;
 height: 100vh;
 align-items: center;
@@ -124,7 +124,7 @@ padding-inline: calc(var(--spacing) * 4);
 color: var(--text-main);
 `;
 
-const style2 = css`
+const waitlistPanel = css`
 width: 100%;
 max-width: var(--container-md);
 border-radius: var(--radius-2xl);
@@ -132,7 +132,7 @@ padding: calc(var(--spacing) * 6);
 background: var(--panel); border: 1px solid var(--border-strong); box-shadow: var(--shadow-elevated); backdrop-filter: blur(18px);
 `;
 
-const style3 = css`
+const waitlistBrand = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -143,7 +143,7 @@ color: var(--text-muted);
 text-transform: uppercase;
 `;
 
-const style4 = css`
+const betaStartLabel = css`
 margin-top: calc(var(--spacing) * 3);
 display: inline-flex;
 border-radius: calc(infinity * 1px);
@@ -163,7 +163,7 @@ color: var(--accent-text);
 text-transform: uppercase;
 `;
 
-const style5 = css`
+const waitlistTitle = css`
 margin-top: calc(var(--spacing) * 4);
 font-size: var(--text-2xl);
   line-height: var(--tw-leading, var(--text-2xl--line-height));
@@ -175,7 +175,7 @@ color: var(--text-main);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-const style6 = css`
+const waitlistDescription = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
@@ -184,7 +184,7 @@ font-size: var(--text-sm);
 color: var(--text-soft);
 `;
 
-const style7 = css`
+const requestedPlanLabel = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
@@ -194,11 +194,11 @@ color: var(--text-muted);
 text-transform: uppercase;
 `;
 
-const style8 = css`
+const waitlistForm = css`
 margin-top: calc(var(--spacing) * 6);
 `;
 
-const style9 = css`
+const nameLabel = css`
 display: block;
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
@@ -208,7 +208,7 @@ color: var(--text-muted);
 text-transform: uppercase;
 `;
 
-const style10 = css`
+const waitlistInput = css`
 margin-top: calc(var(--spacing) * 2);
 width: 100%;
 border-radius: var(--radius-lg);
@@ -217,7 +217,7 @@ padding-block: calc(var(--spacing) * 2);
 background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); &:focus { border-color: var(--accent); outline: none; }
 `;
 
-const style11 = css`
+const emailLabel = css`
 margin-top: calc(var(--spacing) * 5);
 display: block;
 font-size: var(--text-xs);
@@ -228,14 +228,14 @@ color: var(--text-muted);
 text-transform: uppercase;
 `;
 
-const style12 = css`
+const confirmationNotice = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 color: var(--text-muted);
 `;
 
-const style13 = css`
+const waitlistSubmit = css`
 margin-top: calc(var(--spacing) * 5);
 width: 100%;
 border-radius: var(--radius-lg);
@@ -251,21 +251,21 @@ font-size: var(--text-sm);
 background: var(--accent); color: var(--accent-contrast); transition: background-color 160ms ease; &:hover { background: var(--accent-soft); }
 `;
 
-const style14 = css`
+const successMessage = css`
 margin-top: calc(var(--spacing) * 4);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 color: var(--success);
 `;
 
-const style15 = css`
+const deliveryWarningMessage = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 color: var(--warning);
 `;
 
-const style16 = css`
+const errorMessage = css`
 margin-top: calc(var(--spacing) * 3);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));

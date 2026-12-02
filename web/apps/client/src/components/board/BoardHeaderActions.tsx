@@ -160,7 +160,7 @@ export default function BoardHeaderActions() {
   } = useBoard();
   return (
         <>
-          <div class={style1}>
+          <div class={boardActions}>
             <Show when={activeBoardChoice()?.isTeamBoard}>
               <span class={boardChipClass}>
                 Team board
@@ -178,26 +178,26 @@ export default function BoardHeaderActions() {
             </Button>
           </div>
 
-          <div class={style2}>
-            <span class={style3} title="Coins">
+          <div class={inventorySummary}>
+            <span class={inventoryItem} title="Coins">
               <span>🪙</span>
-              <span class={style4}>{summary().inventory.coin ?? 0}</span>
+              <span class={inventoryCount}>{summary().inventory.coin ?? 0}</span>
             </span>
-            <span class={style3} title="Paper">
+            <span class={inventoryItem} title="Paper">
               <span>📄</span>
-              <span class={style4}>{summary().inventory.paper ?? 0}</span>
+              <span class={inventoryCount}>{summary().inventory.paper ?? 0}</span>
             </span>
-            <span class={style3} title="Ink">
+            <span class={inventoryItem} title="Ink">
               <span>🖋️</span>
-              <span class={style4}>{summary().inventory.ink ?? 0}</span>
+              <span class={inventoryCount}>{summary().inventory.ink ?? 0}</span>
             </span>
-            <span class={style3} title="Gear">
+            <span class={inventoryItem} title="Gear">
               <span>⚙️</span>
-              <span class={style4}>{summary().inventory.gear ?? 0}</span>
+              <span class={inventoryCount}>{summary().inventory.gear ?? 0}</span>
             </span>
-            <span class={style3} title="Parts">
+            <span class={inventoryItem} title="Parts">
               <span>🔩</span>
-              <span class={style4}>{summary().inventory.parts ?? 0}</span>
+              <span class={inventoryCount}>{summary().inventory.parts ?? 0}</span>
             </span>
           </div>
 
@@ -239,7 +239,7 @@ export default function BoardHeaderActions() {
 }
 
 
-const style1 = css`
+const boardActions = css`
 display: none;
 align-items: center;
 gap: calc(var(--spacing) * 2);
@@ -248,7 +248,7 @@ gap: calc(var(--spacing) * 2);
   }
 `;
 
-const style2 = css`
+const inventorySummary = css`
 display: none;
 align-items: center;
 gap: calc(var(--spacing) * 3);
@@ -260,12 +260,12 @@ color: var(--text-soft);
   }
 `;
 
-const style3 = css`
+const inventoryItem = css`
 display: flex;
 align-items: center;
 gap: calc(var(--spacing) * 1);
 `;
 
-const style4 = css`
+const inventoryCount = css`
 font-variant-numeric: tabular-nums;
 `;

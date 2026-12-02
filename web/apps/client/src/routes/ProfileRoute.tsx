@@ -15,7 +15,70 @@ import {
   type CalendarProvider,
   type Project,
 } from "../server/api";
-import { style1, style2, style3, style4, style5, style6, style7, style8, style9, style10, style11, style12, style13, style14, style15, style16, style17, style18, style19, style20, style21, style22, style23, style24, style25, style26, style27, style28, style29, style30, style31, style32, style33, style34, style35, style36, style37, style38, style39, style40, style41, style42, style43, style44, style45, style46, style47, style48, style49, style50, style51, style52, style53, style54, style55, style56, style57, style58, style59, style60, style61, style62 } from "./styles/ProfileRoute.styles";
+import {
+  profileHeaderActions,
+  desktopBoardSelector,
+  teamBoardBadge,
+  profileMobileSidebar,
+  mobileSidebarSection,
+  mobileSidebarHeading,
+  accountNameText,
+  accountEmailText,
+  activeQuestCount,
+  completedQuestCount,
+  profilePage,
+  profileContent,
+  profileHeader,
+  profileTitle,
+  profileDescription,
+  profileLoading,
+  profileError,
+  mobileBoardSection,
+  mobileBoardSelector,
+  profilePanel,
+  calendarHeader,
+  panelTitle,
+  panelDescription,
+  syncAllButton,
+  calendarActions,
+  connectCalendarButton,
+  calendarLoadingMessage,
+  calendarNoticeMessage,
+  calendarErrorMessage,
+  emptyCalendarMessage,
+  calendarList,
+  calendarCard,
+  calendarCardHeader,
+  calendarProviderName,
+  calendarAccountName,
+  calendarCardActions,
+  syncCalendarButton,
+  disconnectCalendarButton,
+  statusRow,
+  connectedBadge,
+  lastSyncLabel,
+  questSummaryHeader,
+  refreshingLabel,
+  questSummaryGrid,
+  questSummaryCard,
+  questSummaryLabel,
+  questSummaryCount,
+  boardNameText,
+  questCount,
+  questCardHeader,
+  questTypeBadge,
+  questObjectives,
+  objectiveRow,
+  completedObjective,
+  pendingObjective,
+  completedObjectiveCount,
+  pendingObjectiveCount,
+  questStatusBadge,
+  failedQuestBadge,
+  completedQuestBadge,
+  claimedBadge,
+  claimableHint,
+} from "./styles/ProfileRoute.styles";
 
 const DEFAULT_BOARD = "default";
 const BOARD_ID_PATTERN = /^[A-Za-z0-9._-]+$/;
@@ -452,11 +515,11 @@ export default function ProfileRoute() {
     <AppShell
       activeView="profile"
       headerRight={
-        <div class={style1}>
+        <div class={profileHeaderActions}>
           <select
             value={activeBoardID()}
             onInput={(event) => switchBoard(event.currentTarget.value)}
-            class={style2}
+            class={desktopBoardSelector}
             data-testid="profile-board-selector-desktop"
           >
             <For each={boardChoices()}>
@@ -469,54 +532,54 @@ export default function ProfileRoute() {
             </For>
           </select>
           <Show when={activeBoardChoice()?.isTeamBoard}>
-            <span class={style3}>
+            <span class={teamBoardBadge}>
               Team board
             </span>
           </Show>
         </div>
       }
       mobileSidebar={
-        <div class={style4}>
-          <section class={style5}>
-            <p class={style6}>Profile</p>
-            <p class={style7}>{session()?.user.name || "User"}</p>
-            <p class={style8}>{session()?.user.email || ""}</p>
+        <div class={profileMobileSidebar}>
+          <section class={mobileSidebarSection}>
+            <p class={mobileSidebarHeading}>Profile</p>
+            <p class={accountNameText}>{session()?.user.name || "User"}</p>
+            <p class={accountEmailText}>{session()?.user.email || ""}</p>
           </section>
 
-          <section class={style5}>
-            <p class={style6}>Quest Progress</p>
-            <p class={style9}>In progress: {inProgressQuests().length}</p>
-            <p class={style10}>Completed: {completedQuests().length}</p>
+          <section class={mobileSidebarSection}>
+            <p class={mobileSidebarHeading}>Quest Progress</p>
+            <p class={activeQuestCount}>In progress: {inProgressQuests().length}</p>
+            <p class={completedQuestCount}>Completed: {completedQuests().length}</p>
           </section>
         </div>
       }
     >
-      <section class={style11}>
-        <div class={style12}>
-          <header class={style13}>
-            <p class={style6}>User Profile</p>
-            <h1 class={style14}>
+      <section class={profilePage}>
+        <div class={profileContent}>
+          <header class={profileHeader}>
+            <p class={mobileSidebarHeading}>User Profile</p>
+            <h1 class={profileTitle}>
               {session()?.user.name || "Profile"}
             </h1>
-            <p class={style15}>Track quest progress across your board.</p>
+            <p class={profileDescription}>Track quest progress across your board.</p>
           </header>
 
           <Show when={loading()}>
-            <p class={style16}>Loading profile...</p>
+            <p class={profileLoading}>Loading profile...</p>
           </Show>
 
           <Show when={error()}>
-            <p class={style17}>{error()}</p>
+            <p class={profileError}>{error()}</p>
           </Show>
 
           <Show when={!loading()}>
             <>
-              <section class={style18}>
-                <p class={style6}>Board</p>
+              <section class={mobileBoardSection}>
+                <p class={mobileSidebarHeading}>Board</p>
                 <select
                   value={activeBoardID()}
                   onInput={(event) => switchBoard(event.currentTarget.value)}
-                  class={style19}
+                  class={mobileBoardSelector}
                   data-testid="profile-board-selector-mobile"
                 >
                   <For each={boardChoices()}>
@@ -530,17 +593,17 @@ export default function ProfileRoute() {
                 </select>
               </section>
 
-              <section class={style20} data-testid="profile-calendar-connections">
-                <div class={style21}>
+              <section class={profilePanel} data-testid="profile-calendar-connections">
+                <div class={calendarHeader}>
                   <div>
-                    <h2 class={style22}>Connected Calendars</h2>
-                    <p class={style23}>
+                    <h2 class={panelTitle}>Connected Calendars</h2>
+                    <p class={panelDescription}>
                       Connect Google Calendar and sync upcoming events.
                     </p>
                   </div>
                   <Button
                     type="button"
-                    class={style24}
+                    class={syncAllButton}
                     onClick={() => void syncCalendar()}
                     disabled={calendarSyncBusyID() !== null || calendarConnections().length === 0}
                   >
@@ -550,10 +613,10 @@ export default function ProfileRoute() {
                   </Button>
                 </div>
 
-                <div class={style25}>
+                <div class={calendarActions}>
                   <Button
                     type="button"
-                    class={style26}
+                    class={connectCalendarButton}
                     onClick={() => void startCalendarConnect("google")}
                     disabled={calendarConnectBusy() !== null}
                   >
@@ -564,37 +627,37 @@ export default function ProfileRoute() {
                 </div>
 
                 <Show when={calendarLoading()}>
-                  <p class={style27}>Refreshing calendar connections...</p>
+                  <p class={calendarLoadingMessage}>Refreshing calendar connections...</p>
                 </Show>
 
                 <Show when={calendarNotice()}>
-                  <p class={style28}>{calendarNotice()}</p>
+                  <p class={calendarNoticeMessage}>{calendarNotice()}</p>
                 </Show>
                 <Show when={calendarError()}>
-                  <p class={style29}>{calendarError()}</p>
+                  <p class={calendarErrorMessage}>{calendarError()}</p>
                 </Show>
 
                 <Show
                   when={calendarConnections().length > 0}
                   fallback={
-                    <p class={style30}>
+                    <p class={emptyCalendarMessage}>
                       No calendar connections yet.
                     </p>
                   }
                 >
-                  <div class={style31}>
+                  <div class={calendarList}>
                     <For each={calendarConnections()}>
                       {(connection) => (
-                        <article class={style32}>
-                          <div class={style33}>
+                        <article class={calendarCard}>
+                          <div class={calendarCardHeader}>
                             <div>
-                              <p class={style34}>{calendarProviderLabel(connection.provider)}</p>
-                              <p class={style35}>{connection.email || "Connected account"}</p>
+                              <p class={calendarProviderName}>{calendarProviderLabel(connection.provider)}</p>
+                              <p class={calendarAccountName}>{connection.email || "Connected account"}</p>
                             </div>
-                            <div class={style36}>
+                            <div class={calendarCardActions}>
                               <Button
                                 type="button"
-                                class={style37}
+                                class={syncCalendarButton}
                                 onClick={() => void syncCalendar(connection.id)}
                                 disabled={calendarSyncBusyID() !== null || calendarDisconnectBusyID() !== null}
                               >
@@ -604,7 +667,7 @@ export default function ProfileRoute() {
                               </Button>
                               <Button
                                 type="button"
-                                class={style38}
+                                class={disconnectCalendarButton}
                                 onClick={() => void disconnectCalendar(connection.id)}
                                 disabled={calendarDisconnectBusyID() !== null || calendarSyncBusyID() !== null}
                               >
@@ -615,9 +678,9 @@ export default function ProfileRoute() {
                             </div>
                           </div>
 
-                          <div class={style39}>
-                            <span class={style40}>Connected</span>
-                            <span class={style41}>
+                          <div class={statusRow}>
+                            <span class={connectedBadge}>Connected</span>
+                            <span class={lastSyncLabel}>
                               {connection.lastSyncAt ? `Last sync ${formatOptionalDate(connection.lastSyncAt)}` : "Ready to sync upcoming events."}
                             </span>
                           </div>
@@ -628,56 +691,56 @@ export default function ProfileRoute() {
                 </Show>
               </section>
 
-              <section class={style20}>
-                <div class={style42}>
-                  <h2 class={style22}>Quest Summary</h2>
+              <section class={profilePanel}>
+                <div class={questSummaryHeader}>
+                  <h2 class={panelTitle}>Quest Summary</h2>
                   <Show when={boardLoading()}>
-                    <span class={style43}>Refreshing...</span>
+                    <span class={refreshingLabel}>Refreshing...</span>
                   </Show>
                 </div>
-                <div class={style44}>
-                  <div class={style45}>
-                    <p class={style46}>In Progress</p>
-                    <p class={style47}>{inProgressQuests().length}</p>
+                <div class={questSummaryGrid}>
+                  <div class={questSummaryCard}>
+                    <p class={questSummaryLabel}>In Progress</p>
+                    <p class={questSummaryCount}>{inProgressQuests().length}</p>
                   </div>
-                  <div class={style45}>
-                    <p class={style46}>Completed</p>
-                    <p class={style47}>{completedQuests().length}</p>
+                  <div class={questSummaryCard}>
+                    <p class={questSummaryLabel}>Completed</p>
+                    <p class={questSummaryCount}>{completedQuests().length}</p>
                   </div>
-                  <div class={style45}>
-                    <p class={style46}>Board</p>
-                    <p class={style48}>{activeBoardChoice()?.name || "Board"}</p>
+                  <div class={questSummaryCard}>
+                    <p class={questSummaryLabel}>Board</p>
+                    <p class={boardNameText}>{activeBoardChoice()?.name || "Board"}</p>
                   </div>
                 </div>
               </section>
 
-              <section class={style20}>
-                <div class={style42}>
-                  <h2 class={style22}>In Progress</h2>
-                  <span class={style49}>{inProgressQuests().length}</span>
+              <section class={profilePanel}>
+                <div class={questSummaryHeader}>
+                  <h2 class={panelTitle}>In Progress</h2>
+                  <span class={questCount}>{inProgressQuests().length}</span>
                 </div>
 
                 <Show
                   when={inProgressQuests().length > 0}
-                  fallback={<p class={style30}>No quests in progress.</p>}
+                  fallback={<p class={emptyCalendarMessage}>No quests in progress.</p>}
                 >
-                  <div class={style31}>
+                  <div class={calendarList}>
                     <For each={inProgressQuests()}>
                       {(quest) => (
-                        <article class={style32}>
-                          <div class={style50}>
-                            <p class={style34}>{quest.title}</p>
-                            <span class={` ${style51} ${questTypeBadgeClass(quest.type)}`}>
+                        <article class={calendarCard}>
+                          <div class={questCardHeader}>
+                            <p class={calendarProviderName}>{quest.title}</p>
+                            <span class={` ${questTypeBadge} ${questTypeBadgeClass(quest.type)}`}>
                               {questTypeLabel(quest.type)}
                             </span>
                           </div>
 
-                          <div class={style52}>
+                          <div class={questObjectives}>
                             <For each={quest.objectives ?? []}>
                               {(objective) => (
-                                <div class={style53}>
-                                  <span class={objective.complete ? style54 : style55}>{questObjectiveLabel(objective)}</span>
-                                  <span class={objective.complete ? style56 : style57}>
+                                <div class={objectiveRow}>
+                                  <span class={objective.complete ? completedObjective : pendingObjective}>{questObjectiveLabel(objective)}</span>
+                                  <span class={objective.complete ? completedObjectiveCount : pendingObjectiveCount}>
                                     {objective.complete ? "Done" : questObjectiveProgressLabel(objective)}
                                   </span>
                                 </div>
@@ -691,42 +754,42 @@ export default function ProfileRoute() {
                 </Show>
               </section>
 
-              <section class={style20}>
-                <div class={style42}>
-                  <h2 class={style22}>Completed</h2>
-                  <span class={style49}>{completedQuests().length}</span>
+              <section class={profilePanel}>
+                <div class={questSummaryHeader}>
+                  <h2 class={panelTitle}>Completed</h2>
+                  <span class={questCount}>{completedQuests().length}</span>
                 </div>
 
                 <Show
                   when={completedQuests().length > 0}
-                  fallback={<p class={style30}>No completed quests yet.</p>}
+                  fallback={<p class={emptyCalendarMessage}>No completed quests yet.</p>}
                 >
-                  <div class={style31}>
+                  <div class={calendarList}>
                     <For each={completedQuests()}>
                       {(quest) => (
-                        <article class={style32}>
-                          <div class={style50}>
-                            <p class={style34}>{quest.title}</p>
-                            <span class={` ${style51} ${questTypeBadgeClass(quest.type)}`}>
+                        <article class={calendarCard}>
+                          <div class={questCardHeader}>
+                            <p class={calendarProviderName}>{quest.title}</p>
+                            <span class={` ${questTypeBadge} ${questTypeBadgeClass(quest.type)}`}>
                               {questTypeLabel(quest.type)}
                             </span>
                           </div>
 
-                          <div class={style39}>
-                            <span class={` ${style58} ${quest.failed ? style59 : style60}`}>
+                          <div class={statusRow}>
+                            <span class={` ${questStatusBadge} ${quest.failed ? failedQuestBadge : completedQuestBadge}`}>
                               {quest.failed ? "Failed" : "Completed"}
                             </span>
                             <Show when={quest.claimed}>
-                              <span class={style61}>Claimed</span>
+                              <span class={claimedBadge}>Claimed</span>
                             </Show>
                             <Show when={quest.claimable}>
-                              <span class={style62}>Claim reward on board</span>
+                              <span class={claimableHint}>Claim reward on board</span>
                             </Show>
-                            <span class={style41}>
+                            <span class={lastSyncLabel}>
                               {quest.source === "history" ? "History" : "Active"}
                             </span>
                             <Show when={quest.completedDay !== undefined}>
-                              <span class={style41}>Day {quest.completedDay}</span>
+                              <span class={lastSyncLabel}>Day {quest.completedDay}</span>
                             </Show>
                           </div>
                         </article>

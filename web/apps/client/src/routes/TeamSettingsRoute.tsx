@@ -6,7 +6,71 @@ import { useApi } from "../context/ApiContext";
 import { useToast } from "../context/ToastContext";
 import { formatDate, formatRoleLabel, parseInviteEmails, roleBadgeClass } from "../features/team/team-settings-model";
 import { type TeamInvitation, type TeamMember, type TeamSettings } from "../server/api";
-import { style1, style2, style3, style4, style5, style6, style7, style8, style9, style10, style11, style12, style13, style14, style15, style16, style17, style18, style19, style20, style21, style22, style23, style24, style25, style26, style27, style28, style29, style30, style31, style32, style33, style34, style35, style36, style37, style38, style39, style40, style41, style42, style43, style44, style45, style46, style47, style48, style49, style50, style51, style52, style53, style54, style55, style56, style57, style58, style59, style60, style61, style62, style63 } from "./styles/TeamSettingsRoute.styles";
+import {
+  mobileSidebarSectionStyle,
+  heroStyle,
+  sectionStyle,
+  subCardStyle,
+  highlightCardStyle,
+  badgeStyle,
+  chipStyle,
+  inputStyle,
+  primaryButtonStyle,
+  secondaryButtonStyle,
+  smallSecondaryButtonStyle,
+  dangerButtonStyle,
+  infoBannerStyle,
+  warningBannerStyle,
+  errorBannerStyle,
+  successBannerStyle,
+  sectionHeadingStyle,
+  teamMobileSidebar,
+  eyebrow,
+  sidebarTeamName,
+  sidebarRole,
+  teamPage,
+  teamContent,
+  teamTitle,
+  teamDescription,
+  quickLinks,
+  sectionHeader,
+  entitlementGrid,
+  entitlementLabel,
+  entitlementValue,
+  entitlementDescription,
+  workspaceLabel,
+  infoSection,
+  billingDescription,
+  planGrid,
+  freePlanLabel,
+  planPrice,
+  planButton,
+  disabledPlanButton,
+  proPlanLabel,
+  billingActions,
+  billingActionButton,
+  cancellationNotice,
+  teamNameForm,
+  teamNameLabel,
+  membersHeader,
+  memberCount,
+  memberList,
+  memberHeader,
+  memberIdentity,
+  memberName,
+  memberEmail,
+  memberJoined,
+  memberActions,
+  memberRoleBadge,
+  memberRoleSelect,
+  inviteRoleLabel,
+  inviteEmailLabel,
+  inviteHint,
+  invitationList,
+  invitationCard,
+  invitationEmail,
+  invitationDate,
+} from "./styles/TeamSettingsRoute.styles";
 export default function TeamSettingsRoute() {
   const api = useApi();
   const toast = useToast();
@@ -340,72 +404,72 @@ export default function TeamSettingsRoute() {
     }
   }
 
-  const mobileSidebarSectionClass = style1;
-  const heroClass = style2;
-  const sectionClass = style3;
-  const subCardClass = style4;
+  const mobileSidebarSectionClass = mobileSidebarSectionStyle;
+  const heroClass = heroStyle;
+  const sectionClass = sectionStyle;
+  const subCardClass = subCardStyle;
   const highlightCardClass =
-    style5;
+    highlightCardStyle;
   const badgeClass =
-    style6;
+    badgeStyle;
   const chipClass =
-    style7;
-  const inputClass = style8;
+    chipStyle;
+  const inputClass = inputStyle;
   const primaryButtonClass =
-    style9;
+    primaryButtonStyle;
   const secondaryButtonClass =
-    style10;
+    secondaryButtonStyle;
   const secondaryButtonSmallClass =
-    style11;
+    smallSecondaryButtonStyle;
   const dangerButtonClass =
-    style12;
+    dangerButtonStyle;
   const infoBannerClass =
-    style13;
+    infoBannerStyle;
   const warningBannerClass =
-    style14;
+    warningBannerStyle;
   const errorBannerClass =
-    style15;
+    errorBannerStyle;
   const successBannerClass =
-    style16;
-  const sectionHeadingClass = style17;
+    successBannerStyle;
+  const sectionHeadingClass = sectionHeadingStyle;
 
   return (
     <AppShell
       activeView="team"
       mobileSidebar={
-        <div class={style18}>
+        <div class={teamMobileSidebar}>
           <section class={mobileSidebarSectionClass}>
-            <p class={style19}>Team</p>
-            <p class={style20}>{settings()?.team.name || "Team settings"}</p>
+            <p class={eyebrow}>Team</p>
+            <p class={sidebarTeamName}>{settings()?.team.name || "Team settings"}</p>
             <Show when={settings()}>
               {(current) => (
-                <p class={style21}>Role: {formatRoleLabel(current().currentUserRole)}</p>
+                <p class={sidebarRole}>Role: {formatRoleLabel(current().currentUserRole)}</p>
               )}
             </Show>
           </section>
 
           <section class={mobileSidebarSectionClass}>
-            <p class={style19}>Members</p>
-            <p class={style20}>{settings()?.members.length || 0}</p>
+            <p class={eyebrow}>Members</p>
+            <p class={sidebarTeamName}>{settings()?.members.length || 0}</p>
           </section>
           <section class={mobileSidebarSectionClass}>
-            <p class={style19}>Pending Invites</p>
-            <p class={style20}>{settings()?.invitations.length || 0}</p>
+            <p class={eyebrow}>Pending Invites</p>
+            <p class={sidebarTeamName}>{settings()?.invitations.length || 0}</p>
           </section>
         </div>
       }
     >
-      <section class={style22}>
-        <div class={style23}>
+      <section class={teamPage}>
+        <div class={teamContent}>
           <header class={heroClass}>
-            <p class={style19}>Donegeon Command Settings</p>
-            <h1 class={style24}>
+            <p class={eyebrow}>Donegeon Command Settings</p>
+            <h1 class={teamTitle}>
               {settings()?.team.name || "Team"} Command Ledger
             </h1>
-            <p class={style25}>
+            <p class={teamDescription}>
               Every account starts on Free. Team powers unlock by board membership and role.
             </p>
-            <div class={style26}>
+            <div class={quickLinks}>
               <a href="#plan" class={secondaryButtonSmallClass}>Plan & Billing</a>
               <a href="#team-profile" class={secondaryButtonSmallClass}>Team Profile</a>
               <a href="#team-members" class={secondaryButtonSmallClass}>Members & Invites</a>
@@ -413,36 +477,36 @@ export default function TeamSettingsRoute() {
           </header>
           <Show when={!loading() && settings()}>
             <section class={sectionClass}>
-              <div class={style27}>
+              <div class={sectionHeader}>
                 <h2 class={sectionHeadingClass}>Access & Entitlements</h2>
                 <span class={badgeClass}>
                   {currentPlanBadge()} / {formatRoleLabel(currentRole())}
                 </span>
               </div>
-              <div class={style28}>
+              <div class={entitlementGrid}>
                 <article class={subCardClass}>
-                  <p class={style29}>Personal Board</p>
-                  <p class={style30}>Free by default</p>
-                  <p class={style31}>
+                  <p class={entitlementLabel}>Personal Board</p>
+                  <p class={entitlementValue}>Free by default</p>
+                  <p class={entitlementDescription}>
                     Every user starts on Free for their personal Donegeon board after login.
                   </p>
                 </article>
                 <article class={highlightCardClass}>
-                  <p class={style32}>Active Team Workspace</p>
-                  <p class={style30}>{settings()!.team.name}</p>
-                  <p class={style31}>{roleSummary()}</p>
+                  <p class={workspaceLabel}>Active Team Workspace</p>
+                  <p class={entitlementValue}>{settings()!.team.name}</p>
+                  <p class={entitlementDescription}>{roleSummary()}</p>
                 </article>
                 <article class={subCardClass}>
-                  <p class={style29}>Plan Scope</p>
-                  <p class={style30}>{currentPlan()}</p>
-                  <p class={style31}>{planSummary()}</p>
+                  <p class={entitlementLabel}>Plan Scope</p>
+                  <p class={entitlementValue}>{currentPlan()}</p>
+                  <p class={entitlementDescription}>{planSummary()}</p>
                 </article>
               </div>
-              <div class={` ${style33} ${infoBannerClass}`}>
+              <div class={` ${infoSection} ${infoBannerClass}`}>
                 Team board access is role-based per workspace. Billing and team-admin actions are limited to owner/admin accounts.
               </div>
               <Show when={teamAdminFrozen()}>
-                <p class={` ${style33} ${warningBannerClass}`}>
+                <p class={` ${infoSection} ${warningBannerClass}`}>
                   This workspace is on Free. Existing members and boards stay accessible, but invitations, role changes, board-member management, and other team admin actions are frozen until you return to Pro.
                 </p>
               </Show>
@@ -463,39 +527,39 @@ export default function TeamSettingsRoute() {
           <Show when={!loading() && settings()}>
             <>
               <section id="plan" class={sectionClass}>
-                <div class={style27}>
+                <div class={sectionHeader}>
                   <h2 class={sectionHeadingClass}>Billing</h2>
                   <span class={badgeClass}>
                     {currentPlanBadge()}
                   </span>
                 </div>
-                <p class={style34}>
+                <p class={billingDescription}>
                   {billingSummary()}
                 </p>
                 <Show when={currentBillingState() === "trial" && settings()!.team.trialEndsAt}>
                   {(trialEndsAt) => (
-                    <p class={style34}>
+                    <p class={billingDescription}>
                       Trial ends on {formatDate(trialEndsAt())}
                     </p>
                   )}
                 </Show>
-                <div class={style35}>
+                <div class={planGrid}>
                   <article class={subCardClass}>
-                    <p class={style36}>Free</p>
-                    <p class={style37}>$0</p>
-                    <p class={style34}>Core task workflow, personal board gameplay, and calendar sync.</p>
+                    <p class={freePlanLabel}>Free</p>
+                    <p class={planPrice}>$0</p>
+                    <p class={billingDescription}>Core task workflow, personal board gameplay, and calendar sync.</p>
                     <Button
                       type="button"
-                      class={` ${style38} ${secondaryButtonClass} ${style39} `}
+                      class={` ${planButton} ${secondaryButtonClass} ${disabledPlanButton} `}
                       disabled
                     >
                       {freeCardLabel()}
                     </Button>
                   </article>
                   <article class={highlightCardClass}>
-                    <p class={style40}>Pro</p>
-                    <p class={style37}>$12/user/mo</p>
-                    <p class={style34}>Shared boards, invitations, role controls, and board member management.</p>
+                    <p class={proPlanLabel}>Pro</p>
+                    <p class={planPrice}>$12/user/mo</p>
+                    <p class={billingDescription}>Shared boards, invitations, role controls, and board member management.</p>
                     <Show
                       when={currentPlanFamily() === "pro" && currentBillingState() === "trial"}
                       fallback={
@@ -505,10 +569,10 @@ export default function TeamSettingsRoute() {
                             <Show
                               when={currentPlanFamily() === "enterprise"}
                               fallback={
-                                <div class={style41}>
+                                <div class={billingActions}>
                                   <Button
                                     type="button"
-                                    class={` ${style42} ${primaryButtonClass}`}
+                                    class={` ${billingActionButton} ${primaryButtonClass}`}
                                     disabled={billingLoading() || !canManage()}
                                     onClick={() => void startBilling("pro_trial")}
                                   >
@@ -516,7 +580,7 @@ export default function TeamSettingsRoute() {
                                   </Button>
                                   <Button
                                     type="button"
-                                    class={` ${style42} ${secondaryButtonClass}`}
+                                    class={` ${billingActionButton} ${secondaryButtonClass}`}
                                     disabled={billingLoading() || !canManage()}
                                     onClick={() => void startBilling("pro")}
                                   >
@@ -527,7 +591,7 @@ export default function TeamSettingsRoute() {
                             >
                               <Button
                                 type="button"
-                                class={` ${style38} ${secondaryButtonClass} ${style39} `}
+                                class={` ${planButton} ${secondaryButtonClass} ${disabledPlanButton} `}
                                 disabled
                               >
                                 Included in Enterprise
@@ -535,10 +599,10 @@ export default function TeamSettingsRoute() {
                             </Show>
                           }
                         >
-                          <div class={style41}>
+                          <div class={billingActions}>
                             <Button
                               type="button"
-                              class={` ${style42} ${secondaryButtonClass}`}
+                              class={` ${billingActionButton} ${secondaryButtonClass}`}
                               disabled={billingLoading() || !canManage() || !hasPaidSubscription()}
                               onClick={() => void openBillingPortal()}
                             >
@@ -546,7 +610,7 @@ export default function TeamSettingsRoute() {
                             </Button>
                             <Button
                               type="button"
-                              class={` ${style42} ${secondaryButtonClass} ${style39} `}
+                              class={` ${billingActionButton} ${secondaryButtonClass} ${disabledPlanButton} `}
                               disabled
                             >
                               Current plan
@@ -555,10 +619,10 @@ export default function TeamSettingsRoute() {
                         </Show>
                       }
                     >
-                      <div class={style41}>
+                      <div class={billingActions}>
                         <Button
                           type="button"
-                          class={` ${style42} ${secondaryButtonClass}`}
+                          class={` ${billingActionButton} ${secondaryButtonClass}`}
                           disabled={billingLoading() || !canManage()}
                           onClick={() => void endTrial()}
                         >
@@ -566,7 +630,7 @@ export default function TeamSettingsRoute() {
                         </Button>
                         <Button
                           type="button"
-                          class={` ${style42} ${primaryButtonClass}`}
+                          class={` ${billingActionButton} ${primaryButtonClass}`}
                           disabled={billingLoading() || !canManage()}
                           onClick={() => void startBilling("pro")}
                         >
@@ -576,12 +640,12 @@ export default function TeamSettingsRoute() {
                     </Show>
                   </article>
                   <article class={subCardClass}>
-                    <p class={style36}>Enterprise</p>
-                    <p class={style37}>Custom</p>
-                    <p class={style34}>Pro product access with sales-led rollout, security review, and procurement support.</p>
+                    <p class={freePlanLabel}>Enterprise</p>
+                    <p class={planPrice}>Custom</p>
+                    <p class={billingDescription}>Pro product access with sales-led rollout, security review, and procurement support.</p>
                     <Button
                       type="button"
-                      class={` ${style38} ${secondaryButtonClass}`}
+                      class={` ${planButton} ${secondaryButtonClass}`}
                       disabled={currentPlanFamily() === "enterprise" || billingLoading() || !canManage()}
                       onClick={() => void startBilling("enterprise")}
                     >
@@ -590,30 +654,30 @@ export default function TeamSettingsRoute() {
                   </article>
                 </div>
                 <Show when={currentPlanFamily() !== "free"}>
-                  <p class={style43}>
+                  <p class={cancellationNotice}>
                     Free remains the fallback after cancellation. Existing boards and members stay in place, but new invites and other team-admin actions freeze until the workspace returns to Pro.
                   </p>
                 </Show>
                 <Show when={currentPlanFamily() === "pro" && currentBillingState() === "paid"}>
-                  <p class={style34}>
+                  <p class={billingDescription}>
                     Manage billing opens Stripe so owners/admins can cancel at period end, update payment details, or review invoices.
                   </p>
                 </Show>
                 <Show when={!canManage()}>
-                  <p class={style43}>
+                  <p class={cancellationNotice}>
                     You can use team features on boards you were invited to. Only owners/admins can change team billing.
                   </p>
                 </Show>
               </section>
               <section id="team-profile" class={sectionClass}>
-                <div class={style27}>
+                <div class={sectionHeader}>
                   <h2 class={sectionHeadingClass}>Team Profile</h2>
                   <span class={chipClass}>
                     {formatRoleLabel(settings()!.currentUserRole)}
                   </span>
                 </div>
-                <form class={style44} onSubmit={(event) => void saveTeamName(event)}>
-                  <label class={style45}>
+                <form class={teamNameForm} onSubmit={(event) => void saveTeamName(event)}>
+                  <label class={teamNameLabel}>
                     Team name
                     <input
                       value={teamNameInput()}
@@ -631,17 +695,17 @@ export default function TeamSettingsRoute() {
                   </Button>
                 </form>
                 <Show when={canManage() && !canManageTeamProfile()}>
-                  <p class={` ${style33} ${warningBannerClass}`}>
+                  <p class={` ${infoSection} ${warningBannerClass}`}>
                     Team profile changes are frozen on Free. Upgrade to Pro to rename or manage this shared workspace.
                   </p>
                 </Show>
               </section>
               <section id="team-members" class={sectionClass}>
-                <div class={style46}>
+                <div class={membersHeader}>
                   <h2 class={sectionHeadingClass}>Team Members</h2>
-                  <span class={style47}>{settings()!.members.length} member(s)</span>
+                  <span class={memberCount}>{settings()!.members.length} member(s)</span>
                 </div>
-                <div class={style48}>
+                <div class={memberList}>
                   <For each={settings()!.members}>
                     {(member) => {
                       const isCurrentUser = () => settings()!.currentUserId === member.userId;
@@ -651,20 +715,20 @@ export default function TeamSettingsRoute() {
                         canManageRoles() && !isCurrentUser() && member.role !== "owner";
                       return (
                         <article class={subCardClass}>
-                          <div class={style49}>
-                            <div class={style50}>
-                              <p class={style51}>{member.name || member.email}</p>
-                              <p class={style52}>{member.email}</p>
-                              <p class={style53}>Joined {formatDate(member.createdAt)}</p>
+                          <div class={memberHeader}>
+                            <div class={memberIdentity}>
+                              <p class={memberName}>{member.name || member.email}</p>
+                              <p class={memberEmail}>{member.email}</p>
+                              <p class={memberJoined}>Joined {formatDate(member.createdAt)}</p>
                             </div>
-                            <div class={style54}>
-                              <span class={` ${style55} ${roleBadgeClass(member.role)}`}>
+                            <div class={memberActions}>
+                              <span class={` ${memberRoleBadge} ${roleBadgeClass(member.role)}`}>
                                 {formatRoleLabel(member.role)}
                               </span>
                               <Show when={canEditMemberRole()}>
                                 <select
                                   value={member.role}
-                                  class={style56}
+                                  class={memberRoleSelect}
                                   disabled={!!roleSavingByUserID()[member.userId]}
                                   onChange={(event) => {
                                     const nextRole = event.currentTarget.value;
@@ -703,18 +767,18 @@ export default function TeamSettingsRoute() {
                   </For>
                 </div>
                 <Show when={settings()!.currentUserRole === "owner" && !canManageRoles()}>
-                  <p class={` ${style33} ${warningBannerClass}`}>
+                  <p class={` ${infoSection} ${warningBannerClass}`}>
                     Role changes and member removal are frozen on Free. Upgrade to Pro to manage team membership again.
                   </p>
                 </Show>
               </section>
               <section class={sectionClass}>
-                <div class={style27}>
+                <div class={sectionHeader}>
                   <h2 class={sectionHeadingClass}>Invitations</h2>
-                  <span class={style47}>{settings()!.invitations.length} pending</span>
+                  <span class={memberCount}>{settings()!.invitations.length} pending</span>
                 </div>
-                <form class={style33} onSubmit={(event) => void inviteMembers(event)}>
-                  <label class={style57}>
+                <form class={infoSection} onSubmit={(event) => void inviteMembers(event)}>
+                  <label class={inviteRoleLabel}>
                     Invite role
                     <select
                       value={inviteRole()}
@@ -730,7 +794,7 @@ export default function TeamSettingsRoute() {
                       <option value="admin">Admin</option>
                     </select>
                   </label>
-                  <label class={style58}>
+                  <label class={inviteEmailLabel}>
                     Invite by email
                     <textarea
                       rows={3}
@@ -741,34 +805,34 @@ export default function TeamSettingsRoute() {
                       disabled={!canManageInvites() || inviteLoading()}
                     />
                   </label>
-                  <p class={style59}>Use commas or new lines for multiple invite emails.</p>
+                  <p class={inviteHint}>Use commas or new lines for multiple invite emails.</p>
                   <Button
                     type="submit"
-                    class={` ${style33} ${primaryButtonClass}`}
+                    class={` ${infoSection} ${primaryButtonClass}`}
                     disabled={!canManageInvites() || inviteLoading()}
                   >
                     {inviteLoading() ? "Sending..." : "Send invite"}
                   </Button>
                 </form>
                 <Show when={canManage() && !canManageInvites()}>
-                  <p class={` ${style33} ${warningBannerClass}`}>
+                  <p class={` ${infoSection} ${warningBannerClass}`}>
                     Invitations are frozen on Free. Existing members keep access, but new invites require Pro.
                   </p>
                 </Show>
-                <div class={style60}>
+                <div class={invitationList}>
                   <Show
                     when={settings()!.invitations.length > 0}
                     fallback={<p class={infoBannerClass}>No pending invitations.</p>}
                   >
                     <For each={settings()!.invitations}>
                       {(invitation) => (
-                        <article class={`${subCardClass} ${style61} `}>
-                          <div class={style50}>
-                            <p class={style62}>{invitation.email}</p>
-                            <p class={style63}>Invited {formatDate(invitation.createdAt)}</p>
+                        <article class={`${subCardClass} ${invitationCard} `}>
+                          <div class={memberIdentity}>
+                            <p class={invitationEmail}>{invitation.email}</p>
+                            <p class={invitationDate}>Invited {formatDate(invitation.createdAt)}</p>
                           </div>
-                          <div class={style54}>
-                            <span class={` ${style55} ${roleBadgeClass(invitation.role)}`}>
+                          <div class={memberActions}>
+                            <span class={` ${memberRoleBadge} ${roleBadgeClass(invitation.role)}`}>
                               {formatRoleLabel(invitation.role)}
                             </span>
                             <span class={chipClass}>

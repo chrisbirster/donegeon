@@ -1,6 +1,6 @@
 import { css } from "@linaria/core";
 
-export const style1 = css`
+export const storeMobileSidebar = css`
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
@@ -8,7 +8,7 @@ export const style1 = css`
   }
 `;
 
-export const style2 = css`
+export const sidebarSection = css`
 border-radius: var(--radius-xl);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -18,7 +18,7 @@ padding-inline: calc(var(--spacing) * 3);
 padding-block: calc(var(--spacing) * 3);
 `;
 
-export const style3 = css`
+export const sidebarHeading = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -29,7 +29,7 @@ color: var(--palette-hex-93a9cd-9b3c0e);
 text-transform: uppercase;
 `;
 
-export const style4 = css`
+export const boardSelector = css`
 margin-top: calc(var(--spacing) * 2);
 width: 100%;
 border-radius: var(--radius-md);
@@ -49,7 +49,7 @@ color: var(--palette-hex-e5eeff-4c89cf);
   }
 `;
 
-export const style5 = css`
+export const backToBoardButton = css`
 margin-top: calc(var(--spacing) * 3);
 width: 100%;
 border-radius: var(--radius-md);
@@ -74,7 +74,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-export const style6 = css`
+export const sidebarInventory = css`
 margin-top: calc(var(--spacing) * 2);
 display: grid;
 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -84,7 +84,7 @@ font-size: var(--text-sm);
 color: var(--palette-hex-d8e4f9-ad5fce);
 `;
 
-export const style7 = css`
+export const headerActions = css`
 display: none;
 align-items: center;
 gap: calc(var(--spacing) * 2);
@@ -93,7 +93,7 @@ gap: calc(var(--spacing) * 2);
   }
 `;
 
-export const style8 = css`
+export const headerBackButton = css`
 border-radius: var(--radius-md);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -114,12 +114,12 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-export const style9 = css`
+export const storeBackground = css`
 height: 100%;
 overflow-y: auto;
 `;
 
-export const style10 = css`
+export const storeContent = css`
 margin-inline: auto;
 display: flex;
 min-height: 100%;
@@ -134,7 +134,7 @@ padding-block: calc(var(--spacing) * 5);
   }
 `;
 
-export const style11 = css`
+export const storeOverview = css`
 display: grid;
 gap: calc(var(--spacing) * 4);
 @media (width >= 64rem) {
@@ -142,7 +142,7 @@ gap: calc(var(--spacing) * 4);
   }
 `;
 
-export const style12 = css`
+export const overviewPanel = css`
 border-radius: 28px;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -153,7 +153,7 @@ padding: calc(var(--spacing) * 5);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-export const style13 = css`
+export const overviewHeader = css`
 display: flex;
 flex-wrap: wrap;
 align-items: flex-start;
@@ -161,7 +161,7 @@ justify-content: space-between;
 gap: calc(var(--spacing) * 3);
 `;
 
-export const style14 = css`
+export const storeEyebrow = css`
 font-size: 11px;
 --tw-font-weight: var(--font-weight-semibold);
   font-weight: var(--font-weight-semibold);
@@ -171,7 +171,7 @@ color: var(--palette-hex-91a8cb-837d34);
 text-transform: uppercase;
 `;
 
-export const style15 = css`
+export const storeTitle = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-3xl);
   line-height: var(--tw-leading, var(--text-3xl--line-height));
@@ -182,7 +182,7 @@ font-size: var(--text-3xl);
 color: var(--palette-hex-f3f6fd-9e1c38);
 `;
 
-export const style16 = css`
+export const storeDescription = css`
 margin-top: calc(var(--spacing) * 3);
 max-width: var(--container-2xl);
 font-size: var(--text-sm);
@@ -192,7 +192,7 @@ font-size: var(--text-sm);
 color: var(--palette-hex-b9c9e4-199469);
 `;
 
-export const style17 = css`
+export const teamBoardBadge = css`
 border-radius: calc(infinity * 1px);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -209,7 +209,7 @@ color: var(--palette-hex-dce4ff-e3c773);
 text-transform: uppercase;
 `;
 
-export const style18 = css`
+export const inventoryGrid = css`
 margin-top: calc(var(--spacing) * 5);
 display: grid;
 gap: calc(var(--spacing) * 3);
@@ -218,7 +218,7 @@ gap: calc(var(--spacing) * 3);
   }
 `;
 
-export const style19 = css`
+export const inventoryCard = css`
 border-radius: var(--radius-2xl);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -228,14 +228,14 @@ padding-inline: calc(var(--spacing) * 4);
 padding-block: calc(var(--spacing) * 3);
 `;
 
-export const style20 = css`
+export const inventoryLabel = css`
 --tw-tracking: 0.12em;
   letter-spacing: 0.12em;
 color: var(--palette-hex-8ca5cb-a5fa91);
 text-transform: uppercase;
 `;
 
-export const style21 = css`
+export const inventoryValueText = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-2xl);
   line-height: var(--tw-leading, var(--text-2xl--line-height));
@@ -244,21 +244,21 @@ font-size: var(--text-2xl);
 color: var(--palette-hex-f2d28d-2b9c78);
 `;
 
-export const style22 = css`
+export const materialsValue = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 color: var(--palette-hex-dce8ff-ad0866);
 `;
 
-export const style23 = css`
+export const materialsDetails = css`
 margin-top: calc(var(--spacing) * 1);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 color: var(--palette-hex-dce8ff-ad0866);
 `;
 
-export const style24 = css`
+export const deliveryDescription = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
@@ -267,7 +267,7 @@ font-size: var(--text-sm);
 color: var(--palette-hex-dce8ff-ad0866);
 `;
 
-export const style25 = css`
+export const checkoutPanel = css`
 border-radius: 28px;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -278,7 +278,7 @@ padding: calc(var(--spacing) * 5);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-export const style26 = css`
+export const checkoutTitle = css`
 font-size: 11px;
 --tw-font-weight: var(--font-weight-semibold);
   font-weight: var(--font-weight-semibold);
@@ -288,7 +288,7 @@ color: var(--palette-hex-cdb37a-a6a4f1);
 text-transform: uppercase;
 `;
 
-export const style27 = css`
+export const checkoutHelp = css`
 margin-top: calc(var(--spacing) * 3);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
@@ -297,13 +297,13 @@ font-size: var(--text-sm);
 color: var(--palette-hex-e5d9b9-36d687);
 `;
 
-export const style28 = css`
+export const activeBoardLabel = css`
 --tw-font-weight: var(--font-weight-semibold);
   font-weight: var(--font-weight-semibold);
 color: var(--palette-hex-fff0c5-a8e96e);
 `;
 
-export const style29 = css`
+export const checkoutNotice = css`
 margin-top: calc(var(--spacing) * 3);
 border-radius: var(--radius-2xl);
 border-style: var(--tw-border-style);
@@ -316,19 +316,19 @@ font-size: var(--text-sm);
   line-height: calc(var(--spacing) * 6);
 `;
 
-export const style30 = css`
+export const checkoutSuccess = css`
 border-color: var(--palette-hex-4f7a57-33eca7);
 background-color: var(--palette-hex-142419-2e941b);
 color: var(--palette-hex-d2f5d7-b69010);
 `;
 
-export const style31 = css`
+export const checkoutPending = css`
 border-color: var(--palette-hex-5f5872-acc636);
 background-color: var(--palette-hex-1a1828-5d4f71);
 color: var(--palette-hex-e0dcff-d534ec);
 `;
 
-export const style32 = css`
+export const configurationNotice = css`
 margin-top: calc(var(--spacing) * 4);
 border-radius: var(--radius-2xl);
 border-style: var(--tw-border-style);
@@ -344,7 +344,7 @@ font-size: var(--text-sm);
 color: var(--palette-hex-ffc3bd-2bb53e);
 `;
 
-export const style33 = css`
+export const storeError = css`
 border-radius: var(--radius-2xl);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -357,7 +357,7 @@ font-size: var(--text-sm);
 color: var(--palette-hex-ffc3bd-2bb53e);
 `;
 
-export const style34 = css`
+export const storeLoading = css`
 border-radius: var(--radius-2xl);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -370,7 +370,7 @@ font-size: var(--text-sm);
 color: var(--palette-hex-c8d5eb-ea9b5e);
 `;
 
-export const style35 = css`
+export const categoryHeader = css`
 margin-bottom: calc(var(--spacing) * 3);
 display: flex;
 align-items: flex-end;
@@ -378,7 +378,7 @@ justify-content: space-between;
 gap: calc(var(--spacing) * 3);
 `;
 
-export const style36 = css`
+export const categoryEyebrow = css`
 font-size: 11px;
 --tw-font-weight: var(--font-weight-semibold);
   font-weight: var(--font-weight-semibold);
@@ -388,7 +388,7 @@ color: var(--palette-hex-8ea6ca-c28dc8);
 text-transform: uppercase;
 `;
 
-export const style37 = css`
+export const categoryTitle = css`
 margin-top: calc(var(--spacing) * 1);
 font-size: var(--text-xl);
   line-height: var(--tw-leading, var(--text-xl--line-height));
@@ -397,13 +397,13 @@ font-size: var(--text-xl);
 color: var(--palette-hex-f1f5ff-393278);
 `;
 
-export const style38 = css`
+export const categoryCount = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 color: var(--palette-hex-8fa3c6-87cb26);
 `;
 
-export const style39 = css`
+export const productGrid = css`
 display: grid;
 gap: calc(var(--spacing) * 4);
 @media (width >= 48rem) {
@@ -414,7 +414,7 @@ gap: calc(var(--spacing) * 4);
   }
 `;
 
-export const style40 = css`
+export const productCard = css`
 border-radius: 24px;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -425,21 +425,21 @@ padding: calc(var(--spacing) * 5);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-export const style41 = css`
+export const productHeader = css`
 display: flex;
 align-items: flex-start;
 justify-content: space-between;
 gap: calc(var(--spacing) * 3);
 `;
 
-export const style42 = css`
+export const productCategory = css`
 --tw-tracking: 0.14em;
   letter-spacing: 0.14em;
 color: var(--palette-hex-8ea6ca-c28dc8);
 text-transform: uppercase;
 `;
 
-export const style43 = css`
+export const productName = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-xl);
   line-height: var(--tw-leading, var(--text-xl--line-height));
@@ -450,7 +450,7 @@ font-size: var(--text-xl);
 color: var(--palette-hex-f5f8ff-469978);
 `;
 
-export const style44 = css`
+export const productBadge = css`
 border-radius: calc(infinity * 1px);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -467,7 +467,7 @@ color: var(--palette-hex-dbe7ff-2ea2ff);
 text-transform: uppercase;
 `;
 
-export const style45 = css`
+export const productDescription = css`
 margin-top: calc(var(--spacing) * 3);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
@@ -476,7 +476,7 @@ font-size: var(--text-sm);
 color: var(--palette-hex-b7c8e5-7c5903);
 `;
 
-export const style46 = css`
+export const productPricing = css`
 margin-top: calc(var(--spacing) * 4);
 border-radius: var(--radius-2xl);
 border-style: var(--tw-border-style);
@@ -487,7 +487,7 @@ padding-inline: calc(var(--spacing) * 3);
 padding-block: calc(var(--spacing) * 3);
 `;
 
-export const style47 = css`
+export const productPrice = css`
 font-size: var(--text-2xl);
   line-height: var(--tw-leading, var(--text-2xl--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -495,7 +495,7 @@ font-size: var(--text-2xl);
 color: var(--palette-hex-f2d28d-2b9c78);
 `;
 
-export const style48 = css`
+export const checkoutCaption = css`
 margin-top: calc(var(--spacing) * 1);
 font-size: 11px;
 --tw-tracking: 0.14em;
@@ -504,7 +504,7 @@ color: var(--palette-hex-94aad0-5ecf7b);
 text-transform: uppercase;
 `;
 
-export const style49 = css`
+export const productContents = css`
 margin-top: calc(var(--spacing) * 4);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -513,7 +513,7 @@ margin-top: calc(var(--spacing) * 4);
   }
 `;
 
-export const style50 = css`
+export const productContentItem = css`
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 --tw-leading: calc(var(--spacing) * 6);
@@ -521,7 +521,7 @@ font-size: var(--text-sm);
 color: var(--palette-hex-d9e5fb-521db5);
 `;
 
-export const style51 = css`
+export const purchaseButton = css`
 margin-top: calc(var(--spacing) * 5);
 width: 100%;
 border-radius: var(--radius-xl);

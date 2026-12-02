@@ -18,8 +18,11 @@ split; the subsequent board and HTTP splits also preserved their function bodies
 The M6 desktop and mobile browser journey passes after its stale picker, action
 selectors and save synchronization were updated.
 
-This is not yet merge-ready. Other client and marketing components still use
-numbered style names, and several Go files still combine responsibilities.
+The remaining numbered frontend style names have been replaced with descriptive
+names; an unreferenced task-detail stylesheet was removed. A unit check now
+prevents numbered style identifiers from returning.
+
+This is not yet merge-ready. Several Go files still combine responsibilities.
 Progression V2 needs a product review against its plan and migration behavior;
 the passing tests alone do not establish that it is complete. Complete the full
 browser and deployment checks, inspect both themes visually, and review the

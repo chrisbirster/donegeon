@@ -70,19 +70,19 @@ export default function AppShell(props: ShellProps) {
         : navIdle;
 
   return (
-    <main class={style1}>
+    <main class={appShell}>
       <header
-        class={` ${style2} ${
+        class={` ${shellHeader} ${
           boardTone()
-            ? style3
-            : style4
+            ? boardHeader
+            : taskHeader
         }`}
       >
-        <div class={style5}>
+        <div class={headerContent}>
           <Show when={props.mobileSidebar}>
             <Button
               type="button"
-              class={` ${style6} ${boardTone() ? style7 : style8}`}
+              class={` ${menuButton} ${boardTone() ? boardMenuButton : taskMenuButton}`}
               aria-label="Open sidebar"
               onClick={() => setMobileMenuOpen(true)}
               data-testid="appshell-mobile-menu"
@@ -93,44 +93,44 @@ export default function AppShell(props: ShellProps) {
           <a href="/task/inbox" class={brandLockup} aria-label="Donegeon home">
             <DonegeonLogo compact />
           </a>
-          <nav class={style12}>
+          <nav class={desktopNavigation}>
             <a
               href="/task/inbox"
-              class={` ${style13} ${navItemClass(props.activeView === "task")}`}
+              class={` ${desktopNavigationLink} ${navItemClass(props.activeView === "task")}`}
             >
               Tasks
             </a>
             <a
               href={boardHref()}
-              class={` ${style13} ${navItemClass(props.activeView === "board")}`}
+              class={` ${desktopNavigationLink} ${navItemClass(props.activeView === "board")}`}
             >
               Board
             </a>
             <a
               href="/profile"
-              class={` ${style13} ${navItemClass(props.activeView === "profile")}`}
+              class={` ${desktopNavigationLink} ${navItemClass(props.activeView === "profile")}`}
             >
               Profile
             </a>
             <a
               href="/team/settings"
-              class={` ${style13} ${navItemClass(props.activeView === "team")}`}
+              class={` ${desktopNavigationLink} ${navItemClass(props.activeView === "team")}`}
             >
               Team
             </a>
           </nav>
         </div>
 
-        <div class={style14}>
+        <div class={headerActions}>
           <a
             href="/profile"
-            class={` ${style15} ${mobileActionClass(props.activeView === "profile")}`}
+            class={` ${mobileProfileLink} ${mobileActionClass(props.activeView === "profile")}`}
           >
             Profile
           </a>
           <a
             href="/team/settings"
-            class={` ${style15} ${mobileActionClass(props.activeView === "team")}`}
+            class={` ${mobileProfileLink} ${mobileActionClass(props.activeView === "team")}`}
           >
             Team
           </a>
@@ -138,70 +138,70 @@ export default function AppShell(props: ShellProps) {
         </div>
       </header>
 
-      <div class={style16}>
+      <div class={pageContent}>
         {props.children}
       </div>
 
       <nav
-        class={` ${style17} ${
+        class={` ${bottomNavigation} ${
           boardTone()
-            ? style18
-            : style19
+            ? boardBottomNavigation
+            : taskBottomNavigation
         }`}
       >
-        <div class={style20}>
+        <div class={bottomNavigationItems}>
           <a
             href="/task/inbox"
-            class={` ${style21} ${bottomNavItemClass(props.activeView === "task")}`}
+            class={` ${bottomNavigationLink} ${bottomNavItemClass(props.activeView === "task")}`}
           >
-            <span class={style22}>✓</span>
+            <span class={bottomNavigationIcon}>✓</span>
             <span>Tasks</span>
           </a>
           <a
             href={boardHref()}
-            class={` ${style21} ${bottomNavItemClass(props.activeView === "board")}`}
+            class={` ${bottomNavigationLink} ${bottomNavItemClass(props.activeView === "board")}`}
           >
-            <span class={style22}>▦</span>
+            <span class={bottomNavigationIcon}>▦</span>
             <span>Board</span>
           </a>
         </div>
       </nav>
 
       <Show when={mobileMenuOpen() && !!props.mobileSidebar}>
-        <div class={style23}>
+        <div class={mobileSidebarOverlay}>
           <Button
             type="button"
-            class={style24}
+            class={mobileSidebarBackdrop}
             aria-label="Close sidebar"
             onClick={closeMobileMenu}
           />
           <aside
-            class={` ${style25} ${
+            class={` ${mobileSidebar} ${
               boardTone()
-                ? style26
-                : style27
+                ? boardMobileSidebar
+                : taskMobileSidebar
             }`}
           >
             <div
-              class={` ${style28} ${
+              class={` ${mobileSidebarHeader} ${
                 boardTone()
-                  ? style29
-                  : style4
+                  ? boardSidebarHeader
+                  : taskHeader
               }`}
             >
-              <p class={` ${style30} ${boardTone() ? style31 : style32}`}>Sidebar</p>
+              <p class={` ${mobileSidebarTitle} ${boardTone() ? boardSidebarTitle : taskSidebarTitle}`}>Sidebar</p>
               <Button
                 type="button"
-                class={` ${style33} ${boardTone() ? style34 : style35}`}
+                class={` ${closeSidebarButton} ${boardTone() ? boardCloseSidebarButton : taskCloseSidebarButton}`}
                 onClick={closeMobileMenu}
               >
                 Close
               </Button>
             </div>
-            <div class={style36}>
+            <div class={mobileSidebarBody}>
               {props.mobileSidebar}
               <Show when={accountPlacement() === "sidebar"}>
-                <div class={style37}>
+                <div class={sidebarAccount}>
                   <SidebarAccountCard onNavigate={closeMobileMenu} />
                 </div>
               </Show>
@@ -211,9 +211,9 @@ export default function AppShell(props: ShellProps) {
       </Show>
 
       <Show when={accountPlacement() === "floating"}>
-        <div class={style38}>
-          <div class={style39}>
-            <SidebarAccountCard class={style40} />
+        <div class={floatingAccount}>
+          <div class={floatingAccountPanel}>
+            <SidebarAccountCard class={floatingAccountCard} />
           </div>
         </div>
       </Show>
@@ -222,7 +222,7 @@ export default function AppShell(props: ShellProps) {
 }
 
 
-const style1 = css`
+const appShell = css`
 height: 100vh;
 overflow: hidden;
 color: var(--text-main);
@@ -235,7 +235,7 @@ const brandLockup = css`
   min-width: 11rem;
 `;
 
-const style2 = css`
+const shellHeader = css`
 display: flex;
 height: 70px;
 align-items: center;
@@ -249,18 +249,18 @@ box-shadow: 0 8px 30px var(--palette-rgba-0-0-0-16-dc0c50), inset 0 -1px var(--p
   backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
 `;
 
-const style3 = css`
+const boardHeader = css`
 border-color: var(--board-chrome-border);
 background-color: var(--board-chrome-bg);
 color: var(--board-chrome-text);
 `;
 
-const style4 = css`
+const taskHeader = css`
 border-color: var(--border-strong);
 background-color: var(--panel-overlay);
 `;
 
-const style5 = css`
+const headerContent = css`
 display: flex;
 align-items: center;
 gap: clamp(1.5rem, 3vw, 3.5rem);
@@ -268,7 +268,7 @@ min-width: 0;
 flex: 1;
 `;
 
-const style6 = css`
+const menuButton = css`
 border-radius: var(--radius-md);
 padding: calc(var(--spacing) * 1.5);
 @media (width >= 48rem) {
@@ -276,7 +276,7 @@ padding: calc(var(--spacing) * 1.5);
   }
 `;
 
-const style7 = css`
+const boardMenuButton = css`
 border-color: var(--board-control-border);
 background-color: var(--board-control-bg);
 color: var(--board-chrome-text);
@@ -287,12 +287,12 @@ color: var(--board-chrome-text);
   }
 `;
 
-const style8 = css`
+const taskMenuButton = css`
 color: var(--text-main);
 background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, var(--color-white) 22%); border-color: var(--border-hover); }
 `;
 
-const style9 = css`
+const legacyLogoLink = css`
 font-size: 2rem;
   line-height: var(--tw-leading, var(--text-sm--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -304,15 +304,15 @@ transform: rotate(-2deg);
 text-shadow: 0 0 18px var(--palette-rgba-255-32-114-42-b4c3f2);
 `;
 
-const style10 = css`
+const legacyLogoMark = css`
 color: var(--color-white);
 `;
 
-const style11 = css`
+const legacyLogoText = css`
 color: var(--text-main);
 `;
 
-const style12 = css`
+const desktopNavigation = css`
 display: none;
 align-items: center;
 gap: .35rem;
@@ -326,7 +326,7 @@ text-transform: uppercase;
   }
 `;
 
-const style13 = css`
+const desktopNavigationLink = css`
 position: relative;
 border-radius: 4px;
 padding: .7rem 1rem;
@@ -335,7 +335,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   transition-duration: var(--tw-duration, var(--default-transition-duration));
 `;
 
-const style14 = css`
+const headerActions = css`
 display: flex;
 align-items: center;
 justify-content: flex-end;
@@ -343,7 +343,7 @@ gap: .55rem;
 flex: 0 0 auto;
 `;
 
-const style15 = css`
+const mobileProfileLink = css`
 border-radius: calc(infinity * 1px);
 padding-inline: calc(var(--spacing) * 3);
 padding-block: calc(var(--spacing) * 1);
@@ -357,14 +357,14 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-const style16 = css`
+const pageContent = css`
 height: calc(100vh - 70px - 62px - env(safe-area-inset-bottom));
 @media (width >= 48rem) {
     height: calc(100vh - 70px);
   }
 `;
 
-const style17 = css`
+const bottomNavigation = css`
 position: fixed;
 inset-inline: calc(var(--spacing) * 0);
 bottom: calc(var(--spacing) * 0);
@@ -380,23 +380,23 @@ padding-bottom: max(env(safe-area-inset-bottom), 0px);
   }
 `;
 
-const style18 = css`
+const boardBottomNavigation = css`
 border-color: var(--board-chrome-border);
 background-color: var(--board-chrome-bg);
 `;
 
-const style19 = css`
+const taskBottomNavigation = css`
 border-color: var(--border-strong);
 background-color: var(--panel-overlay);
 `;
 
-const style20 = css`
+const bottomNavigationItems = css`
 display: grid;
 grid-template-columns: repeat(2, minmax(0, 1fr));
 gap: calc(var(--spacing) * 1);
 `;
 
-const style21 = css`
+const bottomNavigationLink = css`
 display: flex;
 flex-direction: column;
 align-items: center;
@@ -410,12 +410,12 @@ transition-property: color, background-color, border-color, outline-color, text-
   transition-duration: var(--tw-duration, var(--default-transition-duration));
 `;
 
-const style22 = css`
+const bottomNavigationIcon = css`
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 `;
 
-const style23 = css`
+const mobileSidebarOverlay = css`
 position: fixed;
 inset: calc(var(--spacing) * 0);
 z-index: 60;
@@ -424,7 +424,7 @@ z-index: 60;
   }
 `;
 
-const style24 = css`
+const mobileSidebarBackdrop = css`
 position: absolute;
 inset: calc(var(--spacing) * 0);
 background-color: color-mix(in srgb, var(--palette-hex-000-598b32) 55%, var(--color-transparent));
@@ -433,7 +433,7 @@ background-color: color-mix(in srgb, var(--palette-hex-000-598b32) 55%, var(--co
   }
 `;
 
-const style25 = css`
+const mobileSidebar = css`
 position: absolute;
 top: calc(var(--spacing) * 0);
 left: calc(var(--spacing) * 0);
@@ -449,17 +449,17 @@ border-right-style: var(--tw-border-style);
   backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
 `;
 
-const style26 = css`
+const boardMobileSidebar = css`
 border-color: var(--board-chrome-border);
 background-color: var(--board-sidebar-bg);
 `;
 
-const style27 = css`
+const taskMobileSidebar = css`
 border-color: var(--border-strong);
 background-color: var(--panel-strong-start);
 `;
 
-const style28 = css`
+const mobileSidebarHeader = css`
 position: sticky;
 top: calc(var(--spacing) * 0);
 z-index: 10;
@@ -473,12 +473,12 @@ padding-block: calc(var(--spacing) * 2);
   backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
 `;
 
-const style29 = css`
+const boardSidebarHeader = css`
 border-color: var(--board-chrome-border);
 background-color: var(--board-chrome-bg);
 `;
 
-const style30 = css`
+const mobileSidebarTitle = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -488,15 +488,15 @@ font-size: var(--text-xs);
 text-transform: uppercase;
 `;
 
-const style31 = css`
+const boardSidebarTitle = css`
 color: var(--board-control-text);
 `;
 
-const style32 = css`
+const taskSidebarTitle = css`
 color: var(--text-muted);
 `;
 
-const style33 = css`
+const closeSidebarButton = css`
 border-radius: var(--radius-md);
 padding-inline: calc(var(--spacing) * 2);
 padding-block: calc(var(--spacing) * 1);
@@ -504,7 +504,7 @@ font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 `;
 
-const style34 = css`
+const boardCloseSidebarButton = css`
 border-color: var(--board-control-border);
 background-color: var(--board-control-bg);
 color: var(--board-chrome-text);
@@ -515,15 +515,15 @@ color: var(--board-chrome-text);
   }
 `;
 
-const style35 = css`
+const taskCloseSidebarButton = css`
 background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, var(--color-white) 22%); border-color: var(--border-hover); }
 `;
 
-const style36 = css`
+const mobileSidebarBody = css`
 padding: calc(var(--spacing) * 3);
 `;
 
-const style37 = css`
+const sidebarAccount = css`
 margin-top: calc(var(--spacing) * 3);
 border-top-style: var(--tw-border-style);
   border-top-width: 1px;
@@ -531,7 +531,7 @@ border-color: var(--border-strong);
 padding-top: calc(var(--spacing) * 3);
 `;
 
-const style38 = css`
+const floatingAccount = css`
 pointer-events: none;
 position: fixed;
 bottom: calc(var(--spacing) * 3);
@@ -543,10 +543,10 @@ display: none;
   }
 `;
 
-const style39 = css`
+const floatingAccountPanel = css`
 pointer-events: auto;
 `;
 
-const style40 = css`
+const floatingAccountCard = css`
 width: 220px;
 `;

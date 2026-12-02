@@ -1,13 +1,13 @@
 import { css } from "@linaria/core";
 
-export const style1 = css`
+export const mobileSidebarSectionStyle = css`
 border-radius: var(--radius-2xl);
 padding-inline: calc(var(--spacing) * 3);
 padding-block: calc(var(--spacing) * 3);
 background: var(--panel); border: 1px solid var(--border-strong); box-shadow: var(--shadow-elevated); backdrop-filter: blur(18px);
 `;
 
-export const style2 = css`
+export const heroStyle = css`
 border-radius: 30px;
 padding-inline: calc(var(--spacing) * 5);
 padding-block: calc(var(--spacing) * 5);
@@ -21,19 +21,19 @@ text-align: center;
 background: linear-gradient(180deg, var(--panel-strong-start), var(--panel-strong-end)); border: 1px solid var(--border-strong); box-shadow: var(--shadow-elevated); backdrop-filter: blur(18px);
 `;
 
-export const style3 = css`
+export const sectionStyle = css`
 border-radius: 28px;
 padding: calc(var(--spacing) * 5);
 background: var(--panel); border: 1px solid var(--border-strong); box-shadow: var(--shadow-elevated); backdrop-filter: blur(18px);
 `;
 
-export const style4 = css`
+export const subCardStyle = css`
 border-radius: var(--radius-2xl);
 padding: calc(var(--spacing) * 4);
 background: var(--panel-soft); border: 1px solid var(--border-soft); backdrop-filter: blur(12px);
 `;
 
-export const style5 = css`
+export const highlightCardStyle = css`
 border-radius: var(--radius-2xl);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -44,7 +44,7 @@ padding: calc(var(--spacing) * 4);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-export const style6 = css`
+export const badgeStyle = css`
 border-radius: calc(infinity * 1px);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -58,7 +58,7 @@ font-size: 11px;
 color: var(--accent-text);
 `;
 
-export const style7 = css`
+export const chipStyle = css`
 border-radius: calc(infinity * 1px);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -72,7 +72,7 @@ font-size: 11px;
 color: var(--text-soft);
 `;
 
-export const style8 = css`
+export const inputStyle = css`
 margin-top: calc(var(--spacing) * 2);
 width: 100%;
 border-radius: var(--radius-xl);
@@ -83,7 +83,7 @@ font-size: var(--text-sm);
 background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); &:focus { border-color: var(--accent); outline: none; }
 `;
 
-export const style9 = css`
+export const primaryButtonStyle = css`
 border-radius: var(--radius-xl);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -103,7 +103,7 @@ transition-property: color, background-color, border-color, outline-color, text-
 background: var(--accent); color: var(--palette-hex-1d1108-4dcb94); transition: background-color 160ms ease; &:hover { background: var(--accent-soft); }
 `;
 
-export const style10 = css`
+export const secondaryButtonStyle = css`
 border-radius: var(--radius-xl);
 padding-inline: calc(var(--spacing) * 4);
 padding-block: calc(var(--spacing) * 2);
@@ -120,7 +120,7 @@ transition-property: color, background-color, border-color, outline-color, text-
 background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, var(--color-white) 22%); border-color: var(--border-hover); }
 `;
 
-export const style11 = css`
+export const smallSecondaryButtonStyle = css`
 border-radius: var(--radius-lg);
 padding-inline: calc(var(--spacing) * 3);
 padding-block: calc(var(--spacing) * 1.5);
@@ -137,7 +137,7 @@ transition-property: color, background-color, border-color, outline-color, text-
 background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; &:hover { background: color-mix(in srgb, var(--panel-soft) 78%, var(--color-white) 22%); border-color: var(--border-hover); }
 `;
 
-export const style12 = css`
+export const dangerButtonStyle = css`
 border-radius: var(--radius-lg);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -163,7 +163,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-export const style13 = css`
+export const infoBannerStyle = css`
 border-radius: var(--radius-xl);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -176,7 +176,7 @@ font-size: var(--text-sm);
 color: var(--text-soft);
 `;
 
-export const style14 = css`
+export const warningBannerStyle = css`
 border-radius: var(--radius-xl);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -189,7 +189,7 @@ font-size: var(--text-sm);
 color: var(--warning);
 `;
 
-export const style15 = css`
+export const errorBannerStyle = css`
 border-radius: var(--radius-xl);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -202,7 +202,7 @@ font-size: var(--text-sm);
 color: var(--danger);
 `;
 
-export const style16 = css`
+export const successBannerStyle = css`
 border-radius: var(--radius-xl);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -215,7 +215,7 @@ font-size: var(--text-sm);
 color: var(--success);
 `;
 
-export const style17 = css`
+export const sectionHeadingStyle = css`
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -226,7 +226,7 @@ color: var(--text-dim);
 text-transform: uppercase;
 `;
 
-export const style18 = css`
+export const teamMobileSidebar = css`
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
@@ -237,7 +237,7 @@ font-size: var(--text-sm);
 color: var(--text-soft);
 `;
 
-export const style19 = css`
+export const eyebrow = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -248,7 +248,7 @@ color: var(--text-dim);
 text-transform: uppercase;
 `;
 
-export const style20 = css`
+export const sidebarTeamName = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
@@ -257,14 +257,14 @@ font-size: var(--text-sm);
 color: var(--text-main);
 `;
 
-export const style21 = css`
+export const sidebarRole = css`
 margin-top: calc(var(--spacing) * 1);
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 color: var(--text-soft);
 `;
 
-export const style22 = css`
+export const teamPage = css`
 height: 100%;
 overflow-y: auto;
 padding-inline: calc(var(--spacing) * 4);
@@ -277,7 +277,7 @@ padding-block: calc(var(--spacing) * 4);
   }
 `;
 
-export const style23 = css`
+export const teamContent = css`
 margin-inline: auto;
 display: flex;
 width: 100%;
@@ -286,7 +286,7 @@ flex-direction: column;
 gap: calc(var(--spacing) * 4);
 `;
 
-export const style24 = css`
+export const teamTitle = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-2xl);
   line-height: var(--tw-leading, var(--text-2xl--line-height));
@@ -302,7 +302,7 @@ color: var(--text-main);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-export const style25 = css`
+export const teamDescription = css`
 margin-inline: auto;
 margin-top: calc(var(--spacing) * 2);
 max-width: var(--container-2xl);
@@ -311,7 +311,7 @@ font-size: var(--text-sm);
 color: var(--text-soft);
 `;
 
-export const style26 = css`
+export const quickLinks = css`
 margin-top: calc(var(--spacing) * 3);
 display: flex;
 flex-wrap: wrap;
@@ -322,14 +322,14 @@ font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 `;
 
-export const style27 = css`
+export const sectionHeader = css`
 display: flex;
 align-items: center;
 justify-content: space-between;
 gap: calc(var(--spacing) * 3);
 `;
 
-export const style28 = css`
+export const entitlementGrid = css`
 margin-top: calc(var(--spacing) * 3);
 display: grid;
 gap: calc(var(--spacing) * 3);
@@ -338,7 +338,7 @@ gap: calc(var(--spacing) * 3);
   }
 `;
 
-export const style29 = css`
+export const entitlementLabel = css`
 font-size: 11px;
 --tw-font-weight: var(--font-weight-semibold);
   font-weight: var(--font-weight-semibold);
@@ -348,7 +348,7 @@ color: var(--text-dim);
 text-transform: uppercase;
 `;
 
-export const style30 = css`
+export const entitlementValue = css`
 margin-top: calc(var(--spacing) * 1);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
@@ -357,14 +357,14 @@ font-size: var(--text-sm);
 color: var(--text-main);
 `;
 
-export const style31 = css`
+export const entitlementDescription = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 color: var(--text-soft);
 `;
 
-export const style32 = css`
+export const workspaceLabel = css`
 font-size: 11px;
 --tw-font-weight: var(--font-weight-semibold);
   font-weight: var(--font-weight-semibold);
@@ -374,18 +374,18 @@ color: var(--accent-text);
 text-transform: uppercase;
 `;
 
-export const style33 = css`
+export const infoSection = css`
 margin-top: calc(var(--spacing) * 3);
 `;
 
-export const style34 = css`
+export const billingDescription = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 color: var(--text-soft);
 `;
 
-export const style35 = css`
+export const planGrid = css`
 margin-top: calc(var(--spacing) * 4);
 display: grid;
 gap: calc(var(--spacing) * 3);
@@ -394,7 +394,7 @@ gap: calc(var(--spacing) * 3);
   }
 `;
 
-export const style36 = css`
+export const freePlanLabel = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -405,7 +405,7 @@ color: var(--text-dim);
 text-transform: uppercase;
 `;
 
-export const style37 = css`
+export const planPrice = css`
 margin-top: calc(var(--spacing) * 1);
 font-size: var(--text-xl);
   line-height: var(--tw-leading, var(--text-xl--line-height));
@@ -414,16 +414,16 @@ font-size: var(--text-xl);
 color: var(--text-main);
 `;
 
-export const style38 = css`
+export const planButton = css`
 margin-top: calc(var(--spacing) * 3);
 width: 100%;
 `;
 
-export const style39 = css`
+export const disabledPlanButton = css`
 opacity: 80%;
 `;
 
-export const style40 = css`
+export const proPlanLabel = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -434,24 +434,24 @@ color: var(--accent-text);
 text-transform: uppercase;
 `;
 
-export const style41 = css`
+export const billingActions = css`
 margin-top: calc(var(--spacing) * 3);
 display: flex;
 gap: calc(var(--spacing) * 2);
 `;
 
-export const style42 = css`
+export const billingActionButton = css`
 flex: 1;
 `;
 
-export const style43 = css`
+export const cancellationNotice = css`
 margin-top: calc(var(--spacing) * 3);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 color: var(--text-soft);
 `;
 
-export const style44 = css`
+export const teamNameForm = css`
 margin-top: calc(var(--spacing) * 3);
 display: flex;
 flex-direction: column;
@@ -464,7 +464,7 @@ gap: calc(var(--spacing) * 3);
   }
 `;
 
-export const style45 = css`
+export const teamNameLabel = css`
 flex: 1;
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
@@ -474,19 +474,19 @@ color: var(--text-dim);
 text-transform: uppercase;
 `;
 
-export const style46 = css`
+export const membersHeader = css`
 display: flex;
 align-items: center;
 justify-content: space-between;
 `;
 
-export const style47 = css`
+export const memberCount = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 color: var(--text-soft);
 `;
 
-export const style48 = css`
+export const memberList = css`
 margin-top: calc(var(--spacing) * 3);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -495,7 +495,7 @@ margin-top: calc(var(--spacing) * 3);
   }
 `;
 
-export const style49 = css`
+export const memberHeader = css`
 display: flex;
 flex-direction: column;
 gap: calc(var(--spacing) * 3);
@@ -510,11 +510,11 @@ gap: calc(var(--spacing) * 3);
   }
 `;
 
-export const style50 = css`
+export const memberIdentity = css`
 min-width: calc(var(--spacing) * 0);
 `;
 
-export const style51 = css`
+export const memberName = css`
 overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -525,7 +525,7 @@ font-size: var(--text-sm);
 color: var(--text-main);
 `;
 
-export const style52 = css`
+export const memberEmail = css`
 overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -534,20 +534,20 @@ font-size: var(--text-xs);
 color: var(--text-soft);
 `;
 
-export const style53 = css`
+export const memberJoined = css`
 margin-top: calc(var(--spacing) * 1);
 font-size: 11px;
 color: var(--text-dim);
 `;
 
-export const style54 = css`
+export const memberActions = css`
 display: flex;
 flex-wrap: wrap;
 align-items: center;
 gap: calc(var(--spacing) * 2);
 `;
 
-export const style55 = css`
+export const memberRoleBadge = css`
 border-radius: var(--radius-md);
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -556,7 +556,7 @@ padding-block: calc(var(--spacing) * 0.5);
 font-size: 11px;
 `;
 
-export const style56 = css`
+export const memberRoleSelect = css`
 border-radius: var(--radius-lg);
 padding-inline: calc(var(--spacing) * 2);
 padding-block: calc(var(--spacing) * 1);
@@ -568,7 +568,7 @@ font-size: var(--text-xs);
 background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); &:focus { border-color: var(--accent); outline: none; }
 `;
 
-export const style57 = css`
+export const inviteRoleLabel = css`
 display: block;
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
@@ -578,7 +578,7 @@ color: var(--text-dim);
 text-transform: uppercase;
 `;
 
-export const style58 = css`
+export const inviteEmailLabel = css`
 margin-top: calc(var(--spacing) * 3);
 display: block;
 font-size: var(--text-xs);
@@ -589,14 +589,14 @@ color: var(--text-dim);
 text-transform: uppercase;
 `;
 
-export const style59 = css`
+export const inviteHint = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 color: var(--text-dim);
 `;
 
-export const style60 = css`
+export const invitationList = css`
 margin-top: calc(var(--spacing) * 4);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -605,7 +605,7 @@ margin-top: calc(var(--spacing) * 4);
   }
 `;
 
-export const style61 = css`
+export const invitationCard = css`
 display: flex;
 flex-direction: column;
 gap: calc(var(--spacing) * 2);
@@ -620,7 +620,7 @@ gap: calc(var(--spacing) * 2);
   }
 `;
 
-export const style62 = css`
+export const invitationEmail = css`
 overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -629,7 +629,7 @@ font-size: var(--text-sm);
 color: var(--text-main);
 `;
 
-export const style63 = css`
+export const invitationDate = css`
 font-size: 11px;
 color: var(--text-dim);
 `;

@@ -140,7 +140,49 @@ import {
   parseEmailEntries,
   sameStringArray,
 } from "../../features/board/board-rules";import { useBoard } from "../../page/BoardContext";
-import { style1, style2, style3, style4, style5, style6, style7, style8, style9, style10, style11, style12, style13, style14, style15, style16, style17, style18, style19, style20, style21, style22, style23, style24, style25, style26, style27, style28, style29, style30, style31, style32, style33, style34, style35, style36, style37, style38, style39, style40, style41 } from "./styles/BoardSettingsModal.styles";
+import {
+  settingsBackdrop,
+  settingsHeader,
+  settingsEyebrow,
+  settingsDescription,
+  settingsBody,
+  settingsColumns,
+  settingsSection,
+  sectionTitle,
+  createBoardForm,
+  fieldLabel,
+  boardNameInput,
+  slugHint,
+  slugToken,
+  createBoardButton,
+  boardListHeader,
+  boardCount,
+  boardList,
+  boardChoice,
+  selectedBoardChoice,
+  unselectedBoardChoice,
+  boardChoiceContent,
+  boardChoiceName,
+  boardChoiceDescription,
+  boardChoiceBadges,
+  emptySelection,
+  boardDetailsHeader,
+  boardDetailsName,
+  boardDetailsActions,
+  renameBoardForm,
+  renameFieldLabel,
+  defaultBoardNote,
+  memberNotice,
+  membersList,
+  memberRow,
+  memberCheckbox,
+  memberIdentity,
+  memberEmail,
+  inviteSection,
+  inviteHint,
+  inviteWarning,
+  inviteButton,
+} from "./styles/BoardSettingsModal.styles";
 
 export default function BoardSettingsModal() {
   const {
@@ -183,7 +225,7 @@ export default function BoardSettingsModal() {
   return (
       <Show when={createBoardModalOpen()}>
         <div
-          class={` ${style1} ${boardModalBackdropClass()}`}
+          class={` ${settingsBackdrop} ${boardModalBackdropClass()}`}
           onClick={closeCreateBoardModal}
         >
           <div
@@ -191,10 +233,10 @@ export default function BoardSettingsModal() {
             onClick={(event) => event.stopPropagation()}
             data-testid="board-create-modal"
           >
-            <div class={style2}>
+            <div class={settingsHeader}>
               <div>
-                <p class={style3}>Board Settings</p>
-                <p class={style4}>
+                <p class={settingsEyebrow}>Board Settings</p>
+                <p class={settingsDescription}>
                   Create boards, rename them, remove them, and manage which teammates can access each board.
                 </p>
               </div>
@@ -208,38 +250,38 @@ export default function BoardSettingsModal() {
               </Button>
             </div>
 
-            <div class={style5}>
-              <div class={style6}>
-                <section class={style7}>
-                  <p class={style8}>Create board</p>
+            <div class={settingsBody}>
+              <div class={settingsColumns}>
+                <section class={settingsSection}>
+                  <p class={sectionTitle}>Create board</p>
                   <form
-                    class={style9}
+                    class={createBoardForm}
                     onSubmit={(event) => {
                       event.preventDefault();
                       void submitCreateBoardFromModal();
                     }}
                   >
-                    <label class={style10}>
+                    <label class={fieldLabel}>
                       Board name
                       <input
                         ref={setCreateBoardInputRef}
                         value={newBoardName()}
                         onInput={(event) => setNewBoardName(event.currentTarget.value)}
                         placeholder="Sprint Board"
-                        class={style11}
+                        class={boardNameInput}
                         data-testid="board-create-name-input"
                       />
                     </label>
                     <Show when={createBoardSlugHint()}>
                       {(slug) => (
-                        <p class={style12}>
-                          Quick add token: <span class={style13}>#{slug()}</span>
+                        <p class={slugHint}>
+                          Quick add token: <span class={slugToken}>#{slug()}</span>
                         </p>
                       )}
                     </Show>
                     <Button
                       type="submit"
-                      class={style14}
+                      class={createBoardButton}
                       disabled={boardCrudBusy() || !newBoardName().trim()}
                       data-testid="board-create-submit"
                     >
@@ -248,12 +290,12 @@ export default function BoardSettingsModal() {
                   </form>
                 </section>
 
-                <section class={style7}>
-                  <div class={style15}>
-                    <p class={style8}>Boards</p>
-                    <span class={style16}>{boardChoices().length}</span>
+                <section class={settingsSection}>
+                  <div class={boardListHeader}>
+                    <p class={sectionTitle}>Boards</p>
+                    <span class={boardCount}>{boardChoices().length}</span>
                   </div>
-                  <div class={style17}>
+                  <div class={boardList}>
                     <For each={boardChoices()}>
                       {(choice) => {
                         const selected = () => managedBoardID() === choice.boardID;
@@ -261,21 +303,21 @@ export default function BoardSettingsModal() {
                         return (
                           <Button
                             type="button"
-                            class={` ${style18} ${
+                            class={` ${boardChoice} ${
                               selected()
-                                ? style19
-                                : style20
+                                ? selectedBoardChoice
+                                : unselectedBoardChoice
                             }`}
                             onClick={() => setManagedBoard(choice.boardID)}
                           >
-                            <div class={style2}>
-                              <div class={style21}>
-                                <p class={style22}>{choice.name}</p>
-                                <p class={style23}>
+                            <div class={settingsHeader}>
+                              <div class={boardChoiceContent}>
+                                <p class={boardChoiceName}>{choice.name}</p>
+                                <p class={boardChoiceDescription}>
                                   {choice.isTeamBoard ? "Shared team board" : "Personal board"}
                                 </p>
                               </div>
-                              <div class={style24}>
+                              <div class={boardChoiceBadges}>
                                 <Show when={choice.isTeamBoard}>
                                   <span class={boardChipClass}>Team</span>
                                 </Show>
@@ -295,23 +337,23 @@ export default function BoardSettingsModal() {
               <Show
                 when={managedBoardChoice()}
                 fallback={
-                  <section class={style7}>
-                    <p class={style25}>Select a board to manage.</p>
+                  <section class={settingsSection}>
+                    <p class={emptySelection}>Select a board to manage.</p>
                   </section>
                 }
               >
                 {(choice) => (
-                  <div class={style6}>
-                    <section class={style7}>
-                      <div class={style26}>
+                  <div class={settingsColumns}>
+                    <section class={settingsSection}>
+                      <div class={boardDetailsHeader}>
                         <div>
-                          <p class={style8}>Board details</p>
-                          <p class={style27}>{choice().name}</p>
-                          <p class={style4}>
+                          <p class={sectionTitle}>Board details</p>
+                          <p class={boardDetailsName}>{choice().name}</p>
+                          <p class={settingsDescription}>
                             {choice().isTeamBoard ? "This board belongs to your team workspace." : "This board belongs to your personal workspace."}
                           </p>
                         </div>
-                        <div class={style28}>
+                        <div class={boardDetailsActions}>
                           <Show when={managedBoardID() !== activeBoardID()}>
                             <Button
                               type="button"
@@ -333,18 +375,18 @@ export default function BoardSettingsModal() {
                       </div>
 
                       <form
-                        class={style29}
+                        class={renameBoardForm}
                         onSubmit={(event) => {
                           event.preventDefault();
                           void renameManagedBoard();
                         }}
                       >
-                        <label class={style30}>
+                        <label class={renameFieldLabel}>
                           Board name
                           <input
                             value={managedBoardName()}
                             onInput={(event) => setManagedBoardName(event.currentTarget.value)}
-                            class={style11}
+                            class={boardNameInput}
                           />
                         </label>
                         <Button
@@ -356,18 +398,18 @@ export default function BoardSettingsModal() {
                         </Button>
                       </form>
                       <Show when={managedBoardID() === DEFAULT_BOARD}>
-                        <p class={style31}>
+                        <p class={defaultBoardNote}>
                           The default board can be renamed, but it cannot be deleted.
                         </p>
                       </Show>
                     </section>
 
-                    <section class={style7}>
-                      <div class={style15}>
+                    <section class={settingsSection}>
+                      <div class={boardListHeader}>
                         <div>
-                          <p class={style8}>Board access</p>
-                          <p class={style4}>
-                            Select or deselect teammates to control access for <span class={style13}>{choice().name}</span>.
+                          <p class={sectionTitle}>Board access</p>
+                          <p class={settingsDescription}>
+                            Select or deselect teammates to control access for <span class={slugToken}>{choice().name}</span>.
                           </p>
                         </div>
                         <span class={boardChipClass}>{boardMembers().length} member(s)</span>
@@ -376,7 +418,7 @@ export default function BoardSettingsModal() {
                       <Show
                         when={canManageBoardMembers()}
                         fallback={
-                          <p class={style32}>
+                          <p class={memberNotice}>
                             {boardMemberManagementNotice()}
                           </p>
                         }
@@ -385,28 +427,28 @@ export default function BoardSettingsModal() {
                           <Show
                             when={teamSettings()?.members && teamSettings()!.members.length > 0}
                             fallback={
-                              <p class={style32}>
+                              <p class={memberNotice}>
                                 No team members are available yet.
                               </p>
                             }
                           >
-                            <div class={style33}>
+                            <div class={membersList}>
                               <For each={teamSettings()?.members ?? []}>
                                 {(member) => {
                                   const checked = () => boardMemberIDs().has(member.userId);
                                   const disabled = () => boardMembersBusy() || (member.userId === currentUserID() && checked());
                                   return (
-                                    <label class={style34}>
+                                    <label class={memberRow}>
                                       <input
                                         type="checkbox"
-                                        class={style35}
+                                        class={memberCheckbox}
                                         checked={checked()}
                                         disabled={disabled()}
                                         onChange={(event) => void toggleManagedBoardMember(member, event.currentTarget.checked)}
                                       />
-                                      <div class={style36}>
-                                        <p class={style22}>{member.name || member.email}</p>
-                                        <p class={style37}>{member.email}</p>
+                                      <div class={memberIdentity}>
+                                        <p class={boardChoiceName}>{member.name || member.email}</p>
+                                        <p class={memberEmail}>{member.email}</p>
                                       </div>
                                       <span class={boardChipClass}>{member.role}</span>
                                     </label>
@@ -416,29 +458,29 @@ export default function BoardSettingsModal() {
                             </div>
                           </Show>
 
-                          <div class={style38}>
-                            <label class={style10}>
+                          <div class={inviteSection}>
+                            <label class={fieldLabel}>
                               Add by email
                               <textarea
                                 rows={3}
                                 value={boardInviteEmail()}
                                 onInput={(event) => setBoardInviteEmail(event.currentTarget.value)}
-                                class={style11}
+                                class={boardNameInput}
                                 placeholder="teammate@company.com"
                                 disabled={boardMembersBusy()}
                               />
                             </label>
-                            <p class={style39}>
+                            <p class={inviteHint}>
                               Existing team members are added immediately. Unknown emails receive a team invite first, then they can be added to the board after accepting.
                             </p>
                             <Show when={!canManageBoardInvites()}>
-                              <p class={style40}>
+                              <p class={inviteWarning}>
                                 Invite-by-email requires team invite access on this workspace.
                               </p>
                             </Show>
                             <Button
                               type="button"
-                              class={` ${style41} ${boardHeaderButtonClass}`}
+                              class={` ${inviteButton} ${boardHeaderButtonClass}`}
                               onClick={() => void inviteBoardMembersByEmail()}
                               disabled={boardMembersBusy() || !boardInviteEmail().trim()}
                             >

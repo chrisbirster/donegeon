@@ -36,6 +36,21 @@ function isStylingSource(file: string, content: string): boolean {
 }
 
 describe("client styling architecture", () => {
+  it("uses descriptive style names in client and marketing source", () => {
+    const roots = [join(process.cwd(), "src"), join(process.cwd(), "../marketing/src")];
+    const violations: string[] = [];
+    for (const root of roots) {
+      for (const file of sourceFiles(root)) {
+        if (file.endsWith(".css")) continue;
+        const content = readFileSync(file, "utf8");
+        for (const match of content.matchAll(/\bstyle\d+\b/g)) {
+          violations.push(`${relative(process.cwd(), file)}:${lineFor(content, match.index!)}: ${match[0]}`);
+        }
+      }
+    }
+    assert.deepEqual(violations, [], `Use names that describe each style:\n${violations.join("\n")}`);
+  });
+
   it("detects literal colors without flagging CSS variable and media names", () => {
     for (const { pattern } of rawColorPatterns.slice(2)) {
       pattern.lastIndex = 0;

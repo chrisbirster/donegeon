@@ -177,23 +177,23 @@ export default function LoginRoute() {
           />
         }
       >
-        <main class={style1}>
-          <div class={style2}>
-            <p class={style3}>Donegeon</p>
+        <main class={loginPage}>
+          <div class={loginCard}>
+            <p class={loginBrand}>Donegeon</p>
 
             {!challengeId() ? (
               <form onSubmit={(event) => void submitRequest(event)}>
-                <h1 class={style4}>Sign in</h1>
-                <p class={style5}>Log in with your email to start onboarding your team.</p>
+                <h1 class={loginTitle}>Sign in</h1>
+                <p class={loginDescription}>Log in with your email to start onboarding your team.</p>
                 {inviteCode() ? (
-                  <p class={style6}>
+                  <p class={invitationNotice}>
                     {resolvingInvite()
                       ? "Loading invitation..."
                       : `You were invited${inviteTeamName() ? ` to ${inviteTeamName()}` : " to a team"}. Complete login to accept it.`}
                   </p>
                 ) : null}
 
-                <label class={style7}>Email</label>
+                <label class={emailLabel}>Email</label>
                 <input
                   type="email"
                   required
@@ -204,11 +204,11 @@ export default function LoginRoute() {
                       setEmail(event.currentTarget.value);
                     }
                   }}
-                  class={style8}
+                  class={emailInput}
                   placeholder="you@company.com"
                 />
                 {inviteEmailLocked() ? (
-                  <p class={style6}>Email is locked to your invitation address.</p>
+                  <p class={invitationNotice}>Email is locked to your invitation address.</p>
                 ) : null}
 
                 <Button
@@ -217,34 +217,34 @@ export default function LoginRoute() {
                   variant="primary"
                   size="lg"
                   block
-                  class={style9}
+                  class={requestCodeButton}
                 >
                   {saving() ? "Sending code..." : "Continue"}
                 </Button>
               </form>
             ) : (
               <form onSubmit={(event) => void submitVerify(event)}>
-                <h1 class={style4}>Check your email</h1>
-                <p class={style5}>
-                  We sent a code to <span class={style10}>{email()}</span>.
+                <h1 class={loginTitle}>Check your email</h1>
+                <p class={loginDescription}>
+                  We sent a code to <span class={emailValue}>{email()}</span>.
                 </p>
 
-                <label class={style7}>Verification Code</label>
+                <label class={emailLabel}>Verification Code</label>
                 <input
                   type="text"
                   required
                   autofocus
                   value={code()}
                   onInput={(event) => setCode(event.currentTarget.value)}
-                  class={style11}
+                  class={codeInput}
                   placeholder="000000"
                   maxlength="6"
                   inputmode="numeric"
                   autocomplete="one-time-code"
                 />
                 {debugCode() ? (
-                  <p class={style12}>
-                    Dev OTP (filled automatically): <span class={style13}>{debugCode()}</span>
+                  <p class={debugCodeNotice}>
+                    Dev OTP (filled automatically): <span class={debugCodeValue}>{debugCode()}</span>
                   </p>
                 ) : null}
 
@@ -254,7 +254,7 @@ export default function LoginRoute() {
                   variant="primary"
                   size="lg"
                   block
-                  class={style9}
+                  class={requestCodeButton}
                 >
                   {saving() ? "Verifying..." : "Verify"}
                 </Button>
@@ -266,7 +266,7 @@ export default function LoginRoute() {
                     variant="ghost"
                     size="lg"
                     block
-                    class={style14}
+                    class={verifyCodeButton}
                   >
                     Use a different email
                   </Button>
@@ -274,7 +274,7 @@ export default function LoginRoute() {
               </form>
             )}
 
-            {error() ? <p class={style15}>{error()}</p> : null}
+            {error() ? <p class={loginError}>{error()}</p> : null}
           </div>
         </main>
       </Show>
@@ -284,7 +284,7 @@ export default function LoginRoute() {
 }
 
 
-const style1 = css`
+const loginPage = css`
 display: flex;
 height: 100vh;
 align-items: center;
@@ -293,7 +293,7 @@ padding-inline: calc(var(--spacing) * 4);
 color: var(--text-main);
 `;
 
-const style2 = css`
+const loginCard = css`
 width: 100%;
 max-width: var(--container-md);
 border-radius: var(--radius-2xl);
@@ -301,7 +301,7 @@ padding: calc(var(--spacing) * 6);
 background: var(--panel); border: 1px solid var(--border-strong); box-shadow: var(--shadow-elevated); backdrop-filter: blur(18px);
 `;
 
-const style3 = css`
+const loginBrand = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -312,7 +312,7 @@ color: var(--text-muted);
 text-transform: uppercase;
 `;
 
-const style4 = css`
+const loginTitle = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-2xl);
   line-height: var(--tw-leading, var(--text-2xl--line-height));
@@ -324,21 +324,21 @@ color: var(--text-main);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-const style5 = css`
+const loginDescription = css`
 margin-top: calc(var(--spacing) * 1);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 color: var(--text-soft);
 `;
 
-const style6 = css`
+const invitationNotice = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 color: var(--text-muted);
 `;
 
-const style7 = css`
+const emailLabel = css`
 margin-top: calc(var(--spacing) * 5);
 display: block;
 font-size: var(--text-xs);
@@ -349,7 +349,7 @@ color: var(--text-muted);
 text-transform: uppercase;
 `;
 
-const style8 = css`
+const emailInput = css`
 margin-top: calc(var(--spacing) * 2);
 width: 100%;
 border-radius: var(--radius-lg);
@@ -358,17 +358,17 @@ padding-block: calc(var(--spacing) * 2);
 background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); &:focus { border-color: var(--accent); outline: none; }
 `;
 
-const style9 = css`
+const requestCodeButton = css`
 margin-top: calc(var(--spacing) * 5);
 `;
 
-const style10 = css`
+const emailValue = css`
 --tw-font-weight: var(--font-weight-medium);
   font-weight: var(--font-weight-medium);
 color: var(--text-main);
 `;
 
-const style11 = css`
+const codeInput = css`
 margin-top: calc(var(--spacing) * 2);
 width: 100%;
 border-radius: var(--radius-lg);
@@ -382,7 +382,7 @@ font-size: var(--text-2xl);
 background: var(--panel-soft); border: 1px solid var(--border-strong); color: var(--text-main); &:focus { border-color: var(--accent); outline: none; }
 `;
 
-const style12 = css`
+const debugCodeNotice = css`
 margin-top: calc(var(--spacing) * 2);
 border-radius: var(--radius-md);
 padding-inline: calc(var(--spacing) * 2);
@@ -393,17 +393,17 @@ color: var(--text-soft);
 background: var(--panel-soft); border: 1px solid var(--border-soft); backdrop-filter: blur(12px);
 `;
 
-const style13 = css`
+const debugCodeValue = css`
 --tw-font-weight: var(--font-weight-semibold);
   font-weight: var(--font-weight-semibold);
 color: var(--text-main);
 `;
 
-const style14 = css`
+const verifyCodeButton = css`
 margin-top: calc(var(--spacing) * 3);
 `;
 
-const style15 = css`
+const loginError = css`
 margin-top: calc(var(--spacing) * 3);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));

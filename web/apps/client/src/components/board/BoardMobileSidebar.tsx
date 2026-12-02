@@ -169,36 +169,36 @@ export default function BoardMobileSidebar() {
     renderBoardSelectorOptions,
   } = useBoard();
   return (
-        <div class={style1}>
+        <div class={mobileSidebar}>
           <div class={mobileTagline}><BrandTagline /></div>
-          <section class={style2}>
-            <p class={style3}>Board</p>
+          <section class={sidebarSection}>
+            <p class={sectionHeading}>Board</p>
             <select
               value={boardSelectorValue()}
               onInput={(event) => handleBoardSelectorInput(event.currentTarget.value)}
-              class={` ${style4} ${boardSelectorFieldClass}`}
+              class={` ${boardSelect} ${boardSelectorFieldClass}`}
               data-testid="board-selector-mobile"
             >
               {renderBoardSelectorOptions()}
             </select>
             <Show when={activeBoardChoice()?.isTeamBoard}>
-              <p class={` ${style5} ${boardChipClass}`}>
+              <p class={` ${teamBoardBadge} ${boardChipClass}`}>
                 Team board
               </p>
             </Show>
-            <p class={style6}>
+            <p class={sidebarHint}>
               Use board settings to create boards, rename them, remove them, or manage access.
             </p>
             <Button
               type="button"
-              class={` ${style7} ${boardHeaderButtonClass}`}
+              class={` ${manageBoardsButton} ${boardHeaderButtonClass}`}
               onClick={openCreateBoardModal}
             >
               Manage boards
             </Button>
             <Button
               type="button"
-              class={` ${style8} ${boardHeaderButtonClass}`}
+              class={` ${notificationButton} ${boardHeaderButtonClass}`}
               onClick={() => setNotificationHistoryOpen(true)}
               data-testid="board-open-notifications-mobile"
             >
@@ -206,12 +206,12 @@ export default function BoardMobileSidebar() {
             </Button>
           </section>
 
-          <section class={style2}>
-            <p class={style3}>Task Summary</p>
-            <div class={style9}>
+          <section class={sidebarSection}>
+            <p class={sectionHeading}>Task Summary</p>
+            <div class={taskSummary}>
               <p>
                 Danger:{" "}
-                <span class={summary().zombieCount > 0 ? style10 : style11}>
+                <span class={summary().zombieCount > 0 ? highDanger : safeDanger}>
                   {summary().zombieCount > 0 ? "HIGH" : "SAFE"}
                 </span>
               </p>
@@ -221,29 +221,29 @@ export default function BoardMobileSidebar() {
             </div>
           </section>
 
-          <section class={style2}>
-            <div class={style12}>
-              <p class={style3}>Progression</p>
-              <span class={style13}>Lv 2-{state()?.meta?.progression?.maxLevel ?? 10}</span>
+          <section class={sidebarSection}>
+            <div class={progressionHeader}>
+              <p class={sectionHeading}>Progression</p>
+              <span class={levelRange}>Lv 2-{state()?.meta?.progression?.maxLevel ?? 10}</span>
             </div>
 
             <Show
               when={progressionLevels().length > 0}
-              fallback={<p class={style6}>Progression data unavailable.</p>}
+              fallback={<p class={sidebarHint}>Progression data unavailable.</p>}
             >
-              <div class={style14}>
+              <div class={progressionList}>
                 <For each={progressionLevels()}>
                   {(level) => (
                     <article class={boardSidebarCardClass}>
-                      <div class={style15}>
-                        <span class={style16}>Level {level.level}</span>
-                        <span class={style17}>{level.threshold} XP</span>
+                      <div class={progressionItemHeader}>
+                        <span class={levelLabel}>Level {level.level}</span>
+                        <span class={xpThreshold}>{level.threshold} XP</span>
                       </div>
                       <Show
                         when={(level.perks ?? []).length > 0}
-                        fallback={<p class={style18}>No perk assigned.</p>}
+                        fallback={<p class={noPerks}>No perk assigned.</p>}
                       >
-                        <div class={style19}>
+                        <div class={perkList}>
                           <For each={level.perks ?? []}>
                             {(perk) => (
                               <span class={boardPerkChipClass} title={perk.summary || perk.label}>
@@ -254,10 +254,10 @@ export default function BoardMobileSidebar() {
                         </div>
                       </Show>
                       <Show when={(level.perks ?? []).some((perk) => dataString(perk.summary))}>
-                        <div class={style20}>
+                        <div class={perkSummaries}>
                           <For each={(level.perks ?? []).filter((perk) => dataString(perk.summary))}>
                             {(perk) => (
-                              <p class={style21}>{perk.summary}</p>
+                              <p class={perkSummary}>{perk.summary}</p>
                             )}
                           </For>
                         </div>
@@ -269,41 +269,41 @@ export default function BoardMobileSidebar() {
             </Show>
           </section>
 
-          <section class={style2}>
-            <div class={style12}>
-              <p class={style3}>Villagers</p>
-              <span class={style13}>{villagerStatuses().length}</span>
+          <section class={sidebarSection}>
+            <div class={progressionHeader}>
+              <p class={sectionHeading}>Villagers</p>
+              <span class={levelRange}>{villagerStatuses().length}</span>
             </div>
 
             <Show
               when={villagerStatuses().length > 0}
-              fallback={<p class={style6}>No villagers on board.</p>}
+              fallback={<p class={sidebarHint}>No villagers on board.</p>}
             >
-              <div class={style14}>
+              <div class={progressionList}>
                 <For each={villagerStatuses()}>
                   {(villager) => (
                     <div class={boardSidebarCardClass}>
-                      <div class={style22}>
-                        <span class={style23}>{villager.name}</span>
-                        <span class={villager.stamina <= 0 ? style24 : style25}>
+                      <div class={villagerHeader}>
+                        <span class={villagerName}>{villager.name}</span>
+                        <span class={villager.stamina <= 0 ? exhaustedStamina : availableStamina}>
                           STA {villager.stamina}/{villager.maxStamina}
                         </span>
                       </div>
-                      <p class={style26}>
+                      <p class={villagerProgress}>
                         Lv {villager.level} · XP {villager.xp}/{villager.nextLevelXP}
                       </p>
-                      <p class={style27}>
+                      <p class={xpRemaining}>
                         {villager.xpToNextLevel > 0 ? `+${villager.xpToNextLevel} to next level` : "Max level reached"}
                       </p>
                       <Show when={villager.perks.length > 0}>
-                        <div class={style19}>
+                        <div class={perkList}>
                           <For each={villager.perks}>
                             {(perkID) => <span class={boardPerkChipClass}>{villagerPerkLabel(perkID)}</span>}
                           </For>
                         </div>
                       </Show>
                       <Show when={villager.stamina <= 0}>
-                        <p class={style28}>Needs action</p>
+                        <p class={staminaWarning}>Needs action</p>
                       </Show>
                     </div>
                   )}
@@ -312,14 +312,14 @@ export default function BoardMobileSidebar() {
             </Show>
           </section>
 
-          <section class={style2}>
-            <div class={style12}>
-              <p class={style3}>Quests</p>
-              <span class={style13}>{activeQuests().length} active</span>
+          <section class={sidebarSection}>
+            <div class={progressionHeader}>
+              <p class={sectionHeading}>Quests</p>
+              <span class={levelRange}>{activeQuests().length} active</span>
             </div>
 
-            <Show when={activeQuests().length > 0} fallback={<p class={style6}>No active quests.</p>}>
-              <div class={style29}>
+            <Show when={activeQuests().length > 0} fallback={<p class={sidebarHint}>No active quests.</p>}>
+              <div class={activeQuestList}>
                 <For each={activeQuests().slice(0, 3)}>
                   {(quest) => {
                     const objectives = () => quest.objectives ?? [];
@@ -330,28 +330,28 @@ export default function BoardMobileSidebar() {
                         .map((reward) => questRewardLabel(reward))
                         .join(" · ");
                     return (
-                      <article class={style30}>
-                        <div class={style31}>
-                          <p class={style32}>{quest.title}</p>
-                          <span class={` ${style33} ${boardChipClass}`}>
+                      <article class={questCard}>
+                        <div class={questHeader}>
+                          <p class={questTitle}>{quest.title}</p>
+                          <span class={` ${questTypeBadge} ${boardChipClass}`}>
                             {questTypeLabel(quest.type)}
                           </span>
                         </div>
-                        <p class={style18}>
+                        <p class={noPerks}>
                           {completedCount()}/{objectives().length || 1} objectives
                         </p>
                         <Show when={quest.howToComplete}>
-                          <p class={style34}>How: {quest.howToComplete}</p>
+                          <p class={questInstructions}>How: {quest.howToComplete}</p>
                         </Show>
                         <Show when={quest.definitionOfDone}>
-                          <p class={style35}>Done when: {quest.definitionOfDone}</p>
+                          <p class={questCompletionCriteria}>Done when: {quest.definitionOfDone}</p>
                         </Show>
-                        <div class={style36}>
+                        <div class={objectivesList}>
                           <For each={objectives()}>
                             {(objective) => (
-                              <div class={style37}>
-                                <span class={objective.complete ? style38 : style39}>{questObjectiveLabel(objective)}</span>
-                                <span class={objective.complete ? style11 : style40}>
+                              <div class={objectiveRow}>
+                                <span class={objective.complete ? completedObjective : pendingObjective}>{questObjectiveLabel(objective)}</span>
+                                <span class={objective.complete ? safeDanger : pendingCount}>
                                   {objective.complete ? "Done" : questObjectiveProgressLabel(objective)}
                                 </span>
                               </div>
@@ -359,21 +359,21 @@ export default function BoardMobileSidebar() {
                           </For>
                         </div>
                         <Show when={(quest.acceptanceCriteria ?? []).length > 0}>
-                          <div class={style41}>
+                          <div class={acceptanceList}>
                             <For each={(quest.acceptanceCriteria ?? []).slice(0, 2)}>
                               {(criterion) => (
-                                <p class={style42}>- {criterion}</p>
+                                <p class={acceptanceItem}>- {criterion}</p>
                               )}
                             </For>
                           </div>
                         </Show>
                         <Show when={rewardText()}>
-                          <p class={style43}>Reward: {rewardText()}</p>
+                          <p class={questReward}>Reward: {rewardText()}</p>
                         </Show>
                         <Show when={quest.claimable}>
                           <Button
                             type="button"
-                            class={style44}
+                            class={claimRewardButton}
                             onClick={() => void claimQuestReward(quest.id)}
                             disabled={busy() || questClaimingID() === quest.id}
                           >
@@ -388,9 +388,9 @@ export default function BoardMobileSidebar() {
             </Show>
           </section>
 
-          <section class={style2}>
-            <p class={style3}>Board Stats</p>
-            <div class={style9}>
+          <section class={sidebarSection}>
+            <p class={sectionHeading}>Board Stats</p>
+            <div class={taskSummary}>
               <p>Decks: {summary().deckCount}</p>
               <p>Zombies: {summary().zombieCount}</p>
               <p>Day ticks: {summary().dayTicks}</p>
@@ -398,9 +398,9 @@ export default function BoardMobileSidebar() {
             </div>
           </section>
 
-          <section class={style2}>
-            <p class={style3}>Inventory</p>
-            <div class={style45}>
+          <section class={sidebarSection}>
+            <p class={sectionHeading}>Inventory</p>
+            <div class={inventorySummary}>
               <p>🪙 {summary().inventory.coin ?? 0}</p>
               <p>📄 {summary().inventory.paper ?? 0}</p>
               <p>🖋️ {summary().inventory.ink ?? 0}</p>
@@ -409,7 +409,7 @@ export default function BoardMobileSidebar() {
             </div>
           </section>
 
-          <p class={style46}>
+          <p class={deckRowHint}>
             Deck row is pinned above the bottom tab bar on mobile.
           </p>
         </div>
@@ -419,7 +419,7 @@ export default function BoardMobileSidebar() {
 const mobileTagline = css`display: flex; justify-content: center; padding: .8rem .5rem 1rem; border-bottom: 1px solid var(--palette-rgba-255-32-114-28-ae32d8);`;
 
 
-const style1 = css`
+const mobileSidebar = css`
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
@@ -427,14 +427,14 @@ const style1 = css`
   }
 `;
 
-const style2 = css`
+const sidebarSection = css`
 border-radius: var(--radius-2xl);
 padding-inline: calc(var(--spacing) * 3);
 padding-block: calc(var(--spacing) * 3);
 background: var(--panel-soft); border: 1px solid var(--border-soft); backdrop-filter: blur(12px);
 `;
 
-const style3 = css`
+const sectionHeading = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -445,32 +445,32 @@ color: var(--text-dim);
 text-transform: uppercase;
 `;
 
-const style4 = css`
+const boardSelect = css`
 margin-top: calc(var(--spacing) * 2);
 width: 100%;
 `;
 
-const style5 = css`
+const teamBoardBadge = css`
 margin-top: calc(var(--spacing) * 2);
 display: inline-flex;
 `;
 
-const style6 = css`
+const sidebarHint = css`
 margin-top: calc(var(--spacing) * 2);
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 color: var(--text-soft);
 `;
 
-const style7 = css`
+const manageBoardsButton = css`
 margin-top: calc(var(--spacing) * 3);
 `;
 
-const style8 = css`
+const notificationButton = css`
 margin-top: calc(var(--spacing) * 2);
 `;
 
-const style9 = css`
+const taskSummary = css`
 margin-top: calc(var(--spacing) * 2);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -482,26 +482,26 @@ font-size: var(--text-sm);
 color: var(--text-soft);
 `;
 
-const style10 = css`
+const highDanger = css`
 color: var(--palette-hex-ff8c8c-71b27a);
 `;
 
-const style11 = css`
+const safeDanger = css`
 color: var(--palette-hex-7ddf98-541a53);
 `;
 
-const style12 = css`
+const progressionHeader = css`
 display: flex;
 align-items: center;
 justify-content: space-between;
 `;
 
-const style13 = css`
+const levelRange = css`
 font-size: 11px;
 color: var(--text-soft);
 `;
 
-const style14 = css`
+const progressionList = css`
 margin-top: calc(var(--spacing) * 2);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -510,7 +510,7 @@ margin-top: calc(var(--spacing) * 2);
   }
 `;
 
-const style15 = css`
+const progressionItemHeader = css`
 display: flex;
 align-items: center;
 justify-content: space-between;
@@ -519,30 +519,30 @@ font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 `;
 
-const style16 = css`
+const levelLabel = css`
 --tw-font-weight: var(--font-weight-semibold);
   font-weight: var(--font-weight-semibold);
 color: var(--text-main);
 `;
 
-const style17 = css`
+const xpThreshold = css`
 color: var(--text-soft);
 `;
 
-const style18 = css`
+const noPerks = css`
 margin-top: calc(var(--spacing) * 1);
 font-size: 11px;
 color: var(--text-soft);
 `;
 
-const style19 = css`
+const perkList = css`
 margin-top: calc(var(--spacing) * 2);
 display: flex;
 flex-wrap: wrap;
 gap: calc(var(--spacing) * 1.5);
 `;
 
-const style20 = css`
+const perkSummaries = css`
 margin-top: calc(var(--spacing) * 2);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -551,19 +551,19 @@ margin-top: calc(var(--spacing) * 2);
   }
 `;
 
-const style21 = css`
+const perkSummary = css`
 font-size: 10px;
 color: var(--text-soft);
 `;
 
-const style22 = css`
+const villagerHeader = css`
 display: flex;
 align-items: center;
 justify-content: space-between;
 gap: calc(var(--spacing) * 2);
 `;
 
-const style23 = css`
+const villagerName = css`
 overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -571,27 +571,27 @@ overflow: hidden;
   font-weight: var(--font-weight-semibold);
 `;
 
-const style24 = css`
+const exhaustedStamina = css`
 color: var(--danger);
 `;
 
-const style25 = css`
+const availableStamina = css`
 color: var(--warning);
 `;
 
-const style26 = css`
+const villagerProgress = css`
 margin-top: calc(var(--spacing) * 0.5);
 font-size: 11px;
 color: var(--text-soft);
 `;
 
-const style27 = css`
+const xpRemaining = css`
 margin-top: calc(var(--spacing) * 1);
 font-size: 10px;
 color: var(--text-soft);
 `;
 
-const style28 = css`
+const staminaWarning = css`
 margin-top: calc(var(--spacing) * 1);
 font-size: 10px;
 --tw-font-weight: var(--font-weight-semibold);
@@ -602,7 +602,7 @@ color: var(--danger);
 text-transform: uppercase;
 `;
 
-const style29 = css`
+const activeQuestList = css`
 margin-top: calc(var(--spacing) * 2);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -611,21 +611,21 @@ margin-top: calc(var(--spacing) * 2);
   }
 `;
 
-const style30 = css`
+const questCard = css`
 border-radius: var(--radius-xl);
 padding-inline: calc(var(--spacing) * 2);
 padding-block: calc(var(--spacing) * 2);
 background: var(--panel-soft); border: 1px solid var(--border-soft); backdrop-filter: blur(12px);
 `;
 
-const style31 = css`
+const questHeader = css`
 display: flex;
 align-items: flex-start;
 justify-content: space-between;
 gap: calc(var(--spacing) * 2);
 `;
 
-const style32 = css`
+const questTitle = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -633,7 +633,7 @@ font-size: var(--text-xs);
 color: var(--text-main);
 `;
 
-const style33 = css`
+const questTypeBadge = css`
 border-radius: 0.25rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -645,19 +645,19 @@ font-size: 10px;
 text-transform: uppercase;
 `;
 
-const style34 = css`
+const questInstructions = css`
 margin-top: calc(var(--spacing) * 1);
 font-size: 11px;
 color: var(--palette-hex-b7c9e8-1b5be8);
 `;
 
-const style35 = css`
+const questCompletionCriteria = css`
 margin-top: calc(var(--spacing) * 1);
 font-size: 11px;
 color: var(--palette-hex-9ec4b1-6cbc98);
 `;
 
-const style36 = css`
+const objectivesList = css`
 margin-top: calc(var(--spacing) * 1);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -666,7 +666,7 @@ margin-top: calc(var(--spacing) * 1);
   }
 `;
 
-const style37 = css`
+const objectiveRow = css`
 display: flex;
 align-items: center;
 justify-content: space-between;
@@ -674,19 +674,19 @@ gap: calc(var(--spacing) * 2);
 font-size: 11px;
 `;
 
-const style38 = css`
+const completedObjective = css`
 color: var(--palette-hex-8be39f-791baf);
 `;
 
-const style39 = css`
+const pendingObjective = css`
 color: var(--palette-hex-cdd9ef-febb91);
 `;
 
-const style40 = css`
+const pendingCount = css`
 color: var(--palette-hex-8ca4cf-59fe7d);
 `;
 
-const style41 = css`
+const acceptanceList = css`
 margin-top: calc(var(--spacing) * 1);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -695,18 +695,18 @@ margin-top: calc(var(--spacing) * 1);
   }
 `;
 
-const style42 = css`
+const acceptanceItem = css`
 font-size: 10px;
 color: var(--palette-hex-88a2c7-042765);
 `;
 
-const style43 = css`
+const questReward = css`
 margin-top: calc(var(--spacing) * 1);
 font-size: 11px;
 color: var(--palette-hex-f1d38e-b3d242);
 `;
 
-const style44 = css`
+const claimRewardButton = css`
 margin-top: calc(var(--spacing) * 2);
 border-radius: var(--radius-md);
 border-style: var(--tw-border-style);
@@ -724,7 +724,7 @@ color: var(--palette-hex-bff5cb-7fbc84);
   }
 `;
 
-const style45 = css`
+const inventorySummary = css`
 margin-top: calc(var(--spacing) * 2);
 display: grid;
 grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -734,7 +734,7 @@ font-size: var(--text-sm);
 color: var(--text-soft);
 `;
 
-const style46 = css`
+const deckRowHint = css`
 border-radius: var(--radius-xl);
 padding-inline: calc(var(--spacing) * 3);
 padding-block: calc(var(--spacing) * 2);

@@ -12,8 +12,8 @@ import HomeTaskDetailModal from "../components/task/HomeTaskDetailModal";
 export default function HomeView() {
   return (
     <AppShell activeView="task" accountPlacement="sidebar" mobileSidebar={<HomeMobileSidebar />}>
-      <div class={style1}>
-        <div class={style2}>
+      <div class={homeLayout}>
+        <div class={homeContent}>
           <HomeDesktopSidebar />
           <div class={mainColumn}>
             <HomeSectionManager />
@@ -29,7 +29,7 @@ export default function HomeView() {
   );
 }
 
-const style1 = css`
+const homeLayout = css`
 height: 100%;
 overflow: hidden;
 padding: calc(var(--spacing) * 3);
@@ -38,7 +38,7 @@ padding: calc(var(--spacing) * 3);
   }
 `;
 
-const style2 = css`
+const homeContent = css`
 display: grid;
 height: 100%;
 min-height: calc(var(--spacing) * 0);

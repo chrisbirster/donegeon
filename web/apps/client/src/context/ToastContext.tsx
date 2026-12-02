@@ -96,18 +96,18 @@ export function ToastProvider(props: ParentProps) {
   return (
     <ToastContext value={api}>
       {props.children}
-      <div class={style1}>
+      <div class={toastViewport}>
         <For each={toasts()}>
           {(toast) => (
             <div
-              class={` ${style2} ${toastToneClass(toast.tone)}`}
+              class={` ${toastCard} ${toastToneClass(toast.tone)}`}
               data-testid="app-toast"
             >
-              <div class={style3}>
-                <p class={style4}>{toast.message}</p>
+              <div class={toastContent}>
+                <p class={toastMessage}>{toast.message}</p>
                 <Button
                   type="button"
-                  class={style5}
+                  class={dismissToastButton}
                   onClick={() => dismiss(toast.id)}
                 >
                   Close
@@ -126,7 +126,7 @@ export function useToast() {
 }
 
 
-const style1 = css`
+const toastViewport = css`
 pointer-events: none;
 position: fixed;
 bottom: max(14px, env(safe-area-inset-bottom));
@@ -141,7 +141,7 @@ gap: calc(var(--spacing) * 2);
   }
 `;
 
-const style2 = css`
+const toastCard = css`
 pointer-events: auto;
 border-radius: var(--radius-xl);
 border-style: var(--tw-border-style);
@@ -155,13 +155,13 @@ padding-block: calc(var(--spacing) * 2);
   backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
 `;
 
-const style3 = css`
+const toastContent = css`
 display: flex;
 align-items: flex-start;
 gap: calc(var(--spacing) * 2);
 `;
 
-const style4 = css`
+const toastMessage = css`
 min-width: calc(var(--spacing) * 0);
 flex: 1;
 font-size: var(--text-sm);
@@ -170,7 +170,7 @@ font-size: var(--text-sm);
   line-height: var(--leading-snug);
 `;
 
-const style5 = css`
+const dismissToastButton = css`
 border-radius: 0.25rem;
 border-style: var(--tw-border-style);
   border-width: 1px;

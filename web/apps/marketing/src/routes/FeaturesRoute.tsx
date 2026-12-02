@@ -16,35 +16,35 @@ export default function FeaturesRoute() {
   return (
     <MarketingLayout>
       <section>
-        <p class={style1}>Features</p>
-        <h1 class={style2}>See how Donegeon helps teams plan, prioritize, and move work.</h1>
-        <p class={style3}>
+        <p class={eyebrow}>Features</p>
+        <h1 class={pageTitle}>See how Donegeon helps teams plan, prioritize, and move work.</h1>
+        <p class={pageDescription}>
           From fast capture to recurring schedules to shared board play, Donegeon is built to help teams stay organized and keep
           momentum.
         </p>
       </section>
 
-      <section class={style4}>
+      <section class={featureSections}>
         <For each={groupedFeatures}>
           {([category, items]) => (
             <div>
-              <div class={style5}>
+              <div class={featureSectionHeader}>
                 <div>
-                  <p class={style1}>{category}</p>
-                  <h2 class={style6}>{category} features</h2>
+                  <p class={eyebrow}>{category}</p>
+                  <h2 class={featureSectionTitle}>{category} features</h2>
                 </div>
-                <p class={style7}>
+                <p class={featureSectionDescription}>
                   Explore the parts of the product that help teams capture work, stay aligned, and follow through.
                 </p>
               </div>
 
-              <div class={style8}>
+              <div class={featureGrid}>
                 <For each={items}>
                   {(feature) => (
-                    <article class={style9}>
-                      <h3 class={style10}>{feature.title}</h3>
-                      <p class={style11}>{feature.description}</p>
-                      <ul class={style12}>
+                    <article class={featureCard}>
+                      <h3 class={featureTitle}>{feature.title}</h3>
+                      <p class={featureDescription}>{feature.description}</p>
+                      <ul class={featureBullets}>
                         <For each={feature.bullets}>{(bullet) => <li>• {bullet}</li>}</For>
                       </ul>
                     </article>
@@ -56,13 +56,13 @@ export default function FeaturesRoute() {
         </For>
       </section>
 
-      <section class={style13}>
-        <p class={style1}>Why teams can rely on it</p>
-        <h2 class={style6}>Donegeon covers the essentials teams expect as they grow.</h2>
-        <div class={style14}>
+      <section class={trustSection}>
+        <p class={eyebrow}>Why teams can rely on it</p>
+        <h2 class={featureSectionTitle}>Donegeon covers the essentials teams expect as they grow.</h2>
+        <div class={trustGrid}>
           <For each={TRUST_POINTS}>
             {(item) => (
-              <div class={style15}>
+              <div class={trustCard}>
                 {item}
               </div>
             )}
@@ -74,11 +74,11 @@ export default function FeaturesRoute() {
 }
 
 
-const style1 = css`
+const eyebrow = css`
 color: #9fe8b4; font-size: .75rem; font-weight: 700; letter-spacing: .18em; margin: 0 0 .6rem; text-transform: uppercase;
 `;
 
-const style2 = css`
+const pageTitle = css`
 font-size: var(--text-5xl);
   line-height: var(--tw-leading, var(--text-5xl--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -91,7 +91,7 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-const style3 = css`
+const pageDescription = css`
 margin-top: calc(var(--spacing) * 5);
 max-width: var(--container-3xl);
 font-size: var(--text-lg);
@@ -101,7 +101,7 @@ font-size: var(--text-lg);
 color: var(--text-soft);
 `;
 
-const style4 = css`
+const featureSections = css`
 margin-top: calc(var(--spacing) * 14);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -110,7 +110,7 @@ margin-top: calc(var(--spacing) * 14);
   }
 `;
 
-const style5 = css`
+const featureSectionHeader = css`
 margin-bottom: calc(var(--spacing) * 5);
 display: flex;
 align-items: flex-end;
@@ -118,7 +118,7 @@ justify-content: space-between;
 gap: calc(var(--spacing) * 4);
 `;
 
-const style6 = css`
+const featureSectionTitle = css`
 font-size: var(--text-3xl);
   line-height: var(--tw-leading, var(--text-3xl--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -127,7 +127,7 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-const style7 = css`
+const featureSectionDescription = css`
 max-width: var(--container-sm);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
@@ -136,7 +136,7 @@ font-size: var(--text-sm);
 color: var(--text-muted);
 `;
 
-const style8 = css`
+const featureGrid = css`
 display: grid;
 gap: calc(var(--spacing) * 5);
 @media (width >= 48rem) {
@@ -147,7 +147,7 @@ gap: calc(var(--spacing) * 5);
   }
 `;
 
-const style9 = css`
+const featureCard = css`
 border-radius: 1.8rem;
 border-style: var(--tw-border-style);
   border-width: 1px;
@@ -158,7 +158,7 @@ padding: calc(var(--spacing) * 6);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-const style10 = css`
+const featureTitle = css`
 font-size: var(--text-2xl);
   line-height: var(--tw-leading, var(--text-2xl--line-height));
 --tw-font-weight: var(--font-weight-semibold);
@@ -167,7 +167,7 @@ color: var(--color-white);
 font-family: "Space Grotesk", "IBM Plex Sans", sans-serif;
 `;
 
-const style11 = css`
+const featureDescription = css`
 margin-top: calc(var(--spacing) * 3);
 font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
@@ -176,7 +176,7 @@ font-size: var(--text-sm);
 color: var(--text-soft);
 `;
 
-const style12 = css`
+const featureBullets = css`
 margin-top: calc(var(--spacing) * 5);
 :where(& > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -188,7 +188,7 @@ font-size: var(--text-sm);
 color: var(--text-main);
 `;
 
-const style13 = css`
+const trustSection = css`
 margin-top: calc(var(--spacing) * 16);
 border-radius: 2rem;
 border-style: var(--tw-border-style);
@@ -200,7 +200,7 @@ padding: calc(var(--spacing) * 8);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 `;
 
-const style14 = css`
+const trustGrid = css`
 margin-top: calc(var(--spacing) * 6);
 display: grid;
 gap: calc(var(--spacing) * 4);
@@ -209,7 +209,7 @@ gap: calc(var(--spacing) * 4);
   }
 `;
 
-const style15 = css`
+const trustCard = css`
 border-radius: 1.4rem;
 border-style: var(--tw-border-style);
   border-width: 1px;

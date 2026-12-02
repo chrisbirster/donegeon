@@ -58,30 +58,30 @@ export default function SidebarAccountCard(props: SidebarAccountCardProps) {
       <div class={props.class}>
         <Button
           type="button"
-          class={style1}
+          class={accountTrigger}
           onClick={() => setAccountMenuOpen((open) => !open)}
           data-testid="appshell-account-toggle"
         >
-          <span class={style2}>
+          <span class={accountAvatar}>
             {accountInitials()}
           </span>
-          <span class={style3}>
-            <span class={style4}>{accountName()}</span>
-            <span class={style5}>
+          <span class={accountIdentity}>
+            <span class={accountNameText}>{accountName()}</span>
+            <span class={accountPlanText}>
               {accountPlan()}
             </span>
           </span>
-          <span class={style6}>{accountMenuOpen() ? "▲" : "▼"}</span>
+          <span class={accountMenuIndicator}>{accountMenuOpen() ? "▲" : "▼"}</span>
         </Button>
 
         <Show when={accountMenuOpen()}>
           <div
-            class={style7}
+            class={accountMenu}
             data-testid="appshell-account-menu"
           >
             <a
               href="/settings"
-              class={style8}
+              class={accountSettingsLink}
               onClick={() => {
                 setAccountMenuOpen(false);
                 props.onNavigate?.();
@@ -92,7 +92,7 @@ export default function SidebarAccountCard(props: SidebarAccountCardProps) {
             </a>
             <a
               href="/profile"
-              class={style8}
+              class={accountSettingsLink}
               onClick={() => {
                 setAccountMenuOpen(false);
                 props.onNavigate?.();
@@ -101,12 +101,12 @@ export default function SidebarAccountCard(props: SidebarAccountCardProps) {
             >
               Quest Log
             </a>
-            <a href="/open-source" class={style8}>
+            <a href="/open-source" class={accountSettingsLink}>
               Open source notice
             </a>
             <a
               href={SOURCE_URL}
-              class={style8}
+              class={accountSettingsLink}
               target="_blank"
               rel="noreferrer"
             >
@@ -114,7 +114,7 @@ export default function SidebarAccountCard(props: SidebarAccountCardProps) {
             </a>
             <a
               href={LICENSE_URL}
-              class={style8}
+              class={accountSettingsLink}
               target="_blank"
               rel="noreferrer"
             >
@@ -122,7 +122,7 @@ export default function SidebarAccountCard(props: SidebarAccountCardProps) {
             </a>
             <Button
               type="button"
-              class={style9}
+              class={accountLogoutButton}
               onClick={() => logout.mutate()}
               data-testid="appshell-account-signout"
             >
@@ -136,7 +136,7 @@ export default function SidebarAccountCard(props: SidebarAccountCardProps) {
 }
 
 
-const style1 = css`
+const accountTrigger = css`
 display: flex;
 width: 100%;
 align-items: center;
@@ -156,7 +156,7 @@ transition-property: color, background-color, border-color, outline-color, text-
 background: var(--panel); border: 1px solid var(--border-strong); box-shadow: var(--shadow-elevated); backdrop-filter: blur(18px);
 `;
 
-const style2 = css`
+const accountAvatar = css`
 display: flex;
 height: calc(var(--spacing) * 8);
 width: calc(var(--spacing) * 8);
@@ -174,12 +174,12 @@ font-size: var(--text-xs);
 color: var(--accent-text);
 `;
 
-const style3 = css`
+const accountIdentity = css`
 min-width: calc(var(--spacing) * 0);
 flex: 1;
 `;
 
-const style4 = css`
+const accountNameText = css`
 display: block;
 overflow: hidden;
   text-overflow: ellipsis;
@@ -191,7 +191,7 @@ font-size: var(--text-sm);
 color: var(--text-main);
 `;
 
-const style5 = css`
+const accountPlanText = css`
 margin-top: calc(var(--spacing) * 0.5);
 display: inline-flex;
 border-radius: 0.25rem;
@@ -208,20 +208,20 @@ color: var(--accent-text);
 text-transform: uppercase;
 `;
 
-const style6 = css`
+const accountMenuIndicator = css`
 font-size: var(--text-xs);
   line-height: var(--tw-leading, var(--text-xs--line-height));
 color: var(--text-muted);
 `;
 
-const style7 = css`
+const accountMenu = css`
 margin-top: calc(var(--spacing) * 2);
 overflow: hidden;
 border-radius: var(--radius-xl);
 background: var(--panel); border: 1px solid var(--border-strong); box-shadow: var(--shadow-elevated); backdrop-filter: blur(18px);
 `;
 
-const style8 = css`
+const accountSettingsLink = css`
 display: block;
 border-bottom-style: var(--tw-border-style);
   border-bottom-width: 1px;
@@ -241,7 +241,7 @@ transition-property: color, background-color, border-color, outline-color, text-
   }
 `;
 
-const style9 = css`
+const accountLogoutButton = css`
 display: block;
 width: 100%;
 padding-inline: calc(var(--spacing) * 3);

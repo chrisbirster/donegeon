@@ -36,7 +36,7 @@ function ProtectedRoute(props: { component: Component }) {
   return (
     <Switch>
       <Match when={session.isPending}>
-        <main class={style1}>Loading...</main>
+        <main class={loadingPage}>Loading...</main>
       </Match>
       <Match when={session.isError}>
         <Redirect href="/login" />
@@ -75,7 +75,7 @@ export const AppRouter = createRouter({
 });
 
 
-const style1 = css`
+const loadingPage = css`
 display: flex;
 height: 100vh;
 align-items: center;
